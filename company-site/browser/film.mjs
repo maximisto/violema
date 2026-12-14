@@ -82,3 +82,31 @@ if (player) {
     video.focus({ preventScroll: true });
   });
 }
+
+// The home page pairs the wide cut with a short note for the scene currently playing.
+const feature = document.querySelector('[data-vision-film]');
+if (feature) {
+  const video = feature.querySelector('video');
+  const buttons = [...feature.querySelectorAll('[data-at]')];
+  const notes = [...feature.querySelectorAll('.scene-notes p')];
+  let current = -1;
+  const show = time => {
+    const index = buttons.findLastIndex(button => Number(button.dataset.at) <= time);
+    if (index === current) return;
+    current = index;
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-current', i === index ? 'time' : 'false');
+      notes[i].hidden = i !== index;
+    });
+  };
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const time = Number(button.dataset.at);
+    show(time);
+    playFrom(video, time, true);
+  }));
+  video.addEventListener('timeupdate', () => show(video.currentTime));
+  video.addEventListener('seeked', () => show(video.currentTime));
+  show(video.currentTime);
+  feature.querySelector('.scene-list').hidden = false;
+  feature.querySelector('.scene-notes').hidden = false;
+}

@@ -2,7 +2,11 @@ import { mkdir, writeFile, copyFile, cp, rm, access, readdir } from 'node:fs/pro
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 import { corpora, stressTest } from '../data/corpora.mjs';
-import { homePage, methodPage, demoPage, reviewPage, aboutPage, legalPage, notFoundPage } from '../lib/pages.mjs';
+import { forecasts } from '../lib/questions.mjs';
+import { subject } from '../lib/library.mjs';
+import { recordURL } from '../lib/routes.mjs';
+import { galleryPages } from '../lib/gallery.mjs';
+import { evidenceMap, presentedCorpora, homePage, methodPage, demoPage, reviewPage, aboutPage, legalPage, notFoundPage } from '../lib/pages.mjs';
 import { fe4s4Page, fe4s4RecordPage } from '../lib/records.mjs';
 import { fieldPage } from '../lib/fields.mjs';
 import { filmPage, filmCaptions, filmAssetBase } from '../lib/films.mjs';
@@ -53,6 +57,7 @@ for (const directory of ['company-assets/browser', 'company-assets/data', 'compa
   await mkdir(join(dist, directory), { recursive: true });
 }
 // One renderer per registered page; the registry in lib/routes.mjs gives each page its file and whether it is indexed.
+await cp(join(assets,'plates'),join(dist,'company-assets/plates'),{recursive:true});
 const rendered = new Map([
   ['/', homePage(corpora, stressTest, trials)],
   ['/method/', methodPage(corpora, stressTest)],
@@ -61,6 +66,7 @@ const rendered = new Map([
   ['/about/', aboutPage()],
   ['/legal/terms/', legalPage('terms')],
   ['/legal/privacy/', legalPage('privacy')],
+  ...galleryPages(evidenceMap,presentedCorpora(corpora)),
   ['/404', notFoundPage()],
   // The field and its hypothesis records: public, indexed and listed in the sitemap and llms.txt below.
   [FIELD.route, fieldPage()],
@@ -77,6 +83,15 @@ for (const { route, file } of PAGES) {
   await writeFile(join(dist, file), rendered.get(route));
 }
 for (const [source, destination] of [
+  ['browser/gallery.mjs', 'company-assets/browser/gallery.mjs'],
+  ['browser/gallery.css', 'company-assets/gallery.css'],
+  ['browser/portrait.mjs', 'company-assets/browser/portrait.mjs'],
+  ['browser/observatory.mjs', 'company-assets/browser/observatory.mjs'],
+  ['browser/observatory.css', 'company-assets/observatory.css'],
+  ['lib/questions.mjs', 'company-assets/browser/questions.mjs'],
+  ['lib/chain.mjs', 'company-assets/browser/chain.mjs'],
+  ['browser/collections.mjs', 'company-assets/browser/collections.mjs'],
+  ['browser/atlas.mjs', 'company-assets/browser/atlas.mjs'],
   ['browser/site.css', 'company-assets/site.css'],
   ['browser/appearance.css', 'company-assets/appearance.css'],
   ['browser/experience.css', 'company-assets/experience.css'],
@@ -133,9 +148,10 @@ await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: h
 // Every indexable page in registry order; the physician walkthrough and the 404 page stay out.
 const sitemapRoutes = PAGES.filter(page => page.indexable).map(page => page.route);
 await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemapRoutes.map(path => `<url><loc>https://violema.com${path}</loc></url>`).join('') + '</urlset>\n');
-// Written by hand, one line per page; tests/site.test.mjs checks that every indexable page but the home page is linked.
-await writeFile(join(dist, 'llms.txt'), '# Violema\n\nScientific evidence systems that connect claims to sources, make consequential assumptions visible, and keep the record open to review. Prepared demonstrations remain subject to independent scientific review.\n\n- [Method](https://violema.com/method/): source, claim, assumption, review and version records.\n- [Evidence lab](https://violema.com/demo/): one manually prepared PsychDoc packet; a demonstration, not universal scientific validity.\n- [About Violema](https://violema.com/about/): company charter, scientific governance, and divisions.\n- [Quantum advantage records](https://violema.com/fields/quantum-advantage/): draft protocols for committed tests of claims that a quantum-assisted workflow beats the strongest publicly tested classical methods on a defined problem, chemistry first.\n- [Fe₄S₄ benchmark record](https://violema.com/records/fe4s4-benchmark/): a draft committed test of one narrow quantum-advantage claim on an iron-sulfur benchmark, with its outcome rule written before any result counts.\n- [Fe₄S₄ full record](https://violema.com/records/fe4s4-benchmark/record/): the claim, the test and its outcome rule, and the evidence in the order it became public.\n- [Zero Babies, film 01](https://violema.com/films/zero-babies/): a 52-second film on how a 1993 study of 36 college students became a claim about babies, with each claim\'s sources, limits and date.\n- [PsychDoc](https://psychdoc.ai/): first scientific application.\n- [Website Terms of Use](https://violema.com/legal/terms/): public scientific website terms.\n- [Website Privacy Policy](https://violema.com/legal/privacy/): public scientific website information practices.\n');
-console.log(`Built seven static pages, one field page, two record pages, one film page${skipFilmMedia ? ' (no film media)' : ''}, the 404 page and ${corpora.length} source packets in company-site/dist.`);
+const libraryLinks=forecasts.map(q=>`
+- [${subject(q)}](https://violema.com${recordURL(q.claim)})`).join('');
+await writeFile(join(dist, 'llms.txt'), '# Violema\n\nViolema prepares scientific decision briefs for research funders. The worked example compares two papers from one trial and shows what would change the decision. Prepared demonstrations remain subject to independent scientific review.\n\n- [Method](https://violema.com/method/): source, claim, assumption, review and version records.\n- [Evidence lab](https://violema.com/demo/): one manually prepared PsychDoc packet; a demonstration, not universal scientific validity.\n- [About Violema](https://violema.com/about/): company charter, scientific governance, and divisions.\n- [Quantum advantage records](https://violema.com/fields/quantum-advantage/): draft protocols for committed tests of claims that a quantum-assisted workflow beats the strongest publicly tested classical methods on a defined problem, chemistry first.\n- [Fe₄S₄ benchmark record](https://violema.com/records/fe4s4-benchmark/): a draft committed test of one narrow quantum-advantage claim on an iron-sulfur benchmark, with its outcome rule written before any result counts.\n- [Fe₄S₄ full record](https://violema.com/records/fe4s4-benchmark/record/): the claim, the test and its outcome rule, and the evidence in the order it became public.\n- [Zero Babies, film 01](https://violema.com/films/zero-babies/): a 52-second film on how a 1993 study of 36 college students became a claim about babies, with each claim\'s sources, limits and date.\n- [PsychDoc](https://psychdoc.ai/): first scientific application.\n- [Website Terms of Use](https://violema.com/legal/terms/): public scientific website terms.\n- [Website Privacy Policy](https://violema.com/legal/privacy/): public scientific website information practices.\n\n## Evidence library\n\n- [Browse by field](https://violema.com/library/)\n- [The art of evidence](https://violema.com/art/)'+libraryLinks+'\n');
+console.log(`Built ${rendered.size} pages including the film${skipFilmMedia ? ' (no film media)' : ''}, and ${corpora.length} source packets in company-site/dist.`);
 
 const heroAssets = join(assets, 'violema-hero');
 await mkdir(join(dist, 'company-assets/violema-hero'), { recursive: true });

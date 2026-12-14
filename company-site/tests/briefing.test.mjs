@@ -27,8 +27,10 @@ test('the role select starts on a disabled "Choose one" and preselects no role',
   assert.deepEqual([...role.matchAll(/<option value="([a-z-]+)">([^<]+)<\/option>/g)].map(match => match[1]), briefingRoles.map(item => item.value));
 });
 
-test('the topic placeholder names both fields', async () => {
-  assert.match(await form(), /id="briefing-topic" name="topic" type="text" maxlength="200" placeholder="For example: psilocybin for depression, or a quantum chemistry benchmark"/);
+test('the topic field uses a short example and keeps the pilot contract', async () => {
+  assert.match(await form(), /<option value="pilot">A scoped decision brief/);
+  assert.ok((await form()).includes('for="briefing-message"><span data-field-label>Details</span>'));
+  assert.match(await form(), /id="briefing-topic" name="topic" type="text" maxlength="200" placeholder="A claim or paper title"/);
 });
 
 const allowed = { intents: briefingIntents.map(item => item.value), roles: briefingRoles.map(item => item.value), topicLimit: briefingLimits.topic };

@@ -1,11 +1,11 @@
 import { shell, longDate } from './pages.mjs';
 import { escapeHTML as e } from './render.mjs';
-import { pageFor } from './routes.mjs';
+import { filmAssetBase, pageFor } from './routes.mjs';
 
 // A film page: the film in both cuts, then its record. Every line the film speaks or shows is listed with its
 // sources and limits, and the sources are numbered as in the film. Content comes from data/films.mjs.
 
-export const filmAssetBase = film => `/company-assets/films/${film.slug}/`;
+export { filmAssetBase };
 // The served path of every media file the page links, for the build and the tests.
 export const filmMediaPaths = film => film.media.cuts.map(cut => `${filmAssetBase(film)}${cut.file}`);
 
@@ -104,7 +104,7 @@ function videoObject(film, route) {
 
 export function filmPage(film, route) {
   pageFor(route);
-  const head = `<section class="page-head record-head film-head"><div class="wrap"><nav class="legal-breadcrumb record-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Film ${film.number}</span></nav><p class="label">Violema film ${film.number} · ${film.runtime} seconds</p><h1>${e(film.title)}</h1><p class="lede">${e(film.lede)}</p><div class="actions"><a class="button button-primary" href="#film">Watch the film</a><a class="button button-secondary" href="#record">Read the record</a></div></div></section>`;
+  const head = `<section class="page-head record-head film-head"><div class="wrap"><nav class="legal-breadcrumb record-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Film ${film.number}</span></nav><p class="label">Violema film ${film.number} · ${film.runtime} seconds</p><h1>${e(film.title)}</h1><p class="lede">${e(film.lede)}</p><div class="actions"><a class="button button-primary" href="#film">Watch the film</a><a class="button button-secondary" href="#record">Read the record</a><a class="text-link" href="/library/music-transfer/">Interactive timeline ↗</a></div></div></section>`;
   const card = { image: `${filmAssetBase(film)}${film.media.card.file}`, ogAlt: film.media.card.alt, twitterAlt: film.media.card.alt };
-  return shell(route, `${film.title}, film ${film.number} | Violema`, film.description, [head, filmSection(film), recordSection(film), linesSection(film), sourcesSection(film), closeSection(film)].join(''), { card, structuredData: videoObject(film, route) });
+  return shell(route, `${film.title} | A short film about the Mozart effect | Violema`, film.description, [head, filmSection(film), recordSection(film), linesSection(film), sourcesSection(film), closeSection(film)].join(''), { card, structuredData: videoObject(film, route) });
 }

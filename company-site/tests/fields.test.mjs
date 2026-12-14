@@ -71,16 +71,14 @@ test('the benchmark page shows the latest dated amendment line and links the rec
   assert.match(await read(recordFiles[1]), /id="map-h"/, 'the anchor exists on the full record');
 });
 
-// The label names the field, so a visitor who has seen the Fe4S4 record knows where it lives.
-test('Quantum records in the header marks the field page, and the field while a record is open', async () => {
-  const link = html => {
-    const [, attributes, label] = html.match(new RegExp(`<nav class="primary-nav"[\\s\\S]*?<a href="${FIELD.route}"([^>]*)>([\\s\\S]*?)</a>`)) ?? [];
-    assert.equal(text(label ?? '').trim(), 'Quantum records', 'the full label stays in the link, even where the narrow desktop header hides "records" on screen');
-    return attributes;
-  };
-  assert.equal(link(await read(fieldFile)), ' aria-current="page"');
-  for (const file of recordFiles) assert.equal(link(await read(file)), ' aria-current="true"', file);
-  for (const file of ['index.html', 'demo/index.html', 'about/index.html']) assert.equal(link(await read(file)), '', file);
+test('the header prioritizes decisions and keeps the field discoverable in the footer', async () => {
+  for (const file of ['index.html', 'demo/index.html', 'about/index.html', fieldFile, ...recordFiles]) {
+    const html = await read(file);
+    const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
+    assert.ok(header.includes('href="/#brief"') && header.includes('href="/#vision"'));
+    assert.ok(!header.includes(FIELD.route));
+    assert.ok(html.slice(html.indexOf('<footer class="site-footer"')).includes(FIELD.route));
+  }
 });
 
 test('home and About list the field beside the other applications', async () => {
@@ -95,8 +93,7 @@ test('home and About list the field beside the other applications', async () => 
   assert.doesNotMatch(about, /Interactive architecture|Active architecture|until claims break|stays clean/, 'About in a plainer register');
 });
 
-// Someone who types violema.com after seeing the Fe4S4 record elsewhere finds the field in the hero, not 7 screens down.
-test('the home hero lists the field after PsychDoc, and the applications card opens the record', async () => {
+test('the hero links to PsychDoc and quantum records, and the examples keep the draft record visible', async () => {
   const home = await read('index.html');
   const family = home.match(/<div class="hero-family">[\s\S]*?<\/div>/)[0];
   assert.deepEqual([...family.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]), ['https://psychdoc.ai', FIELD.route]);
@@ -106,6 +103,7 @@ test('the home hero lists the field after PsychDoc, and the applications card op
   assert.ok(entry.includes('Draft protocol, not yet registered. Fe₄S₄ benchmark.'), 'the status comes first, so it shows on the first screen');
   const applications = home.match(/<section [^>]*id="applications"[\s\S]*?<\/section>/)[0];
   const card = applications.match(/<article [^>]*aria-labelledby="quantum-title"[\s\S]*?<\/article>/)[0];
+  assert.ok(card.includes('Draft protocol, not yet registered'));
   assert.ok(linkText(card, FIELD.route).includes('Explore the quantum advantage records'));
   assert.ok(linkText(card, FE4S4_ROUTE).includes('Open the Fe₄S₄ record'));
   // Only the record's own status wording may mention registration or review.

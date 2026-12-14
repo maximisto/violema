@@ -23,9 +23,8 @@ export const ZERO_BABIES = deepFreeze({
   runtime: 52,
   checked: '2026-11-15',
   // 'draft' shows the draft note under the player. With the final media in place, set 'final' and the release date.
-  status: 'draft',
-  published: null,
-  draftNote: 'Draft cut. Music and sound are still to come. The final film replaces this file.',
+  status: 'final',
+  published: '2026-12-14',
   description: 'A 52-second film on how a 1993 study of 36 college students became a claim about babies. With each claim it makes, its sources, its limits and its date.',
   lede: 'In 1993, a study of 36 college students reported a short-lived effect of Mozart on spatial tasks. By 1998, Georgia’s governor asked for $105,000 to send classical music to every newborn in the state. This film follows the claim. Below it is the record: each claim, with its sources, its limits and its date.',
 
@@ -35,8 +34,8 @@ export const ZERO_BABIES = deepFreeze({
     captions: 'zero-babies.en.vtt',
     card: { file: 'zero-babies-card.jpg', alt: 'A still from Zero Babies, a Violema film: a baby in a crib beside the words 0 babies.' },
     cuts: [
-      { id: 'wide', label: 'Wide', ratio: '2.39:1', file: 'zero-babies-wide-e422f2c9.mp4', sha256: 'e422f2c9babbf3b0669c0f7a7a19ed3e13af43148bbafd1945a8363699ed28e3', bytes: 17439371, width: 1920, height: 804, poster: 'zero-babies-wide-poster.webp' },
-      { id: 'vertical', label: 'Vertical', ratio: '9:16', file: 'zero-babies-vertical-6eee4604.mp4', sha256: '6eee4604a0c42a0d5e95a4422b440a846292a6b9cde71a33001fa5ef775ff830', bytes: 16026884, width: 1080, height: 1920, poster: 'zero-babies-vertical-poster.webp' },
+      { id: 'wide', label: 'Wide', ratio: '2.39:1', file: 'zero-babies-wide-641849a1.mp4', sha256: '641849a10a46c9004d8c8e240b35d5b7fa5ef13679f3fce190b04ac9079609ac', bytes: 18023122, width: 1920, height: 804, poster: 'zero-babies-wide-poster.webp' },
+      { id: 'vertical', label: 'Vertical', ratio: '9:16', file: 'zero-babies-vertical-c9e3cc2f.mp4', sha256: 'c9e3cc2fc0dbeed29fb4609f2abe9e23d77a4703b857171976dfd0469211e10d', bytes: 16610635, width: 1080, height: 1920, poster: 'zero-babies-vertical-poster.webp' },
     ],
   },
 
@@ -129,6 +128,7 @@ export const ZERO_BABIES = deepFreeze({
     'The opening line voices the popular claim. It does not quote any real advertisement.',
     'The record near the end is an animation, not a screen recording of a product.',
     'The voices are generated.',
+    'The December 2026 release adds an original score and sound design.',
     'Six sources, numbered in the film as on this page.',
   ],
 

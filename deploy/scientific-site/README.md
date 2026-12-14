@@ -14,6 +14,8 @@ Since release `20261016-d673fe0-not-found` (activated 2026-10-16, see [its packe
 
 `routing.mjs` and the rendered templates model that contract. The live vhost also carries `/stats/` for visit statistics (see `company-site/README.md`); this packet does not model it. The live change was made as a marked overlay on the existing vhost, not by installing `cutover.nginx.conf.template`. The [migration handoff](../../docs/handoffs/2026-10-10-scientific-site-migration.md) predates it and still describes the earlier 302 plan.
 
+The library and art routes come from the company page registry. Generate just their exact read-only locations with `node deploy/scientific-site/library.mjs`. Install that block inside the existing HTTPS company server, alongside the films block. The full migration templates are historical and must never replace the live vhost or its API restrictions.
+
 ## Offline commands
 
 ```sh

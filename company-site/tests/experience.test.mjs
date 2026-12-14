@@ -31,7 +31,7 @@ test('the guided journey preserves the claim, its limits and every cited source 
   assert.doesNotMatch(html, /<details[^>]*class="full-map"/);
   assert.match(html, /href="#evidence-map"/);
   const chapters = [...html.matchAll(/<section[^>]+id="([^"]+)"[^>]+data-chapter/g)].map(match => match[1]);
-  assert.deepEqual(chapters, ['overview', 'evidence', 'method', 'applications', 'connect']);
+  assert.deepEqual(chapters, ['overview', 'example', 'brief', 'vision', 'evidence', 'method', 'applications', 'connect']);
 });
 
 test('the prepaint theme handles denied storage and rejects arbitrary stored values', () => {
@@ -273,4 +273,43 @@ test('mobile navigation opens accessibly and closes on Escape, departure, naviga
   }
   assert.match(html, /aria-controls="primary-navigation" hidden data-menu-control/);
   assert.match(html, /<nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">/);
+});
+
+test('the evidence lab separates published reports and simulated evidence', () => {
+  const story = html.slice(html.indexOf('id="example"'), html.indexOf('id="brief"'));
+  assert.match(story, /<canvas aria-hidden="true">/);
+  assert.match(story, /data-tour>.*Play the story/);
+  assert.match(story, /aria-live="polite" aria-atomic="true"/);
+  assert.deepEqual([...story.matchAll(/data-paper="(.*?)" aria-pressed="true"/g)].map(m=>m[1]), ['primary','outcomes']);
+  assert.deepEqual([...story.matchAll(/data-add="(.*?)" aria-pressed="false"/g)].map(m=>m[1]), ['visit','independent']);
+  assert.ok(story.includes('Hypothetical primary outcome'));
+  assert.ok(story.includes('Independent review pending'));
+});
+
+test('the library shares the embedded archive, with a fallback to the full record', () => {
+  assert.equal(html.match(/data-map-data/g).length, 1);
+  const library = html.slice(html.indexOf('id="atlas"'),html.indexOf('id="evidence"'));
+  assert.match(library, /23 claims and 24 papers/);
+  assert.match(library, /data-collections/);
+  assert.deepEqual([...library.matchAll(/data-field="([a-z]+)"/g)].map(m=>m[1]), ['health','life','computing','education']);
+  assert.match(library, /My forecasts/);
+  assert.match(library, /href="#evidence-map"/);
+});
+
+test('the shared About shell never starts readers without the library data',async()=>{
+  const entry=(await readFile(new URL('../browser/site.mjs',import.meta.url),'utf8'))
+    .replace(/^import .+;$/gm,'').replaceAll('import(','loadModule(');
+  function modules(selectors){
+    const loaded=[];
+    vm.runInNewContext(entry,{
+      location:{hash:''},window:{addEventListener(){}},
+      document:{querySelector:s=>selectors.includes(s),querySelectorAll:()=>[],getElementById:()=>null},
+      loadModule:name=>loaded.push(name)
+    });
+    return loaded;
+  }
+  const shell=['.home-experience'];
+  assert.deepEqual(modules(shell),['./experience.mjs']);
+  assert.deepEqual(modules([...shell,'[data-collections]','[data-map-data]','.observatory','[data-library]']),
+    ['./experience.mjs','./observatory.mjs','./atlas.mjs']);
 });

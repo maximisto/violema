@@ -50,7 +50,7 @@ test('the film page is public and lays out the film, the record, every line and 
   assert.ok(FILMS.includes(film));
   assert.ok(html.includes(`<link rel="canonical" href="https://violema.com${ZERO_BABIES_ROUTE}">`));
   assert.ok(html.includes('<meta name="robots" content="index,follow">'));
-  assert.equal(html.match(/<title>([^<]+)<\/title>/)[1], 'Zero Babies, film 01 | Violema');
+  assert.equal(html.match(/<title>([^<]+)<\/title>/)[1], 'Zero Babies | A short film about the Mozart effect | Violema');
   for (const sheet of ['records.css', 'films.css']) assert.ok(html.includes(`<link rel="stylesheet" href="/company-assets/${sheet}">`), sheet);
   assert.ok(html.includes(`<meta property="og:image" content="https://violema.com${filmAssetBase(film)}${film.media.card.file}">`), 'the share card is a still from the film');
   const order = ['id="film"', 'id="record"', 'id="lines"', 'id="sources"', 'id="limits-title"'].map(id => html.indexOf(id));
@@ -79,13 +79,14 @@ test('the player offers both cuts with posters and captions, and never plays on 
 
 test('the draft note shows while the film is a draft, and search engines get a VideoObject only once it is released', async () => {
   const html = await read(pageFile);
-  assert.equal(film.status, 'draft');
-  assert.ok(html.includes(`<span class="pill">Draft cut</span><span>${film.draftNote}</span>`));
-  assert.doesNotMatch(html, /VideoObject/);
-  const released = filmPage({ ...film, status: 'final', published: '2026-12-01' }, ZERO_BABIES_ROUTE);
+  assert.equal(film.status, 'final');
+  const draft=filmPage({...film,status:'draft',published:null,draftNote:'Test cut'},ZERO_BABIES_ROUTE);
+  assert.match(draft,/Draft cut/);
+  assert.doesNotMatch(draft,/VideoObject/);
+  const released = html;
   assert.doesNotMatch(released, /Draft cut/);
   const data = JSON.parse(released.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"VideoObject"[\s\S]*?)<\/script>/)[1]);
-  assert.equal(data.uploadDate, '2026-12-01');
+  assert.equal(data.uploadDate, film.published);
   assert.equal(data.duration, 'PT52S');
   assert.equal(data.contentUrl, `https://violema.com${filmMediaPaths(film)[0]}`);
 });
@@ -155,4 +156,22 @@ test('the served films are the pinned files', { skip: skipMedia && 'VIOLEMA_SKIP
     assert.equal((await stat(file)).size, cut.bytes, cut.file);
     assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'), cut.sha256, cut.file);
   }
+});
+
+test('the home film uses checked scene times, native captions and links into its record', async () => {
+  const html = await read('index.html');
+  const vision = html.match(/<section [^>]*id="vision"[\s\S]*?<\/section>/)[0];
+  assert.ok(vision.includes('href="/films/zero-babies/"'));
+  assert.doesNotMatch(vision, /Screening mix/);
+  assert.match(vision, /Original score and sound design/);
+  assert.match(vision, /<video controls playsinline preload="none"/);
+  assert.doesNotMatch(vision, /autoplay/);
+  assert.ok(vision.includes(filmMediaPaths(film)[0]));
+  assert.ok(vision.includes(film.media.captions));
+  const times = [...vision.matchAll(/data-at="([^"]+)"/g)].map(match => Number(match[1]));
+  assert.deepEqual(times, ['Hook','The study','The claim travels','Callback','Why now'].map(beat => film.lines.find(line => line.beat === beat).at));
+  const record = await read(pageFile);
+  const links = [...vision.matchAll(/href="\/films\/zero-babies\/#([^"]+)"/g)];
+  assert.equal(links.length, times.length);
+  for (const [, id] of links) assert.ok(record.includes(`id="${id}"`), id);
 });

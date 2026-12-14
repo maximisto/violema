@@ -25,7 +25,7 @@ export const briefingRoles = [
 // a commercial enquiry: no organization is needed, but the message is the whole request.
 export const briefingIntents = [
   { value: 'briefing', label: 'An evidence briefing', submit: 'Request a briefing', prompt: 'The decision you are making, your timeline, the questions that matter most.' },
-  { value: 'pilot', label: 'A commissioned synthesis', submit: 'Request a synthesis', prompt: 'The field, the question and the decision the synthesis would inform.' },
+  { value: 'pilot', label: 'A scoped decision brief', submit: 'Discuss a brief', prompt: 'When does your committee meet? What choice does it face?' },
   { value: 'expert-review', label: 'To review the science', submit: 'Offer to review', prompt: 'Your field, and the record or claim you would review.' },
   { value: 'correction', label: 'A correction', submit: 'Send correction', prompt: 'Which page and claim, what is wrong, and where the evidence is.', record: true },
   { value: 'privacy', label: 'A privacy request', submit: 'Send privacy request', prompt: 'What you want us to do: show, correct or delete what we hold about you.', record: true },
@@ -36,7 +36,7 @@ export const briefingLimits = { name: 120, organization: 160, topic: 200, messag
 const options = (list, selected) => list.map(item => `<option value="${item.value}"${item.value === selected ? ' selected' : ''}>${e(item.label)}</option>`).join('');
 
 function field(id, label, control, { optional = false } = {}) {
-  return `<div class="briefing-field" data-briefing-field="${id}"><label class="briefing-label" for="briefing-${id}">${e(label)}<span class="briefing-optional" data-briefing-optional${optional ? '' : ' hidden'}>Optional</span></label>${control}<p class="briefing-error" id="briefing-${id}-error" data-briefing-error hidden></p></div>`;
+  return `<div class="briefing-field" data-briefing-field="${id}"><label class="briefing-label" for="briefing-${id}"><span data-field-label>${e(label)}</span><span class="briefing-optional" data-briefing-optional${optional ? '' : ' hidden'}>Optional</span></label>${control}<p class="briefing-error" id="briefing-${id}-error" data-briefing-error hidden></p></div>`;
 }
 
 const input = (id, type, extra = '') => `<input class="briefing-control" id="briefing-${id}" name="${id}" type="${type}" ${extra}>`;
@@ -45,7 +45,7 @@ const input = (id, type, extra = '') => `<input class="briefing-control" id="bri
 export function briefingForm() {
   const first = briefingIntents[0];
   return `<form class="briefing-form" id="briefing" action="${BRIEFING_ENDPOINT}" method="post" novalidate aria-labelledby="briefing-title" data-briefing-form data-briefing-intents="${e(JSON.stringify(briefingIntents.map(({ value, submit, prompt, record }) => ({ value, submit, prompt, record: Boolean(record) }))))}">`
-    + `<h3 class="briefing-title" id="briefing-title">Request a briefing</h3>`
+    + `<h3 class="briefing-title" id="briefing-title">Contact Violema</h3><p class="briefing-note">Use public information only. Please omit patient details and confidential material.</p>`
     + `<p class="briefing-status" data-briefing-status role="alert" hidden></p>`
     + `<div class="briefing-grid">`
     + field('intent', 'What do you need?', `<select class="briefing-control" id="briefing-intent" name="intent" required>${options(briefingIntents, first.value)}</select>`)
@@ -53,8 +53,8 @@ export function briefingForm() {
     + field('name', 'Name', input('name', 'text', `required maxlength="${briefingLimits.name}" autocomplete="name" aria-describedby="briefing-name-error"`))
     + field('email', 'Work email', input('email', 'email', 'required autocomplete="email" inputmode="email" aria-describedby="briefing-email-error"'))
     + field('organization', 'Organization', input('organization', 'text', `maxlength="${briefingLimits.organization}" autocomplete="organization" aria-describedby="briefing-organization-error"`))
-    + field('topic', 'Research question or field', input('topic', 'text', `maxlength="${briefingLimits.topic}" placeholder="For example: psilocybin for depression, or a quantum chemistry benchmark" aria-describedby="briefing-topic-error"`), { optional: true })
-    + field('message', 'Anything we should know', `<textarea class="briefing-control" id="briefing-message" name="message" rows="5" maxlength="${briefingLimits.message}" placeholder="${e(first.prompt)}" aria-describedby="briefing-message-error"></textarea>`, { optional: true })
+    + field('topic', 'Claim or research question', input('topic', 'text', `maxlength="${briefingLimits.topic}" placeholder="A claim or paper title" aria-describedby="briefing-topic-error"`), { optional: true })
+    + field('message', 'Details', `<textarea class="briefing-control" id="briefing-message" name="message" rows="5" maxlength="${briefingLimits.message}" placeholder="${e(first.prompt)}" aria-describedby="briefing-message-error"></textarea>`, { optional: true })
     + `</div>`
     // A trap for form-filling bots: hidden from people and assistive technology, and the handler
     // discards any request that fills it.

@@ -9,7 +9,9 @@ export const notFoundPage = '/404.html';
 
 // Kept by hand in the order the committed templates were rendered: each route also needs a location on the live
 // vhost. tests/routing.test.mjs checks the list against the company site's page registry (company-site/lib/routes.mjs).
-const companyDirectories = ['/method', '/demo', '/review', '/about', '/legal/terms', '/legal/privacy', '/fields/quantum-advantage', '/records/fe4s4-benchmark', '/records/fe4s4-benchmark/record', '/films/zero-babies'];
+import { PAGES } from '../../company-site/lib/routes.mjs';
+export const libraryDirectories = PAGES.filter(p=>p.route==='/art/' || p.route.startsWith('/library/')).map(p=>p.route.slice(0,-1));
+const companyDirectories = ['/method', '/demo', '/review', '/about', '/legal/terms', '/legal/privacy', '/fields/quantum-advantage', '/records/fe4s4-benchmark', '/records/fe4s4-benchmark/record', '/films/zero-babies', ...libraryDirectories];
 // Exact company routes and the built file each serves, mirroring the live overlay.
 export const companyPages = [
   ['/', '/index.html'], ['/index.html', '/index.html'],

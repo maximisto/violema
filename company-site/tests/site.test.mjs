@@ -74,7 +74,7 @@ for(const [route,file] of pages)test(`${route} is meaningful HTML with correct m
   assert.match(html,/<html lang="en">/);
   assert.match(html,/<meta name="description" content="[^\"]{40,}/);
   assert.ok(html.includes(`rel="canonical" href="https://violema.com${route}"`));
-  assert.ok(html.includes(`<meta name="robots" content="${route === '/review/' ? 'noindex,follow' : 'index,follow'}">`));
+  assert.ok(html.includes(`<meta name="robots" content="${PAGES.find(p=>p.route===route).indexable ? 'index,follow' : 'noindex,follow'}">`));
   assert.match(html,/id="main"/);
   assert.doesNotMatch(html,/href="https:\/\/agent\.purpleorange\.ai/);
   // The old workspace moved to agent.purpleorange.ai; violema.com no longer serves or links its pages.
@@ -124,7 +124,7 @@ test('website policies are reachable from every company footer without replacing
 
 test('titles use the house separators',async()=>{
   const title=async file=>(await readFile(join(dist,file),'utf8')).match(/<title>([^<]+)<\/title>/)[1];
-  assert.equal(await title('index.html'),'Scientific evidence systems | Violema');
+  assert.equal(await title('index.html'),'Scientific decision briefs for research funders | Violema');
   assert.equal(await title('method/index.html'),'Scientific evidence method | Violema');
   assert.equal(await title('demo/index.html'),'Scientific evidence examples | Violema');
 });
@@ -421,7 +421,7 @@ test('approved copy: the copyright line; the materials example is no longer pres
   }
   const home=await readFile(join(dist,'index.html'),'utf8');
   assert.doesNotMatch(home,/Oryx|Third example/);
-  assert.match(home,/<p class="label">Second example<\/p><h3 id="quantum-title">/);
+  assert.match(home,/<p class="label">Quantum chemistry<\/p><h3 id="quantum-title">/);
   // Dated history: the packet and its archived revision stay downloadable, unchanged, though no page links them.
   const materials=corpora.find(c=>c.id==='perovskite-stability');
   assert.ok((await readFile(join(dist,'company-assets/data/perovskite-stability.json'))).equals(await readFile(join(root,'data/perovskite-stability.json'))));
@@ -475,13 +475,28 @@ test('the home page build is deterministic',async()=>{
   assert.equal(await readFile(join(dist,'index.html'),'utf8'),first,'a separate build process produced the same bytes');
 });
 
-test('the home hero offers two actions, and its briefing button lands on the form in the closing chapter',async()=>{
+test('the home hero offers two actions, and the example and scope precede the inquiry',async()=>{
   const html=await readFile(join(dist,'index.html'),'utf8');
   const hero=html.match(/<section class="hero experience-hero"[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /Know which<\/span> <span[^>]*>conclusions hold\.<\/span><span[^>]*>And why\.<\/span>/);
+  assert.ok(hero.includes('href="#example">Take a closer look'));
+  assert.equal(html.match(/data-trace-story/g).length, 1);
+  assert.ok(hero.includes('data-trace-story'));
   const actions=hero.match(/<div class="actions">[\s\S]*?<\/div>/)[0];
-  assert.match(actions,/^<div class="actions"><a class="button button-primary" href="#evidence">Follow the evidence /,'the primary action still leads');
+  assert.match(actions,/^<div class="actions"><a class="button button-primary" href="#example">Follow the evidence /,'the primary action still leads');
   assert.equal((actions.match(/class="button /g)||[]).length,2,'exactly two buttons in the hero');
   assert.match(actions,/<a class="button button-secondary" href="#briefing">Request a briefing <span aria-hidden="true">↓<\/span><\/a>/,'the second button stays on this site');
+  const example = html.slice(html.indexOf('id="example"'), html.indexOf('id="brief"'));
+  for (const source of ['36322843', '36740140', 'NCT03775200']) assert.ok(example.includes(source));
+  for (const stage of ['Source check','Conclusion','Next decision']) assert.ok(example.includes(stage));
+  assert.match(example,/Two papers, one trial/);
+  assert.match(example,/data-mode>Published evidence/);
+  assert.match(example,/Simulated additions never enter the record/);
+  const brief = html.slice(html.indexOf('id="brief"'), html.indexOf('id="evidence"'));
+  assert.match(brief, /six months of delivery, naming the funder/);
+  assert.match(brief, /approve the conclusions before delivery/);
+  assert.ok(brief.includes('href="#briefing" data-discuss'));
+  assert.ok(brief.includes('https://psychdoc.ai/research-briefings#scoped-brief'));
   const closing=html.match(/<section class="experience-chapter chapter-connect"[\s\S]*?<\/section>/)[0];
   assert.match(closing,/<form class="briefing-form" id="briefing" action="\/api\/briefing" method="post" novalidate aria-labelledby="briefing-title" data-briefing-form data-briefing-intents="[^"]+">/,'the form is the closing chapter\'s action and the address every briefing link uses');
   assert.ok(closing.includes('<a class="text-link" href="/review/">Here to review the science? '),'the reviewer path stays beside the form');

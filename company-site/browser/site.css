@@ -734,6 +734,7 @@ h1 + .lede, h2 + .lede { margin-top: 20px; }
 }
 .trace-meta code { font-size: var(--text-caption); line-height: 1.65; }
 .trace-locator {
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;

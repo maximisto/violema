@@ -136,3 +136,19 @@ test('the live-vhost films snippet holds exactly the modelled film routes and ty
   for (const block of snippet.split('location ').slice(1)) for (const header of ['X-Content-Type-Options "nosniff"', 'X-Frame-Options "SAMEORIGIN"', 'Referrer-Policy "strict-origin"']) assert.ok(block.includes(`add_header ${header} always;`), header);
   assert.match(snippet, /^    # BEGIN VIOLEMA FILMS\n[\s\S]*\n    # END VIOLEMA FILMS\n$/);
 });
+
+test('library overlay serves all and only registered reading routes with read-only headers',async()=>{
+  const { renderLibrary }=await import('../library.mjs');
+  const snippet=renderLibrary();
+  const expected=PAGES.filter(p=>p.route.startsWith('/library/')||p.route==='/art/');
+  const blocks=snippet.split('    location = ').slice(1);
+  assert.equal(blocks.length,expected.length*3);
+  for(const {route,file} of expected){
+    for(const path of [route,route.slice(0,-1),'/'+file]){
+      const block=blocks.find(b=>b.startsWith(path+' {'));
+      assert.ok(block?.includes('try_files /'+file+' =404;'),path);
+      assert.ok(block.includes('if ($request_method !~ ^(GET|HEAD)$) { return 405; }'));
+      assert.ok(block.includes('add_header X-Frame-Options "SAMEORIGIN" always;'));
+    }
+  }
+});

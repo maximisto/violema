@@ -73,6 +73,13 @@ if (briefing) {
   import('./briefing.mjs').then(({ enhanceBriefingForm }) => {
     for (const type of early) briefing.removeEventListener(type, note);
     enhanceBriefingForm(briefing, { touched });
+    // Use the existing pilot intent without a reload that could discard a draft.
+    document.querySelector('[data-discuss]')?.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const intent = briefing.elements.intent;
+      intent.value = 'pilot';
+      intent.dispatchEvent(new Event('change', { bubbles: true }));
+    });
   });
 }
 
@@ -180,10 +187,15 @@ if (map) {
 }
 
 if (document.querySelector('.home-experience')) import('./experience.mjs');
+// About shares the page shell, but only the homepage embeds the two datasets.
+if (document.querySelector('[data-collections]') && document.querySelector('[data-map-data]')) {
+  if (document.querySelector('.observatory')) import('./observatory.mjs');
+  if (document.querySelector('[data-library]')) import('./atlas.mjs');
+}
 
 if (document.querySelector('[data-diagram]')) import('./diagrams.mjs');
 if (document.querySelector('[data-fe4s4]')) import('./fe4s4.mjs');
-if (document.querySelector('[data-film]')) import('./film.mjs');
+if (document.querySelector('[data-film], [data-vision-film]')) import('./film.mjs');
 
 // A short entrance orients both six-step overviews. Selection stays with the reader;
 // there is no Replay control for a purely presentational fade.

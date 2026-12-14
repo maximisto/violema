@@ -51,6 +51,7 @@ export function enhanceBriefingForm(form, { touched = new Set() } = {}) {
   const applyIntent = () => {
     const intent = intents.find(item => item.value === control('intent').value) || intents[0];
     submit.textContent = intent.submit;
+    slot('message').querySelector('[data-field-label]').textContent = intent.value === 'pilot' ? 'Decision and deadline' : 'Details';
     control('message').placeholder = intent.prompt;
     optionalOf('organization').hidden = Boolean(intent.record) === false;
     optionalOf('message').hidden = Boolean(intent.record);

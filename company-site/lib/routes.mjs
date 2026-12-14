@@ -1,9 +1,10 @@
-// Routes shared by the page shell, the field page and the records, kept free of imports so
-// pages.mjs and records.mjs can both read them without importing each other at load time.
+import { forecasts } from './questions.mjs';
+export const recordURL = id => '/library/'+id+'/';
 export const FIELD = { route: '/fields/quantum-advantage/', name: 'Quantum advantage' };
 export const FE4S4_ROUTE = '/records/fe4s4-benchmark/';
 export const FE4S4_RECORD_ROUTE = '/records/fe4s4-benchmark/record/';
 // Film 01 and the record behind it; its content and media pins are in data/films.mjs.
+export const filmAssetBase = film => `/company-assets/films/${film.slug}/`;
 export const ZERO_BABIES_ROUTE = '/films/zero-babies/';
 
 // Every page the build writes, in sitemap order. An indexable page carries index,follow and is listed in
@@ -22,6 +23,9 @@ export const PAGES = Object.freeze([
   { route: ZERO_BABIES_ROUTE, indexable: true },
   { route: '/legal/terms/', indexable: true },
   { route: '/legal/privacy/', indexable: true },
+  { route: '/library/', indexable: true },
+  { route: '/art/', indexable: true },
+  ...forecasts.map(q => ({ route: recordURL(q.claim), indexable: true })),
   // nginx serves the 404 page at whatever address missed, so it has no canonical URL of its own.
   { route: '/404', indexable: false, notFound: true },
 ].map(page => Object.freeze({ ...page, file: page.notFound ? '404.html' : `${page.route.slice(1)}index.html` })));

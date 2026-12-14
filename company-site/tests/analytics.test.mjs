@@ -40,7 +40,7 @@ test('privacy keeps its live no-analytics wording while the switch is off', () =
   assert.ok(text.includes('advertising trackers, or analytics scripts'));
   assert.ok(text.includes("Do Not Track signal does not change their behavior"));
   assert.ok(!text.includes('Umami'));
-  // The People we contact revision (2026-10-26) is later than the pre-analytics date, so it is the effective date.
+  // The forecast journal revision (2026-12-14) is later than the pre-analytics date, so it is the effective date.
   assert.equal(buildLegalPolicies(OFF)[1].updatedAt, privacyRevisedAt);
 });
 
@@ -48,7 +48,7 @@ test('privacy describes the statistics, the four counted actions, Do Not Track a
   const policies = buildLegalPolicies(ON);
   const text = privacyText(policies);
   assert.equal(policies[1].updatedAt, ON.policyDate > privacyRevisedAt ? ON.policyDate : privacyRevisedAt);
-  assert.equal(buildLegalPolicies({ ...ON, policyDate: '2026-12-01' })[1].updatedAt, '2026-12-01', 'a later analytics policy date still wins');
+  assert.equal(buildLegalPolicies({ ...ON, policyDate: '2027-01-01' })[1].updatedAt, '2027-01-01', 'a later analytics policy date still wins');
   for (const phrase of ['Umami', 'stores nothing on your device', 'Neither the IP address nor the full browser description is stored', 'changes every month', 'four actions', 'never anything you type or the value you choose', 'no visit statistics are recorded', `${ANALYTICS_RETENTION_MONTHS} months`, 'Turning on Do Not Track stops visit statistics']) {
     assert.ok(text.includes(phrase), phrase);
   }

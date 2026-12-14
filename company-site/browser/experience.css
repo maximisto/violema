@@ -582,3 +582,70 @@ textarea.briefing-control { min-height: 132px; resize: vertical; }
   .chapter-connect .connect-heading, .chapter-connect .briefing-form, .chapter-connect .connect-review { grid-column: 1; }
   .chapter-connect .closing-evidence { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: calc(var(--header-height) + 40px); margin-top: 120px; }
 }
+
+/* The page already reserves the sticky header in scroll-padding. */
+.home-experience .experience-chapter { scroll-margin-top: -16px; }
+.decision-brief { padding-block: clamp(44px, 4.2vw, 76px); }
+.decision-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(42px, 7vw, 108px); }
+.decision-grid .lede { margin: 22px 0 0; max-width: 43ch; }
+.decision-grid h2 { text-wrap: balance; }
+.decision-grid h3 { font: 600 clamp(1.5rem, 2.1vw, 2rem)/1.13 var(--font-display); letter-spacing: -.025em; }
+.brief-disclosure { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--text-caption); }
+.brief-price { margin: 28px 0 0; font: 600 1.375rem var(--font-display); color: var(--accent); }
+.decision-brief .brief-disclosure { margin-top: 18px; }
+.brief-contents { padding-top: 6px; }
+.brief-contents dl { margin: 22px 0; }
+.brief-contents dt { border-top: 1px solid var(--line); padding-top: 14px; font-weight: 600; }
+.brief-contents dd { margin: 4px 0 14px; color: var(--ink-2); }
+.version-note { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: var(--text-caption); }
+.version-note strong { display: block; margin-bottom: 6px; color: var(--ink); }
+@media (max-width: 899px) {
+  .decision-grid { grid-template-columns: 1fr; gap: 32px; }
+  .decision-grid .lede { max-width: 60ch; }
+  .decision-grid .chapter-label { margin-bottom: 18px; }
+}
+@media (max-width: 620px) {
+  .decision-brief { padding-block: 40px; }
+  .decision-grid .lede { margin-top: 14px; font-size: 1rem; line-height: 1.5; }
+}
+
+/* Film and source notes share one dark viewing surface in both themes. */
+.vision {
+  --ink: #f6f5fa;
+  --ink-2: #ced0df;
+  --accent: #c5b6ff;
+  --chapter-line: #454055;
+  color: var(--ink);
+  background: #161523;
+  padding-block: clamp(48px, 6vw, 96px);
+}
+.vision .decision-grid { align-items: center; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(36px, 6vw, 92px); }
+.vision .lede + p { color: var(--ink-2); margin: 18px 0 24px; }
+.vision-film { min-width: 0; margin: 0; }
+.vision-film figcaption { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+.vision-film figcaption strong { font: 600 1.5rem/1.2 var(--font-display); letter-spacing: -.025em; }
+.vision-film figcaption span, .vision-film small { color: var(--ink-2); font-size: .9375rem; }
+.vision-film video { width: 100%; height: auto; border-radius: 8px; display: block; background: #070710; }
+.vision-film small { display: block; margin-top: 8px; }
+.scene-list:not([hidden]) { display: grid; grid-template-columns: repeat(5,1fr); border-bottom: 1px solid var(--chapter-line); }
+.scene-list button { display: grid; align-content: start; justify-items: start; gap: 3px; font: 550 1rem/1.35 var(--font-display); background: transparent; border: 0; border-bottom: 3px solid transparent; color: var(--ink-2); padding: 16px 0 12px; cursor: pointer; }
+.scene-list span { font: 500 .875rem/1.4 var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent); }
+.scene-list button:hover, .scene-list button[aria-current=time] { color: var(--ink); border-color: var(--accent); }
+.scene-list button[aria-current=time] span { color: #f2ba97; }
+.scene-notes:not([hidden]) { display: grid; }
+.scene-notes p { grid-area: 1/1; color: var(--ink-2); margin: 16px 0; }
+.scene-notes p[hidden] { display: block !important; visibility: hidden; }
+.vision-film a:hover, .vision .text-link:hover { color: white; }
+@media (max-width: 899px) {
+  .vision .decision-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .vision { padding-block: 32px; }
+  .vision .decision-grid { gap: 24px; }
+  .vision .lede + p { margin: 12px 0; line-height: 1.5; }
+  .vision-film figcaption { margin-bottom: 10px; }
+  .scene-list button { font-size: .875rem; padding: 12px 0 9px; }
+  .scene-notes p { margin: 12px 0; line-height: 1.5; }
+  .vision-film figcaption strong { font-size: 1.25rem; }
+  .vision-film figcaption span { font-size: .875rem; }
+}

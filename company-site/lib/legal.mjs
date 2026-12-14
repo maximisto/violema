@@ -1,8 +1,8 @@
 import { analytics, analyticsEnabled, ANALYTICS_BACKUP_EXPIRY_DAYS, ANALYTICS_RETENTION_MONTHS } from './analytics.mjs';
 
 export const legalUpdatedAt = '2026-10-12';
-// The privacy policy gained section 3, People we contact, on this date; its effective date never falls below it.
-export const privacyRevisedAt = '2026-10-26';
+// Includes local forecast history and review notes.
+export const privacyRevisedAt = '2026-12-14';
 const later = (a, b) => (a > b ? a : b);
 
 // The privacy page describes visit statistics exactly when the tracker renders: both read analytics.websiteId, so a
@@ -82,7 +82,7 @@ export function buildLegalPolicies(config = analytics) {
         html: `<p><strong>Website requests.</strong> Hosting and security systems may receive ordinary request information, such as your IP address, request time, requested page or file, browser information, referring page when supplied, and response or error information. Your browser may also attach cookies already associated with this domain from an earlier workspace visit.</p>
 <p><strong>Correspondence.</strong> If you contact us, we receive your email address, any name or affiliation you provide, message content, attachments, and related correspondence. Provide only what is needed for your inquiry. Do not send patient information, credentials, or confidential research through ordinary email.</p>
 <p><strong>Briefing form.</strong> The form on the homepage sends Violema, Inc. your name, work email, organization, the role and request type you choose, and any research question or message you add, with the time, the page it was sent from, and your browser's description. It does not record your IP address. The request is stored on our server and emailed to the people who answer it; we reply by email. Provide only what the request needs, and keep patient information, credentials, and confidential research out of it.</p>
-<p><strong>Demonstration controls.</strong> Map filters, selected views, and illustrative adjustments run in browser memory or the URL fragment after the # character. The scientific pages do not submit these selections to Violema or an AI provider.${when(' Visit statistics count that a few of these controls were used, never the values chosen (section 4).', '')} A copied link or your browser history may retain a selected view.</p>`,
+<p><strong>Demonstration controls.</strong> Lab adjustments run in your browser. A link may identify a collection, record or selected view in its address. A requested address can appear in server logs.${when(' Visit statistics count that a few of these controls were used, never the values chosen (section 4).', '')} A copied link or your browser history may retain a selected view.</p>`,
       },
       {
         id: 'people-we-contact',
@@ -97,7 +97,8 @@ export function buildLegalPolicies(config = analytics) {
       {
         id: 'cookies-tracking',
         title: '4. Cookies, analytics, and tracking signals',
-        html: `<p>The scientific pages use localStorage to remember your light or dark appearance choice in this browser, under the key <code>violema-theme</code>. This preference is not sent to Violema or an AI provider. You can change it using the appearance control or remove it by clearing this website's browser storage. The pages still work when browser storage is unavailable.</p>
+        html: `<p>The scientific pages use localStorage to remember your light or dark appearance choice in this browser, under the key <code>violema-theme</code>. This preference is not sent to Violema or an AI provider. You can change it using the appearance control or remove it by clearing this website's browser storage. You can browse the site without local storage.</p>
+<p><strong>Forecasts and review notes.</strong> Saving an estimate, scenario or note stores it in localStorage on this device. Anyone using the same browser profile can see it. We do not send the entries to our servers or to analytics. Clear a forecast in the library, delete a note on its record or clear site data in your browser. Avoid entering personal health information or confidential research.</p>
 ${when(`<p>The scientific pages do not set cookies or use sessionStorage or advertising pixels. Fonts, scripts, and visual assets are served from this website. These statements concern the scientific pages; they do not mean a browser returning from the workspace has no violema.com cookies.</p>
 <p><strong>Visit statistics.</strong> We count visits with Umami, an open-source analytics tool that runs on our own server. It stores nothing on your device. For each page view it records the page address and title, the address of the page that linked to it (both without their query or fragment), the browser, operating system and device type it reads from your browser's description, your screen size and language, and an approximate location (country, region and city) looked up from your IP address. Neither the IP address nor the full browser description is stored. To count returning visits without a cookie, it derives an identifier from your IP address and browser together with a value that changes every month.</p>
 <p>It also counts four actions on the scientific pages: opening the full evidence map, switching between research corpora, opening a trial record, and first moving an assumed-shift slider. These counts carry fixed labels, such as the corpus or trial name, never anything you type or the value you choose. The statistics are not sent to an analytics company, sold, or shared.</p>

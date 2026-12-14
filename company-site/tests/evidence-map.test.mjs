@@ -108,3 +108,16 @@ test('the README records the version and hash of the map it ships', async () => 
   assert.ok(readme.includes(`The source synthesis was updated on ${data.synthesis.updatedAt}`));
   assert.ok(readme.includes(`SHA-256 \`${hash}\``), 'README hash matches data/evidence-map.json');
 });
+
+test('the historical map separates archived statements from later readings', () => {
+  const changed = [];
+  for (const claim of data.claims) {
+    const detail = renderMapDetail(data, { type: 'claim', id: claim.id });
+    assert.ok(detail.includes('Archive · ' + data.synthesis.updatedAt));
+    assert.ok(detail.includes(escapeHTML(claim.href)));
+    assert.ok(detail.includes('Archived%20claim%20' + claim.number));
+    if (detail.includes('December 4 revision')) changed.push(claim.number);
+    if (claim.number === 2) assert.ok(detail.indexOf('within the treated group') < detail.indexOf(escapeHTML(claim.text)));
+  }
+  assert.deepEqual(changed, [1, 2, 5, 6, 11]);
+});
