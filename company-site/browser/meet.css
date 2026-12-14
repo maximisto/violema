@@ -1,0 +1,466 @@
+#meet {
+  background: #0c0b1a;
+  color: #faf8ff;
+  isolation: isolate;
+  scroll-margin-top: -16px;
+  --soft: #d4cde8;
+  --gold: #ffcc9e;
+  color-scheme: dark;
+}
+#meet :focus-visible {
+  outline: 3px solid #ffd2ab;
+  outline-offset: 5px;
+}
+#meet a,
+#meet button {
+  font: 550 1rem/1.3 var(--font-display);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+#meet button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+#meet a:hover,
+#meet button:hover {
+  color: var(--gold);
+}
+.meet-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #090819;
+}
+.meet-art {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: -8%;
+  width: 83%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 26%;
+}
+.meet-frame:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #090819 0%,
+      #090819 18%,
+      rgba(9, 8, 25, 0.9) 30%,
+      rgba(9, 8, 25, 0.48) 45%,
+      rgba(9, 8, 25, 0) 65%
+    ),
+    linear-gradient(0deg, rgba(12, 11, 26, 0.59), transparent 26%);
+}
+.meet-layout {
+  display: flex;
+  align-items: center;
+  min-height: clamp(465px, 43vw, 735px);
+  padding-block: 64px;
+}
+.meet-copy {
+  max-width: 49%;
+}
+.meet-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 550 0.805rem var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #e0d5ff;
+  margin-bottom: 26px;
+}
+.meet-eyebrow i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #d8bbff;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #ab64ff;
+}
+.meet-eyebrow span {
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, #aa81e9, #ffc28f);
+}
+#meet h2 {
+  color: #fff;
+  font: 550 clamp(3.5rem, 6.5vw, 7.3rem)/1.06 var(--font-display);
+  letter-spacing: -0.056em;
+  margin: 0;
+  text-wrap: balance;
+}
+#meet h2 em {
+  font-style: normal;
+  display: inline-block;
+  color: #d5bdff;
+  background: linear-gradient(100deg, #c0a4ff 4%, #e8ceff 58%, #ffba83 97%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.meet-copy p {
+  color: #dad7ea;
+  max-width: 35ch;
+  font-size: clamp(1.08rem, 1.5vw, 1.44rem);
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  margin: 19px 0 0;
+  text-wrap: pretty;
+}
+.meet-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 32px;
+}
+#meet .meet-play {
+  border-radius: 999px;
+  background: #f9f6ff;
+  color: #161125;
+  min-height: 56px;
+  padding: 0 26px;
+  font-size: 1.085rem;
+  gap: 12px;
+}
+#meet .meet-play:hover {
+  background: #dfceff;
+  color: #0e0920;
+}
+.meet-actions span,
+.screen-base button span {
+  font-size: 1.35em;
+}
+.meet-line {
+  border-bottom: 1px solid #39334e;
+  background: linear-gradient(90deg, #100f21, #100e20 60%, #151028);
+}
+.meet-line .wrap,
+.screen-bar,
+.screen-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#meet .meet-line :is(button, a) {
+  font-size: 0.95rem;
+  min-height: 58px;
+  color: var(--soft);
+}
+#meet .meet-line :is(button, a):hover {
+  color: white;
+}
+.meet-line span {
+  font-size: 1.2rem;
+}
+#meet-text {
+  padding-block: 26px 44px;
+  max-width: 880px;
+}
+#meet-text p {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin: 0 0 14px;
+  color: #e4deef;
+  line-height: 1.64;
+}
+#meet-text button {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+html:has(#cinema[open]) {
+  overflow: hidden;
+}
+#cinema {
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #060510;
+  color: white;
+}
+#cinema[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+#cinema::backdrop {
+  background: #060510;
+}
+#cinema video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #060510;
+}
+.screen-bar,
+.screen-base {
+  font: 500 1.09rem var(--font-display);
+  padding: 8px max(22px, 3.8vw);
+}
+.screen-bar {
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+.screen-base {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.screen-base > span {
+  color: #cbb6f2;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+}
+#meet [data-close] {
+  font: 300 34px/1 var(--font-display);
+  width: 44px;
+  border-radius: 100%;
+}
+#meet [data-close]:hover {
+  background: #29233c;
+}
+#meet .screen-base button {
+  color: var(--gold);
+}
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.observatory .obs-lead.film-prompt {
+  color: #ffdcbb;
+}
+
+@media (min-width: 1700px) {
+  .meet-art {
+    max-width: 1600px;
+    right: calc(50% - 1135px);
+  }
+  .meet-frame:after {
+    background:
+      linear-gradient(90deg, #090819 24%, transparent 62%), linear-gradient(0deg, #0d0b18a6, transparent 29%);
+  }
+}
+@media (max-width: 959px) {
+  .meet-art {
+    right: -17%;
+    width: 100%;
+  }
+  .meet-copy {
+    max-width: 53%;
+  }
+  .meet-actions {
+    gap: 20px;
+  }
+  #meet .meet-play {
+    padding: 0 19px;
+  }
+  .meet-copy p {
+    max-width: 28ch;
+  }
+}
+@media (max-width: 700px) {
+  .meet-layout {
+    align-items: flex-end;
+    min-height: clamp(570px, 144vw, 740px);
+    padding: 0 0 32px;
+  }
+  .meet-art {
+    width: 100%;
+    height: 72%;
+    object-position: 57% 22%;
+    right: 0;
+  }
+  .meet-frame:after {
+    background: linear-gradient(
+      0deg,
+      #0a0919 0%,
+      #0a0919 24%,
+      rgba(10, 9, 25, 0.92) 32%,
+      rgba(10, 9, 25, 0.32) 50%,
+      transparent 63%
+    );
+  }
+  .meet-copy {
+    max-width: none;
+    width: 100%;
+  }
+  .meet-eyebrow {
+    font-size: 0.7rem;
+    margin-bottom: 13px;
+    gap: 10px;
+  }
+  #meet h2 {
+    font-size: clamp(2.65rem, 11.5vw, 4.45rem);
+  }
+  .meet-copy p {
+    font-size: 1.025rem;
+    max-width: 34ch;
+    margin-top: 10px;
+  }
+  .meet-actions {
+    gap: 24px;
+    margin-top: 21px;
+  }
+  #meet .meet-play {
+    min-height: 50px;
+    font-size: 1rem;
+  }
+  #meet .meet-line :is(button, a) {
+    font-size: 0.84rem;
+    gap: 6px;
+    min-height: 51px;
+  }
+  .meet-line .wrap {
+    gap: 5px;
+  }
+  .screen-base {
+    justify-content: center;
+  }
+  .screen-base > span,
+  .meet-line svg {
+    display: none;
+  }
+  #meet-text p {
+    gap: 15px;
+  }
+}
+@media (max-width: 365px) {
+  #meet .meet-line :is(button, a) {
+    font-size: 0.76rem;
+  }
+  .meet-actions {
+    gap: 14px;
+  }
+  #meet .meet-play {
+    padding: 0 14px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .screen-bar,
+  .screen-base {
+    padding-block: 0;
+  }
+}
+@media (forced-colors: active) {
+  #meet h2 em {
+    -webkit-text-fill-color: currentcolor;
+  }
+}
+
+.meet-art {
+  mask-image: linear-gradient(to right, transparent, #000 21%);
+}
+
+@media (min-width: 2000px) {
+  .meet-art {
+    mask-image: linear-gradient(to right, transparent, #000 20%, #000 85%, transparent);
+  }
+}
+@media (max-width: 700px) {
+  .meet-art {
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+}
+
+.chapter-nav .meet-link {
+  gap: 11px;
+  color: var(--ink);
+}
+.meet-link > span {
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+.meet-link img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  object-position: 58% 40%;
+  border-radius: 50%;
+  outline: 1px solid var(--line);
+}
+.meet-link > span:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -3px;
+  width: 15px;
+  height: 15px;
+  background: #6946ae
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M6 4L12 8L6 12Z'/%3E%3C/svg%3E")
+    center/100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+#meet [hidden] {
+  display: none;
+}
+.meet-player {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+.meet-player p {
+  color: white;
+  text-align: center;
+}
+#meet .meet-player button {
+  color: var(--gold);
+  text-decoration: underline;
+}
+#cinema video {
+  min-width: 0;
+  min-height: 0;
+}
+#meet .screen-bar,
+#meet .screen-base {
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+}
+@media (max-width: 360px) {
+  .screen-bar {
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #meet a,
+  #meet button {
+    transition: none;
+  }
+}
+
+/* The incoming question receives reading focus. Keep a small marker clear of the text. */
+#example-title[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: -8px 0 0 -5px #ffcc9e;
+}

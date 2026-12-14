@@ -75,7 +75,7 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     '<link rel="stylesheet" href="/company-assets/appearance.css">',
     ...(['/', '/about/'].includes(route) ? ['<link rel="stylesheet" href="/company-assets/experience.css">'] : []),
     ...(route === '/art/' || route.startsWith('/library/') ? ['<link rel="stylesheet" href="/company-assets/gallery.css">'] : []),
-    ...(route === '/' ? ['<link rel="stylesheet" href="/company-assets/observatory.css">'] : []),
+    ...(route === '/' ? ['<link rel="stylesheet" href="/company-assets/observatory.css"><link rel="stylesheet" href="/company-assets/meet.css">'] : []),
     ...(route === '/method/' ? ['<link rel="stylesheet" href="/company-assets/diagrams.css">'] : []),
     ...(route.startsWith('/records/') || route.startsWith('/fields/') || route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/records.css">'] : []),
     ...(route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/films.css">'] : []),

@@ -75,6 +75,9 @@ Every number on the page is a value from the record or is derived from one in th
 
 ## Films
 
+The homepage introduces *Every Claim Has a History* at `/#meet`. Its player selects a portrait or landscape cut at play time, keeps that cut through rotation and opens the two-report example when the film ends. Portrait has open captions. Landscape uses the English WebVTT track. The build needs both pinned history cuts in addition to both Zero Babies cuts. The poster, transition still and captions live in `assets/films/history/`. Keep the timed transcript in `data/films.mjs` aligned with the captions.
+
+
 `/films/zero-babies/` is Violema film 01, Zero Babies. The page starts with the film in its wide (2.39:1) and vertical (9:16) cuts and says how it was made. Below the film is its record:
 - the claim and the four dated entries the film ends on, each with what the sources say and its limits;
 - every spoken and on-screen line, with its time, its kind (sourced, derived, argument, product) and its sources;

@@ -155,6 +155,11 @@ function navigate(id){
   history.pushState(null,'',url);
   open(id);
 }
+// Preserve the visitor's draft while stopping any automatic tour before the film hands over.
+export function openFilmTrial() {
+  if (q.claim === trialId && location.hash === '#example') stop();
+  else navigate(trialId);
+}
 function follow(){
   const id=new URLSearchParams(location.search).get('claim');
   if(id!==q?.claim && (id||location.hash==='#example'))open(id);

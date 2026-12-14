@@ -10,7 +10,7 @@ import { evidenceMap, presentedCorpora, homePage, methodPage, demoPage, reviewPa
 import { fe4s4Page, fe4s4RecordPage } from '../lib/records.mjs';
 import { fieldPage } from '../lib/fields.mjs';
 import { filmPage, filmCaptions, filmAssetBase } from '../lib/films.mjs';
-import { ZERO_BABIES } from '../data/films.mjs';
+import { ZERO_BABIES, HISTORY, FILMS } from '../data/films.mjs';
 import { PAGES, FIELD, FE4S4_ROUTE, FE4S4_RECORD_ROUTE, ZERO_BABIES_ROUTE } from '../lib/routes.mjs';
 import { exportCorpora } from './export-corpora.mjs';
 import { checkTrials } from './export-trials.mjs';
@@ -48,9 +48,9 @@ await exportCorpora(undefined, { check: true });
 const trials = await checkTrials({ csv: process.env.SYPRES_CSV });
 // Film media sit outside git, pinned in data/films.mjs (README, "Films"). Checked before the old dist is cleared:
 // a file that differs from its pin always fails; a missing one fails unless VIOLEMA_SKIP_FILM_MEDIA=1.
-const filmMedia = await checkFilmMedia(ZERO_BABIES);
+const mediaChecks = await Promise.all(FILMS.map(film => checkFilmMedia(film)));
 const skipFilmMedia = process.env.VIOLEMA_SKIP_FILM_MEDIA === '1';
-if (filmMedia.missing.length && !skipFilmMedia) throw new Error(`Film media missing from ${filmMedia.from}: ${filmMedia.missing.join(', ')}. Put the pinned files there or set VIOLEMA_MEDIA_DIR (README, "Films"). VIOLEMA_SKIP_FILM_MEDIA=1 builds without them; the film page then has no video.`);
+for (const filmMedia of mediaChecks) if (filmMedia.missing.length && !skipFilmMedia) throw new Error(`Film media missing from ${filmMedia.from}: ${filmMedia.missing.join(', ')}. Put the pinned files there or set VIOLEMA_MEDIA_DIR (README, "Films"). VIOLEMA_SKIP_FILM_MEDIA=1 builds without them; the film page then has no video.`);
 // Only the generated company-site directory is removed; application output is separate.
 await rm(dist, { recursive: true, force: true });
 for (const directory of ['company-assets/browser', 'company-assets/data', 'company-assets/fonts', 'company-assets/clients']) {
@@ -87,6 +87,8 @@ for (const [source, destination] of [
   ['browser/gallery.css', 'company-assets/gallery.css'],
   ['browser/portrait.mjs', 'company-assets/browser/portrait.mjs'],
   ['browser/observatory.mjs', 'company-assets/browser/observatory.mjs'],
+  ['browser/meet.css', 'company-assets/meet.css'],
+  ['browser/meet.mjs', 'company-assets/browser/meet.mjs'],
   ['browser/observatory.css', 'company-assets/observatory.css'],
   ['lib/questions.mjs', 'company-assets/browser/questions.mjs'],
   ['lib/chain.mjs', 'company-assets/browser/chain.mjs'],
@@ -143,7 +145,11 @@ const filmDir = join(dist, filmAssetBase(ZERO_BABIES).slice(1));
 await mkdir(filmDir, { recursive: true });
 for (const name of [...ZERO_BABIES.media.cuts.map(cut => cut.poster), ZERO_BABIES.media.card.file]) await copyFile(join(assets, 'films', ZERO_BABIES.slug, name), join(filmDir, name));
 await writeFile(join(filmDir, ZERO_BABIES.media.captions), filmCaptions(ZERO_BABIES));
-if (!skipFilmMedia) await stageFilmMedia(ZERO_BABIES, filmDir, filmMedia.from);
+const shortDir = join(dist, filmAssetBase(HISTORY).slice(1));
+await cp(join(assets, 'films', HISTORY.slug), shortDir, { recursive: true });
+if (!skipFilmMedia) {
+  for (const film of FILMS) await stageFilmMedia(film, join(dist, filmAssetBase(film).slice(1)));
+}
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://violema.com/sitemap.xml\n');
 // Every indexable page in registry order; the physician walkthrough and the 404 page stay out.
 const sitemapRoutes = PAGES.filter(page => page.indexable).map(page => page.route);

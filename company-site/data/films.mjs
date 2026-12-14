@@ -144,4 +144,26 @@ export const ZERO_BABIES = deepFreeze({
   checkedBy: 'Checked against the sources on 15 November 2026. AI models read each source, including the full 1993 paper, and an AI model also reviewed the record in the role of a music-cognition researcher. Violema’s founder approved the wording of the film and of this page. No independent human expert has reviewed this record. Violema made the film to promote its business.',
 });
 
-export const FILMS = Object.freeze([ZERO_BABIES]);
+// Homepage short. The portrait cut has open captions.
+export const HISTORY = deepFreeze({
+  slug: 'history',
+  title: 'Every Claim Has a History',
+  media: {
+    cuts: [
+      {'file': 'history-wide-6569baae.mp4', 'sha256': '6569baaed1d3ba32c90e0d9ada269effb357b939e12201e5cf20ccb48fcb271b', 'bytes': 19515883, 'width': 1440, 'height': 810, 'duration': 60.01},
+      {'file': 'history-phone-c0755a5b.mp4', 'sha256': 'c0755a5bd20986f284a0cb033887a2e555d51af635d372761d62d7fde2d5edb6', 'bytes': 18611081, 'width': 810, 'height': 1440, 'duration': 60.01}
+    ],
+    captions: 'film.vtt',
+  },
+  transcript: [
+    [0, 'Two papers. Two different journals. How many clinical trials? I’m Violema. Let me show you why that matters.'],
+    [11, 'Imagine you’re deciding what research to fund.'],
+    [15, 'One paper tracked depression scores. The other asked how patients felt.'],
+    [21, 'But follow both papers back, and you’ll find the same 233 people. One trial.'],
+    [30, 'Count the people. Not the papers.'],
+    [34, 'At Violema, we turn questions like yours into decision briefs. We trace each claim to its sources,'],
+    [40, 'show where interpretations differ, and spell out what could change the answer. From medicine to quantum computing, we’re building a shared record of science.'],
+    [50, 'Imagine if every claim came with its history.']
+  ],
+});
+export const FILMS = Object.freeze([ZERO_BABIES, HISTORY]);
