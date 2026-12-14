@@ -99,14 +99,30 @@ function portrait(c,rng) {
   }
 }
 
+// The incoming particles use the real plotted curves, including changes of size and claim.
+const geometry = new WeakMap();
+export const portraitGeometry = canvas => geometry.get(canvas);
+
 export function createPortrait(canvas) {
   const c=canvas.getContext('2d');
   if(!c)return ()=>{};
   const stage=canvas.parentElement, still=document.createElement('canvas');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let state, paths=[], visible=false, raf=0, last=0, start=0, W,H,scale,center,hub;
+  // Reuse the rendered field when a swipe takes it out of view and back.
+  // Only a new evidence state or layout needs the full procedural drawing.
+  let dirty=true;
+  function invalidate(){
+    dirty=true;
+    if(visible)render();
+  }
   function render(){
-    if(!state||!visible||!canvas.clientWidth) return;
+    if(!state||!canvas.clientWidth) return;
+    if(!dirty && W===canvas.clientWidth && H===canvas.clientHeight) {
+      if(visible)restart();
+      return;
+    }
+    dirty=false;
     const rng=randomSequence(7103);
     W=canvas.clientWidth; H=canvas.clientHeight;
     const ratio=Math.min(2,devicePixelRatio||1);
@@ -176,6 +192,11 @@ export function createPortrait(canvas) {
     if(!state.reports) {
       ctx.fillStyle='#09081999';ctx.beginPath();ctx.ellipse(x,y,142*scale,145*scale,0,0,tau);ctx.fill();
     }
+    geometry.set(canvas,{paths,center,scale,hub,radius});
+    if(visible)restart();
+    else c.drawImage(still,0,0);
+  }
+  function restart(){
     start=performance.now();last=0;cancelAnimationFrame(raf);frame(start);
   }
   function frame(now){
@@ -209,8 +230,16 @@ export function createPortrait(canvas) {
     visible=entry.isIntersecting;
     if(visible)render();else cancelAnimationFrame(raf);
   },{rootMargin:'80px'}).observe(stage);
-  new ResizeObserver(render).observe(canvas);
-  reduce.addEventListener('change',render);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
-  return next=>{state=next;render()};
+  // Prime the first still before the lights enter the viewport.
+  const prepare=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){
+      prepare.disconnect();
+      if(!visible)render();
+    }
+  },{rootMargin:'1450px 0px'});
+  prepare.observe(stage);
+  new ResizeObserver(invalidate).observe(canvas);
+  reduce.addEventListener('change',invalidate);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)invalidate()});
+  return next=>{state=next;invalidate()};
 }

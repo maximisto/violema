@@ -88,6 +88,7 @@ for (const [source, destination] of [
   ['browser/portrait.mjs', 'company-assets/browser/portrait.mjs'],
   ['browser/observatory.mjs', 'company-assets/browser/observatory.mjs'],
   ['browser/meet.css', 'company-assets/meet.css'],
+  ['browser/light.mjs', 'company-assets/browser/light.mjs'],
   ['browser/meet.mjs', 'company-assets/browser/meet.mjs'],
   ['browser/observatory.css', 'company-assets/observatory.css'],
   ['lib/questions.mjs', 'company-assets/browser/questions.mjs'],

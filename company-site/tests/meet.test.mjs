@@ -45,3 +45,16 @@ test('timed transcript follows the spoken captions with valid seek points', asyn
     last = seconds;
   }
 });
+
+test('the hero shortcut links to the silent gesture and both responsive frame sets ship', async () => {
+  const overview = home.slice(home.indexOf('id="overview"'), home.indexOf('class="chapter-nav"'));
+  assert.match(overview, /class="hero-guide" href="#meet"/);
+  assert.match(overview, /href="#example">Follow the evidence/);
+  assert.match(chapter, /<canvas class="gesture" aria-hidden="true"><\/canvas>/);
+  for (const size of ['wide', 'small']) {
+    for (let i = 0; i < 5; i++) {
+      const sheet = await readFile(new URL('../dist' + base + 'motion/' + size + '-' + i + '.webp', import.meta.url));
+      assert.equal(sheet.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+});
