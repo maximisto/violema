@@ -29,9 +29,8 @@ export function subject(q){
 // A DOI alone does not identify a publication type.
 function citation(p){
   const url=new URL(p.href||p.path,origin).href;
-  const work={'@type':p.type||'CreativeWork',url,name:p.title};
+  const work={'@type':p.type||(p.authors?'ScholarlyArticle':'CreativeWork'),url,name:p.title};
   if(p.authors){
-    work['@type']='ScholarlyArticle';
     work.author=p.authors.filter(name=>name!=='…').map(name=>({'@type':'Person',name}));
     if(p.venue.includes('(preprint)'))work.creativeWorkStatus='Preprint';
   }

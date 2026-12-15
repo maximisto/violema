@@ -12,9 +12,22 @@ import { plates, readings } from './plates.mjs';
 const link=(url,text)=>`<a href="${e(url)}">${e(text)} ↗</a>`;
 const patientReport=plates.health.points[1][5];
 const trialRegistry='https://clinicaltrials.gov/study/NCT03775200';
-// Keep timeline references outside the pinned evidence map and its source counts.
-function sourceTrail(claim,sources){
-  const entries=[...sources];
+// Add credits and timeline references without editing the pinned packets or their source counts.
+function sourceTrail(claim,sources,papers){
+  const entries=sources.map(p=>{
+    if(p.id==='sypres-data')return {
+      ...p,type:'Dataset',label:'Singleton, Harrer & Sevchik '+p.year,venue:'Zenodo · '+p.venue,
+      authors:['Singleton, P.','Harrer, M.','Sevchik, B.'],
+      project:'https://sypres.io/',
+      companion:sources.some(s=>s.id==='sypres-paper')?null:papers.find(s=>s.id==='sypres-paper')
+    };
+    if(p.id==='sypres-paper')return {
+      ...p,label:'Singleton et al. '+p.year,venue:'Nature Mental Health · '+p.venue,
+      authors:['Singleton, S. P.','Sevchik, B. L.','Lahey, A.','Cuijpers, P.','Harrer, M.','Jones, M. T.',
+        'Nayak, S. M.','Strain, E. C.','Vandekar, S. N.','Dworkin, R. H.','Scott, J. C.','Satterthwaite, T. D.']
+    };
+    return p;
+  });
   if(claim==='c-trd-single-dose'){
     const index=entries.findIndex(p=>p.id==='goodwin-2022');
     if(index===-1)throw Error('Missing primary Goodwin trial reference');
@@ -38,7 +51,10 @@ function sourceRow(p,i){
   const heading=p.authors?`<details><summary>${e(p.label)} · ${e(p.venue)} · Authors</summary>
     <p>${p.authors.includes('…')?'Selected authors · ':''}${e(names)}</p></details>`:
     p.year?`<p>${e(p.label)} · ${p.year} · ${e(p.venue)}</p>`:'';
-  const identifiers=[p.doi&&'DOI '+e(p.doi),p.pmid&&link(p.pubmed,'PMID '+p.pmid)].filter(Boolean);
+  const identifiers=[
+    p.doi&&'DOI '+e(p.doi),p.pmid&&link(p.pubmed,'PMID '+p.pmid),p.project&&link(p.project,'SYPRES project'),
+    p.companion&&link(p.companion.href,'Companion review by Singleton et al. ('+p.companion.year+')')
+  ].filter(Boolean);
   return `<div class="source-row"><span>${number(i)}</span><div>${link(p.path||p.href,p.title)}
     ${heading}${p.note?`<p>${e(p.note)}</p>`:''}
     ${identifiers.length?`<p class="identifiers">${identifiers.join(' · ')}</p>`:''}</div></div>`;
@@ -165,7 +181,7 @@ function recordPage(c,field,map,all) {
   const sources=c.sourceIds.map(id=>all.papers.find(p=>p.id===id));
   const title=flagship?plate.headline:q.title;
   const intro=flagship?plate.intro:q.question;
-  const references=sourceTrail(c.id,sources);
+  const references=sourceTrail(c.id,sources,all.papers);
   const meta=recordMetadata(c,intro,references);
   const related=new Map();
   for(const r of map.relations){

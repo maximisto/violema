@@ -111,3 +111,33 @@ test('the two-report source trail exposes both papers and the trial registration
   assert.deepEqual(article.citation.slice(0,2).map(c=>c.identifier.find(id=>id.propertyID==='PMID').value),['36322843','36740140']);
   assert.match(trail,/Patient-reported outcomes from the same trial/);
 });
+
+test('SYPRES credits distinguish the versioned dataset from its companion review',async()=>{
+  const review='https://doi.org/10.1038/s44220-026-00630-8';
+  for(const id of ['primary','subgroup','prediction']){
+    const html=await page(recordURL('psychdoc-'+id));
+    const trail=html.split('id="sources"')[1].split('</section>')[0];
+    const [article]=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*"@graph"[^<]*)<\/script>/)[1])['@graph'];
+    const dataset=article.citation.find(c=>c.url==='https://doi.org/10.5281/zenodo.17657950');
+    assert.equal(dataset['@type'],'Dataset');
+    assert.equal(dataset.datePublished,'2025');
+    assert.deepEqual(dataset.author.map(a=>a.name),['Singleton, P.','Harrer, M.','Sevchik, B.']);
+    assert.ok(trail.includes('href="https://sypres.io/"'));
+    assert.equal(trail.split('href="'+review+'"').length,2);
+    assert.ok(trail.includes('Trial inputs have not all been checked against reports.'));
+    const paper=article.citation.find(c=>c.url===review);
+    if(id==='primary'){
+      assert.equal(paper['@type'],'ScholarlyArticle');
+      assert.equal(paper.datePublished,'2026');
+      assert.equal(paper.author.length,12);
+      assert.equal(paper.author[0].name,'Singleton, S. P.');
+      assert.equal(paper.author.at(-1).name,'Satterthwaite, T. D.');
+      assert.ok(trail.includes('Singleton et al. 2026 · Nature Mental Health'));
+      assert.ok(trail.includes('Supplement were not re-audited'));
+    }else{
+      assert.equal(paper,undefined);
+      assert.ok(trail.includes('Companion review by Singleton et al. (2026)'));
+    }
+    for(const ref of article.citation.filter(c=>c.author))assert.ok(trail.includes(escapeHTML(ref.author.map(a=>a.name).join(' · '))));
+  }
+});
