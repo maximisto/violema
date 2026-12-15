@@ -10,6 +10,8 @@ import { packetRevision } from '../data/corpora.mjs';
 import { plates, readings } from './plates.mjs';
 
 const link=(url,text)=>`<a href="${e(url)}">${e(text)} ↗</a>`;
+const patientReport=plates.health.points[1][5];
+const trialRegistry='https://clinicaltrials.gov/study/NCT03775200';
 const cite=paper=>link(paper.path||paper.href,paper.label);
 const art=(id,small=false)=>`/company-assets/plates/${id}${small?'-small':''}.webp`;
 const script='<script type="module" src="/company-assets/browser/gallery.mjs"></script>';
@@ -56,7 +58,7 @@ function eventsFor(c,papers,map) {
   }else{
     for(const paper of papers)if(paper.year)add(paper.year,paper.label,paper.title,paper.note||paper.venue,[cite(paper)]);
     if(c.id==='c-trd-single-dose'){
-      add(2023,'Same trial','A second report, the same people','The patient-reported outcomes come from the same randomized trial. Counting this as a replication would count participants twice.',[link(plates.health.points[1][5],'Patient reports'),link('https://clinicaltrials.gov/study/NCT03775200','Trial registry')]);
+      add(2023,'Same trial','A second report, the same people','The patient-reported outcomes come from the same randomized trial. Counting this as a replication would count participants twice.',[link(patientReport,'Patient reports'),link(trialRegistry,'Trial registry')]);
       add(2024,'Review','How were symptoms measured?',plates.health.context[1],[link(plates.health.context[3],'BMJ review')]);
     }
     if(c.number){
@@ -157,7 +159,8 @@ function recordPage(c,field,map,all) {
     ${interpretations(c,q,flagship&&plate.context)}
     ${forecasts(q)}
     <section class="chapter" id="sources"><p class="folio">Linked library sources</p><h2>Source trail</h2>
-    ${sources.map((p,i)=>`<div class="source-row"><span>${number(i)}</span><div>${link(p.path||p.href,p.title)}<p>${e(p.note||p.label+' · '+p.venue)}</p></div></div>`).join('')}
+    ${sources.map((p,i)=>`<div class="source-row"><span>${number(i)}</span><div>${link(p.path||p.href,p.title)}<p>${e(p.note||p.label+' · '+p.venue)}</p></div></div>`).join('')}${c.id==='c-trd-single-dose'?`
+    <div class="source-row"><span>${number(sources.length)}</span><div>${link(patientReport,'Patient-reported outcomes from the same trial')}<p>Goodwin 2023 · ${link(trialRegistry,'Trial registration NCT03775200')}</p></div></div>`:''}
     ${related.size?`<h3>Connected records</h3>${[...related].map(([id,why])=>`<p>${link(recordURL(id),byClaim.get(id).title)} · ${e(why)}</p>`).join('')}`:''}
     <div class="actions-row">${link('/#brief','Discuss a decision brief')} ${link('/?industry='+c.field+'#atlas','Browse '+field)} <a href="#main">Back to top ↑</a></div>
     </section></div></div>${script}`;

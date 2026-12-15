@@ -91,6 +91,7 @@
 [data-log] ol {list-style:none;max-height:230px;overflow:auto;font-size:15px;}
 [data-log] li {border-top:var(--hairline);padding:8px 0;}
 .source-row {display:flex;gap:24px;border-top:var(--hairline);padding:20px 0;}
+.source-row > span {flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .source-row:first-of-type {margin-top:30px;}
 .gallery[data-art] {min-height:90svh;}
 .art-head h1 {font-size:clamp(32px,4vw,60px);margin:0;}

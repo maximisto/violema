@@ -69,3 +69,11 @@ test('the HTML directory reaches every article with a matching canonical address
   }
   assert.equal(titles.size,forecasts.length);
 });
+
+test('the two-report source trail exposes both papers and the trial registration without opening the timeline', async()=>{
+  const html=await page(recordURL('c-trd-single-dose'));
+  const trail=html.split('id="sources"')[1].split('</section>')[0];
+  for(const url of ['https://doi.org/10.1056/nejmoa2206443','https://pubmed.ncbi.nlm.nih.gov/36740140/','https://clinicaltrials.gov/study/NCT03775200']){
+    assert.ok(trail.includes('href="'+url+'"'),url);
+  }
+});
