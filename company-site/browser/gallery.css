@@ -93,6 +93,9 @@
 .source-row {display:flex;gap:24px;border-top:var(--hairline);padding:20px 0;}
 .source-row > span {flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .source-row:first-of-type {margin-top:30px;}
+.source-row details {margin:4px 0 0;font-size:15px;}
+.source-row p {margin:4px 0 0;}
+.source-row .identifiers {font-variant-numeric:tabular-nums;color:var(--ink-2);}
 .gallery[data-art] {min-height:90svh;}
 .art-head h1 {font-size:clamp(32px,4vw,60px);margin:0;}
 .plate-nav {display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 16px;}

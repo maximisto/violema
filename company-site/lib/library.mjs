@@ -25,6 +25,23 @@ export function subject(q){
   return 'Psilocybin research: '+q.title;
 }
 
+// Some catalog entries are datasets, code, legislation or press coverage.
+// A DOI alone does not identify a publication type.
+function citation(p){
+  const url=new URL(p.href||p.path,origin).href;
+  const work={'@type':p.type||'CreativeWork',url,name:p.title};
+  if(p.authors){
+    work['@type']='ScholarlyArticle';
+    work.author=p.authors.filter(name=>name!=='…').map(name=>({'@type':'Person',name}));
+    if(p.venue.includes('(preprint)'))work.creativeWorkStatus='Preprint';
+  }
+  if(p.year&&p.authors)work.datePublished=String(p.year);
+  if(p.pmid)work.sameAs=p.pubmed;
+  const ids=[['DOI',p.doi],['PMID',p.pmid]].filter(([,value])=>value);
+  if(ids.length)work.identifier=ids.map(([propertyID,value])=>({'@type':'PropertyValue',propertyID,value}));
+  return work;
+}
+
 export function recordMetadata(c,summary,sources){
   const headline=subject(byClaim.get(c.id));
   const url=origin+recordURL(c.id);
@@ -35,7 +52,7 @@ export function recordMetadata(c,summary,sources){
     '@context':'https://schema.org','@graph':[
       {'@type':'Article','@id':url+'#article',mainEntityOfPage:url,headline,description:summary,
         image:origin+image,author:organization,publisher:organization,inLanguage:'en',
-        citation:sources.map(p=>new URL(p.href||p.path,origin).href)},
+        citation:sources.map(citation)},
       {'@type':'BreadcrumbList',itemListElement:[
         {'@type':'ListItem',position:1,name:'Evidence library',item:origin+'/library/'},
         {'@type':'ListItem',position:2,name:headline,item:url}

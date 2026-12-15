@@ -12,6 +12,38 @@ import { plates, readings } from './plates.mjs';
 const link=(url,text)=>`<a href="${e(url)}">${e(text)} ↗</a>`;
 const patientReport=plates.health.points[1][5];
 const trialRegistry='https://clinicaltrials.gov/study/NCT03775200';
+// Keep timeline references outside the pinned evidence map and its source counts.
+function sourceTrail(claim,sources){
+  const entries=[...sources];
+  if(claim==='c-trd-single-dose'){
+    const index=entries.findIndex(p=>p.id==='goodwin-2022');
+    if(index===-1)throw Error('Missing primary Goodwin trial reference');
+    entries[index]={...entries[index],pubmed:plates.health.points[0][5],note:'Primary trial report'};
+    entries.push({
+      title:'Single-dose psilocybin for a treatment-resistant episode of major depression: Impact on patient-reported depression severity, anxiety, function, and quality of life',
+      authors:['Goodwin, G. M.','Aaronson, S. T.','…','Malievskaia, E.'],
+      label:'Goodwin 2023',year:2023,venue:'Journal of Affective Disorders',
+      href:'https://doi.org/10.1016/j.jad.2023.01.108',
+      pubmed:patientReport,note:'Patient-reported outcomes from the same trial'
+    },{type:'WebPage',title:'Trial registration NCT03775200',href:trialRegistry,note:'ClinicalTrials.gov'});
+  }
+  return entries.map(p=>({...p,
+    doi:p.doi||p.href?.match(/^https:\/\/doi\.org\/(10\.\d{4,9}\/[^?#]+)$/)?.[1],
+    pmid:p.pubmed?.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/)?.[1]
+  }));
+}
+
+function sourceRow(p,i){
+  const names=p.authors?.join(' · ');
+  const heading=p.authors?`<details><summary>${e(p.label)} · ${e(p.venue)} · Authors</summary>
+    <p>${p.authors.includes('…')?'Selected authors · ':''}${e(names)}</p></details>`:
+    p.year?`<p>${e(p.label)} · ${p.year} · ${e(p.venue)}</p>`:'';
+  const identifiers=[p.doi&&'DOI '+e(p.doi),p.pmid&&link(p.pubmed,'PMID '+p.pmid)].filter(Boolean);
+  return `<div class="source-row"><span>${number(i)}</span><div>${link(p.path||p.href,p.title)}
+    ${heading}${p.note?`<p>${e(p.note)}</p>`:''}
+    ${identifiers.length?`<p class="identifiers">${identifiers.join(' · ')}</p>`:''}</div></div>`;
+}
+
 const cite=paper=>link(paper.path||paper.href,paper.label);
 const art=(id,small=false)=>`/company-assets/plates/${id}${small?'-small':''}.webp`;
 const script='<script type="module" src="/company-assets/browser/gallery.mjs"></script>';
@@ -49,7 +81,7 @@ function eventsFor(c,papers,map) {
     const titles=['The experiment','Into policy','A challenge','A wider test'];
     ZERO_BABIES.record.entries.forEach(({year,found,limits,refs},i)=>
       add(year,titles[i],['A test in 36 students','A proposal and a law','How big was the effect?','Does it have to be Mozart?'][i],found+' '+limits,refs.map(n=>cite(papers.find(p=>p.id==='music-'+n)))));
-    add(1996,'New sample','A different spatial test','Researchers tested 114 students using Raven’s matrices. Scores did not differ significantly between groups. Changing the test makes this a partial check on the original result.',[link('https://pubmed.ncbi.nlm.nih.gov/8684937/','Follow-up study')]);
+    add(1995,'New sample','A different spatial test','Researchers tested 114 students using Raven’s matrices. Scores did not differ significantly between groups. Changing the test makes this a partial check on the original result.',[link('https://pubmed.ncbi.nlm.nih.gov/8684937/','Follow-up study')]);
   }else if(c.id==='fe4s4-protocol'){
     add('2026-10-23','Draft','The first proposal','A fixed problem, a common budget and a rule for deciding the result. The draft sets out a test, with no outcome yet.',[cite(papers[0])]);
     add('2026-10-24','Source check','Checking the comparison','The record describes two AI critiques and checks against primary sources. Independent domain review remains open.',[cite(papers[0])]);
@@ -133,7 +165,8 @@ function recordPage(c,field,map,all) {
   const sources=c.sourceIds.map(id=>all.papers.find(p=>p.id===id));
   const title=flagship?plate.headline:q.title;
   const intro=flagship?plate.intro:q.question;
-  const meta=recordMetadata(c,intro,sources);
+  const references=sourceTrail(c.id,sources);
+  const meta=recordMetadata(c,intro,references);
   const related=new Map();
   for(const r of map.relations){
     if([r.from,r.to].includes(c.id))related.set(r.from===c.id?r.to:r.from,r.label);
@@ -159,8 +192,7 @@ function recordPage(c,field,map,all) {
     ${interpretations(c,q,flagship&&plate.context)}
     ${forecasts(q)}
     <section class="chapter" id="sources"><p class="folio">Linked library sources</p><h2>Source trail</h2>
-    ${sources.map((p,i)=>`<div class="source-row"><span>${number(i)}</span><div>${link(p.path||p.href,p.title)}<p>${e(p.note||p.label+' · '+p.venue)}</p></div></div>`).join('')}${c.id==='c-trd-single-dose'?`
-    <div class="source-row"><span>${number(sources.length)}</span><div>${link(patientReport,'Patient-reported outcomes from the same trial')}<p>Goodwin 2023 · ${link(trialRegistry,'Trial registration NCT03775200')}</p></div></div>`:''}
+    ${references.map(sourceRow).join('')}
     ${related.size?`<h3>Connected records</h3>${[...related].map(([id,why])=>`<p>${link(recordURL(id),byClaim.get(id).title)} · ${e(why)}</p>`).join('')}`:''}
     <div class="actions-row">${link('/#brief','Discuss a decision brief')} ${link('/?industry='+c.field+'#atlas','Browse '+field)} <a href="#main">Back to top ↑</a></div>
     </section></div></div>${script}`;

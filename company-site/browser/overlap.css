@@ -1,0 +1,104 @@
+.overlap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 5%;
+  font: 500 clamp(1rem, 1.28vw, 1.2rem)/1.5 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: #d4cde6;
+}
+.overlap > * { min-width: 0; }
+.overlap .overlap-kicker {
+  color: #ffce8c;
+  font: 600 .78rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.overlap h3 {
+  font-size: clamp(2.55rem, 4.9vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.055em;
+  color: #faf8ff;
+  margin-bottom: 20px;
+}
+.overlap h3 span { color: #e0b8ff; display: block; }
+.overlap .overlap-figure {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin: 0;
+  align-self: center;
+  text-align: center;
+  background: radial-gradient(closest-side, #9466fe16, transparent);
+}
+.overlap svg { width: 100%; max-width: 560px; margin: auto; }
+.overlap .overlap-w2 { color: #e0b8ff; }
+.overlap .overlap-w3 { color: #ffce8c; }
+.overlap .overlap-orbit { filter: drop-shadow(0 0 4px currentColor); }
+@media (prefers-reduced-motion: no-preference) {
+  .overlap .overlap-orbit { animation: overlap-spin 100s linear infinite; }
+  .overlap .overlap-w3 .overlap-orbit { animation-direction: reverse; }
+}
+@keyframes overlap-spin { to { transform: rotate(360deg); } }
+.overlap figcaption { font-size: 1rem; margin: 6px 0 0; text-wrap: balance; }
+.overlap label { display: block; cursor: pointer; }
+.overlap label > span:first-child { color: #faf8ff; font-weight: 600; }
+.overlap input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 40px;
+  accent-color: #e0b8ff;
+  cursor: ew-resize;
+  color-scheme: dark;
+}
+.overlap .overlap-limits {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  gap: 8px;
+}
+.overlap details { margin-top: 18px; }
+.overlap summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font: 600 1rem/1.35 var(--font-display);
+  color: #14091f;
+  background: #e0b8ff;
+  cursor: pointer;
+}
+.overlap summary::-webkit-details-marker { display: none; }
+.overlap summary:hover { background: #efdfff; }
+.overlap details[open] summary span:first-child,
+.overlap details:not([open]) summary span:last-child { display: none; }
+.overlap details p { margin-top: 16px; }
+.overlap strong, .overlap .overlap-math { color: #a9f7dc; }
+.overlap .overlap-proof {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px 5%;
+  border-block: 1px solid #ffffff28;
+  margin-top: 12px;
+  padding-block: 24px;
+}
+.overlap h4 {
+  color: #faf8ff;
+  font-size: clamp(1.55rem, 2.5vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.overlap .overlap-proof p { margin-bottom: 8px; }
+.overlap a { color: #e0b8ff; font-size: 1rem; }
+.overlap :focus-visible { outline: 2px solid #a9f7dc; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .overlap, .overlap .overlap-proof { grid-template-columns: 1fr; row-gap: 12px; }
+  .overlap .overlap-figure { grid-area: auto; }
+  .overlap svg { max-width: 355px; }
+  .overlap h3 { font-size: clamp(2rem, 11.4vw, 3rem); margin-bottom: 12px; }
+  .overlap details { margin-top: 12px; }
+  .overlap .overlap-proof { padding-block: 18px; }
+}

@@ -5,6 +5,7 @@ import { forecasts } from '../lib/questions.mjs';
 import { PAGES, recordURL } from '../lib/routes.mjs';
 import { plates } from '../lib/plates.mjs';
 import { evidenceMap } from '../lib/pages.mjs';
+import { escapeHTML } from '../lib/render.mjs';
 
 const page=async route=>{
   const item=PAGES.find(p=>p.route===route);
@@ -44,7 +45,7 @@ test('every record links the correct lab and journal and shows review status',as
 
 test('the case records keep policy, shared cohorts and protocol amendments distinct',async()=>{
   const music=await page(recordURL('music-transfer'));
-  assert.deepEqual([...music.matchAll(/<time>(\d+)<\/time>/g)].map(m=>m[1]),['1993','1996','1998','1999','2010']);
+  assert.deepEqual([...music.matchAll(/<time>(\d+)<\/time>/g)].map(m=>m[1]),['1993','1995','1998','1999','2010']);
   assert.match(await page(recordURL('c-trd-single-dose')),/same randomized trial/);
   assert.match(await page(recordURL('fe4s4-protocol')),/Amendment 1.*Amendment 2/s);
 });
@@ -62,7 +63,16 @@ test('the HTML directory reaches every article with a matching canonical address
     const [article,breadcrumb]=graph;
     assert.equal(article.mainEntityOfPage,'https://violema.com'+route);
     assert.equal(article.headline,items.find(i=>i.url===article.mainEntityOfPage).name);
-    assert.ok(article.citation.length>0 && article.citation.every(url=>url.startsWith('https://')));
+    assert.equal(article['@type'],'Article');
+    assert.equal(article.author['@id'],'https://violema.com/#organization');
+    const trail=html.split('id="sources"')[1].split('</section>')[0];
+    assert.ok(article.citation.length>0);
+    for(const ref of article.citation){
+      assert.ok(ref.url.startsWith('https://'));
+      assert.ok(trail.includes(escapeHTML(ref.name).replaceAll('—','&mdash;')),ref.name);
+      for(const id of ref.identifier||[])assert.ok(trail.includes(id.propertyID+' '+escapeHTML(id.value)));
+      if(ref.sameAs)assert.ok(trail.includes('href="'+ref.sameAs+'"'));
+    }
     assert.equal(breadcrumb.itemListElement.at(-1).item,article.mainEntityOfPage);
     assert.match(html,/property="og:image:type" content="image\/webp"/);
     titles.add(article.headline);
@@ -70,10 +80,34 @@ test('the HTML directory reaches every article with a matching canonical address
   assert.equal(titles.size,forecasts.length);
 });
 
+test('cited papers keep their archived bylines, year and DOI separate from Violema',async()=>{
+  for(const claim of evidenceMap.claims){
+    const html=await page(recordURL(claim.id));
+    const trail=html.split('id="sources"')[1].split('</section>')[0];
+    const [article]=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*"@graph"[^<]*)<\/script>/)[1])['@graph'];
+    for(const id of claim.sourceIds){
+      const paper=evidenceMap.papers.find(p=>p.id===id);
+      const ref=article.citation.find(c=>c.url===paper.href);
+      assert.equal(ref['@type'],'ScholarlyArticle');
+      assert.equal(ref.name,paper.title);
+      assert.equal(ref.datePublished,String(paper.year));
+      assert.equal(ref.identifier.find(i=>i.propertyID==='DOI').value,paper.doi);
+      assert.deepEqual(ref.author.map(a=>a.name),paper.authors.filter(name=>name!=='…'));
+      assert.ok(trail.includes(escapeHTML(paper.authors.join(' · '))));
+      assert.ok(trail.includes(escapeHTML(paper.label+' · '+paper.venue)));
+      if(paper.venue.includes('(preprint)'))assert.equal(ref.creativeWorkStatus,'Preprint');
+    }
+  }
+});
+
 test('the two-report source trail exposes both papers and the trial registration without opening the timeline', async()=>{
   const html=await page(recordURL('c-trd-single-dose'));
   const trail=html.split('id="sources"')[1].split('</section>')[0];
-  for(const url of ['https://doi.org/10.1056/nejmoa2206443','https://pubmed.ncbi.nlm.nih.gov/36740140/','https://clinicaltrials.gov/study/NCT03775200']){
+  for(const url of ['https://doi.org/10.1056/nejmoa2206443','https://pubmed.ncbi.nlm.nih.gov/36322843/','https://doi.org/10.1016/j.jad.2023.01.108','https://pubmed.ncbi.nlm.nih.gov/36740140/','https://clinicaltrials.gov/study/NCT03775200']){
     assert.ok(trail.includes('href="'+url+'"'),url);
   }
+  const [article]=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*"@graph"[^<]*)<\/script>/)[1])['@graph'];
+  assert.deepEqual(article.citation.map(c=>c['@type']),['ScholarlyArticle','ScholarlyArticle','WebPage']);
+  assert.deepEqual(article.citation.slice(0,2).map(c=>c.identifier.find(id=>id.propertyID==='PMID').value),['36322843','36740140']);
+  assert.match(trail,/Patient-reported outcomes from the same trial/);
 });
