@@ -32,6 +32,15 @@ test('each record has one distinct lab question, a resolution rule and reciproca
   assert.equal(byClaim.get('c-patients-integration').id,'forecast-integration');
 });
 
+test('PsiConnect asks about future reporting and keeps the original imaging threshold',()=>{
+  const q=byClaim.get('c-psiconnect');
+  assert.equal(q.id,'forecast-psiconnect');
+  assert.match(q.question,/^Will a journal publish .*imaging.*PsiConnect/);
+  assert.match(q.check,/scan dates/);
+  assert.match(criterion(q),/one-year human imaging outcomes and the number retained/);
+  assert.match(criterion(q),/first eligible publication in 2027–28/);
+});
+
 test('scenario updates multiply odds, never rounded probabilities or raw source counts',()=>{
   const start={prior:50,factor:2,record:0,direction:0};
   assert.deepEqual(project(start),{start:50,archive:50,high:67,low:33,end:50});

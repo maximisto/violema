@@ -92,9 +92,9 @@ export const forecasts = [
     "claim": "c-psiconnect",
     "id": "forecast-psiconnect",
     "title": "The PsiConnect study",
-    "question": "Will the year-long imaging results reach a journal?",
+    "question": "Will a journal publish one-year brain imaging results from PsiConnect?",
     "test": "A peer-reviewed PsiConnect paper reports one-year human imaging outcomes and the number retained. A protocol or preprint alone does not count.",
-    "check": "Check publication status and the denominator at follow-up."
+    "check": "Check publication status, scan dates and how many people had a scan at one year."
   },
   {
     "claim": "c-healthy-sv2a",
