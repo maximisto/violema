@@ -8,7 +8,7 @@ import { packetRevision } from '../data/corpora.mjs';
 import { analyticsScript } from './analytics.mjs';
 import { legalPolicies, legalUpdatedAt } from './legal.mjs';
 import { founderOrcidLink, profileLinks } from './social.mjs';
-import { FIELD, pageFor } from './routes.mjs';
+import { FIELD, pageFor, recordURL } from './routes.mjs';
 import { escapeHTML as e, sourceURL, corpusPanel, intervalFigure, calculateBiasScenario, chartLegend, biasControl, biasExplanation, referenceNote, scenarioSummary, traceSpecimen } from './render.mjs';
 
 const psychdoc = 'https://psychdoc.ai';
@@ -76,6 +76,7 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     ...(['/', '/about/'].includes(route) ? ['<link rel="stylesheet" href="/company-assets/experience.css">'] : []),
     ...(route === '/art/' || route.startsWith('/library/') ? ['<link rel="stylesheet" href="/company-assets/gallery.css">'] : []),
     ...(route === '/' ? ['<link rel="stylesheet" href="/company-assets/observatory.css"><link rel="stylesheet" href="/company-assets/meet.css"><link rel="stylesheet" href="/company-assets/experiments.css"><link rel="stylesheet" href="/company-assets/overlap.css">'] : []),
+    ...(route === recordURL('c-psiconnect') ? ['<link rel="stylesheet" href="/company-assets/study-visits.css">'] : []),
     ...(route === '/method/' ? ['<link rel="stylesheet" href="/company-assets/diagrams.css">'] : []),
     ...(route.startsWith('/records/') || route.startsWith('/fields/') || route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/records.css">'] : []),
     ...(route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/films.css">'] : []),

@@ -85,6 +85,8 @@ for (const { route, file } of PAGES) {
 for (const [source, destination] of [
   ['browser/gallery.mjs', 'company-assets/browser/gallery.mjs'],
   ['browser/gallery.css', 'company-assets/gallery.css'],
+  ['browser/study-visits.css', 'company-assets/study-visits.css'],
+  ['browser/study-visits.mjs', 'company-assets/browser/study-visits.mjs'],
   ['browser/portrait.mjs', 'company-assets/browser/portrait.mjs'],
   ['browser/observatory.mjs', 'company-assets/browser/observatory.mjs'],
   ['lib/storm.mjs', 'company-assets/browser/storm.mjs'],

@@ -1,4 +1,5 @@
 import { studyNotes, furtherReading } from './study-notes.mjs';
+import { studyVisits } from './study-visits.mjs';
 import { shell } from './pages.mjs';
 import { libraryIndex, recordMetadata } from './library.mjs';
 import { catalog } from './atlas.mjs';
@@ -209,6 +210,7 @@ function recordPage(c,field,map,all) {
   const references=sourceTrail(c.id,sources,all.papers);
   const note=studyNotes[c.id];
   const reading=furtherReading[c.id];
+  const visits=c.id==='c-psiconnect'?studyVisits():'';
   const meta=recordMetadata(c,note?.summary||intro,references);
   const noteDate=note&&new Date(note.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const related=new Map();
@@ -225,11 +227,12 @@ function recordPage(c,field,map,all) {
           <h2>${e(note.question)}</h2><p>${e(note.answer)}</p>
           <div class="credit"><time datetime="${note.updated}">${noteDate}</time> · ${link(note.table,note.tableLabel)}</div>
         </div>`:`<p>${e(intro)}</p>`}
-        <div class="actions-row"><a class="primary-action" href="/?claim=${c.id}#example">Test the evidence ↗</a>
-        ${note?'<a href="#sources">Compare papers ↓</a>':c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
+        <div class="actions-row">${visits?`<a class="primary-action" href="#questions">Change the question ↓</a>
+        <a href="/?claim=${c.id}#example"><span>Evidence </span>Lab ↗</a>`:`<a class="primary-action" href="/?claim=${c.id}#example">Test the evidence ↗</a>`}
+        ${note?'<a href="#sources"><span>Compare </span>papers ↓</a>':c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
       </div>
     </div>
-    <nav class="jump" aria-label="On this record">${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
+    ${visits}<nav class="jump" aria-label="On this record">${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
     ${timeline(eventsFor(c,sources,map))}
     <section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
       <h2>${note?'What the archive said':'What the record says'}</h2>
