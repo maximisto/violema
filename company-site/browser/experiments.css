@@ -5,13 +5,14 @@
   --exp-soft:#d4cde6;
   --exp-gold:#ffce8c;
   color-scheme:dark;
+  scroll-margin-top:-14px;
   color:var(--ink);
-  background:#0e0b1b;
+  background:radial-gradient(ellipse 42% 70% at 74% 48%,#281441,transparent 85%),#0e0b1b;
   font:500 clamp(1rem,1.28vw,1.2rem)/1.5 var(--font-display);
   padding-block:clamp(36px,4vw,68px);
 }
 #experiments .wrap { position:relative; }
-.exp-anchor { position:absolute; top:0; scroll-margin-top:calc(var(--header-height) + 22px); }
+.exp-anchor { position:absolute; top:0; scroll-margin-top:10px; }
 #experiments :focus-visible { outline:3px solid #ffce8c; outline-offset:4px; }
 .exp-head, .exp-head nav, .exp-controls, .exp-files, .exp-key, .exp-score > div { display:flex; align-items:center; }
 .exp-head { justify-content:space-between; gap:12px; border-bottom:1px solid var(--exp-rule); margin-bottom:clamp(22px,3vw,45px); }
@@ -69,7 +70,7 @@
 .exp-notes :is(td,th) { min-width:0; background:none; color:var(--ink); border-right:0; border-bottom:1px solid var(--exp-rule); text-align:left; padding:5px 0; }
 .exp-forward { display:inline-block; margin-top:16px; font-size:1rem; }
 @media (max-width:870px) {
-  .exp-head { align-items:flex-start; flex-direction:column; gap:4px; }
+  .exp-head { align-items:flex-start; flex-direction:column; gap:4px; margin-bottom:18px; }
   .exp-layout, .exp-read { grid-template-columns:1fr; }
   .exp-figure { grid-column:1; grid-row:2; max-width:420px; justify-self:center; }
   .exp-figure canvas { width:min(100%,330px); margin:auto; }
@@ -86,4 +87,94 @@
   .exp-controls, .exp-files { gap:5px; }
   .exp-controls button { padding-inline:7px; }
   .exp-tag { font-size:.72rem; }
+}
+
+/* O’Hare summary. The optional controls follow the figure on narrow screens. */
+.exp-short { display:none; }
+#exp-memory {
+  --hot:#ffd08e;
+  --wet:#86d9ff;
+  --both:#edb2ff;
+  --neither:#715f86;
+  color:var(--exp-soft);
+}
+#exp-memory .exp-layout { gap:18px 5%; padding-bottom:22px; }
+#exp-memory .exp-intro h3 { font-size:clamp(46px,5vw,76px); letter-spacing:-.052em; color:var(--ink); font-weight:550; }
+#exp-memory .exp-intro p { font-size:clamp(17px,1.42vw,21px); line-height:1.43; max-width:46ch; margin:0; }
+#exp-memory .exp-figure { margin:0; align-self:center; }
+.memory-orbit { position:relative; max-width:490px; margin:auto; aspect-ratio:1; }
+.memory-orbit svg { display:block; width:100%; height:100%; }
+.memory-orbit path { stroke:var(--group); }
+@media (prefers-reduced-motion:no-preference) {
+  .memory-orbit path { transition:stroke .18s ease; }
+}
+#exp-memory :is([data-group="0"], figcaption span:first-child) { --group:var(--hot); }
+#exp-memory :is([data-group="1"], figcaption span:nth-child(2)) { --group:var(--wet); }
+#exp-memory :is([data-group="2"], figcaption span:nth-child(3)) { --group:var(--both); }
+#exp-memory :is([data-group="3"], figcaption span:nth-child(4)) { --group:var(--neither); }
+.memory-total {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-variant-numeric:tabular-nums; font-size:1rem; gap:8px;
+}
+.memory-total strong { font-size:clamp(70px,8vw,116px); font-weight:500; line-height:.95; letter-spacing:-.05em; color:var(--ink); }
+.memory-total [data-measure] { color:var(--accent); font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.1em; }
+#exp-memory figcaption { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 16px; font-size:.9rem; max-width:none; font-variant-numeric:tabular-nums; }
+#exp-memory figcaption span::before { content:""; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; background:var(--group); }
+.memory-controls { align-self:start; font-size:1rem; border-top:1px solid var(--exp-rule); padding-top:16px; }
+.memory-controls p { margin:0 0 12px; }
+.memory-controls .memory-formula { margin:0 0 6px; font-size:clamp(22px,2.4vw,36px); letter-spacing:-.025em; font-variant-numeric:tabular-nums; color:var(--ink); }
+.memory-controls button { min-height:44px; padding:8px 18px; font:600 1rem/1.35 var(--font-display); border:1px solid #9481ad; border-radius:40px; background:none; cursor:pointer; }
+.memory-controls [data-summary-next] { display:inline-flex; justify-content:space-between; align-items:center; gap:20px; margin-top:6px; padding:0 23px; min-height:50px; background:var(--accent); color:#22102c; border:0; font-size:1.06rem; }
+.memory-controls [data-summary-next]::after { content:'→'; font-size:1.3rem; }
+.memory-controls [data-summary-next]:hover { background:#eedaff; }
+.memory-controls [aria-pressed=true] { background:var(--wet); border-color:var(--wet); color:#0e0b1b; }
+.memory-controls .exp-controls { margin:10px 0; }
+.memory-controls label, .memory-scale { display:flex; align-items:center; justify-content:space-between; font-size:.93rem; }
+.memory-controls [data-amount] { color:var(--accent); font-size:1.1rem; font-weight:600; }
+.memory-controls input { display:block; width:100%; height:44px; margin:0; accent-color:var(--accent); cursor:pointer; touch-action:pan-y; }
+.memory-scale { margin-bottom:10px; font-size:.875rem; }
+.memory-sources { display:flex; justify-content:space-between; align-items:start; gap:4%; padding-top:18px; border-top:1px solid var(--exp-rule); font-size:.95rem; }
+.memory-sources > p { max-width:56ch; margin:0; }
+.memory-sources details { max-width:540px; min-width:0; }
+.memory-sources summary { padding:0 0 12px; color:var(--accent); min-height:44px; }
+.memory-sources :is(th,td):not(:first-child) { text-align:right; }
+.memory-sources [data-dates] { max-height:22rem; overflow:auto; }
+@media (max-width:870px) {
+  .exp-head nav { width:100%; gap:8px; justify-content:space-between; }
+  .exp-head nav a { min-height:44px; font-size:clamp(.83rem,3.65vw,1rem); }
+  .exp-short { display:inline; }
+  .exp-long { display:none; }
+  #experiments .exp-head h2 { font-size:1.25rem; }
+  #exp-memory .exp-layout { gap:7px; padding-bottom:18px; }
+  #exp-memory .exp-intro h3 { font-size:clamp(34px,9.4vw,46px); margin:10px 0 12px; }
+  #exp-memory .exp-intro p { font-size:1rem; line-height:1.34; }
+  #exp-memory .exp-tag { font-size:.69rem; }
+  #exp-memory .exp-figure { width:100%; }
+  .memory-orbit { width:clamp(196px, min(60vw, 25svh), 251px); }
+  .memory-total { font-size:.81rem; gap:5px; }
+  .memory-total strong { font-size:clamp(53px,15vw,70px); }
+  .memory-total [data-measure] { font-size:.65rem; }
+  #exp-memory figcaption { font-size:.75rem; gap:3px 9px; }
+  #exp-memory figcaption span::before { width:6px; height:6px; margin-right:4px; }
+  .memory-controls { padding-top:8px; font-size:.92rem; }
+  .memory-controls p { margin-bottom:6px; }
+  .memory-controls .memory-formula { margin-bottom:3px; }
+  .memory-controls [data-summary-next] { width:100%; margin-top:3px; }
+  .memory-scale { margin-bottom:6px; }
+  .memory-sources { display:block; font-size:.9rem; padding-top:14px; }
+  .memory-sources > p { margin-bottom:12px; }
+}
+
+@media (max-width:600px) and (max-height:760px) {
+  #experiments { padding-top:24px; }
+  .exp-anchor { scroll-margin-top:-2px; }
+  .exp-head { margin-bottom:10px; gap:0; }
+  #exp-memory .exp-intro h3 { margin:6px 0 8px; font-size:clamp(32px,9vw,38px); }
+  #exp-memory .exp-layout { gap:5px; }
+  .memory-orbit { width:184px; }
+  .memory-total strong { font-size:49px; }
+  .memory-total [data-measure] { font-size:.6rem; }
+  .memory-controls { padding-top:5px; }
+  .memory-controls [data-summary-next] { min-height:46px; }
+  .memory-scale { display:none; }
 }

@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { countDays } from '../lib/summary.mjs';
 import { experiments } from '../lib/experiments.mjs';
 import { order, observations, compareStorms } from '../lib/storm.mjs';
 
@@ -29,10 +32,45 @@ test('wind sensitivity reopens the three-file result and survives only in the mi
   assert.deepEqual(rows.map(r => 2*r.wins-r.marks.length),[9,-5,6]);
 });
 
-test('static markup includes the two source trails, observed count and overlap bounds', () => {
+test('static markup includes the storm and survey source trails, observed count and overlap bounds', () => {
   const markup = experiments();
   for (const value of ['ftp.nhc.noaa.gov','www.nhc.noaa.gov/verification','cls.ucl.ac.uk','3,910','5,320','4,319','1,439','7,168','5,758']) {
     assert.ok(markup.includes(value),value);
   }
   assert.equal(markup.match(/<th scope="row">/g).length,29);
+});
+
+test('the summary leads the field experiments without changing earlier deep links', () => {
+  const markup = experiments();
+  const switches = [...markup.matchAll(/href="#([^"]+)" aria-controls="([^"]+)"/g)];
+  assert.deepEqual(switches.map(([,hash,id]) => [hash,id]), [
+    ['summary-test','exp-memory'], ['storm-replay','exp-storm'], ['participant-overlap','exp-survey'],
+  ]);
+  for (const [,hash,id] of switches) {
+    assert.equal(markup.split(`id="${hash}"`).length,2);
+    assert.equal(markup.split(`id="${id}"`).length,2);
+  }
+  assert.ok(markup.indexOf('id="exp-memory"') < markup.indexOf('id="exp-storm"'));
+  assert.match(markup, /What the summary <em>forgot/);
+  assert.match(markup, /href="#atlas"/);
+});
+
+test('O’Hare uses the same precipitation rule for the wet count and overlap', () => {
+  const daily = readFileSync(new URL('../data/ohare-2002.csv', import.meta.url));
+  assert.equal(createHash('sha256').update(daily).digest('hex'), '8637d8ef85b3347093c63799a112887a2f67e96ba4762cd31bd07f0ba46b2d4d');
+  const markup = experiments();
+  assert.ok(markup.includes('https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00094846.dly'));
+  assert.ok(markup.includes('https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt'));
+  const rows = JSON.parse(markup.match(/<script type="application\/json">(\[\[.*?\]\])<\/script>/)[1]);
+  assert.equal(rows.length,249);
+  assert.ok(rows.every(([,low]) => low >= 0));
+  assert.deepEqual(countDays(1), {total:249,hot:108,wet:60,both:20});
+  assert.deepEqual(countDays(2), {total:249,hot:108,wet:48,both:13});
+  for (const mm of [1,2]) {
+    const {hot,wet,both} = countDays(mm);
+    const union = rows.filter(([, ,high,rain]) => high >= 250 || rain >= mm * 10);
+    assert.equal(hot + wet - both,union.length);
+    assert.equal(union.length, mm === 1 ? 148 : 143);
+  }
+  assert.match(markup, /88 \+ 60 = 148/);
 });

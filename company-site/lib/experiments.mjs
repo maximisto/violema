@@ -1,4 +1,5 @@
 import { order, observations } from './storm.mjs';
+import { summary } from './summary.mjs';
 import { overlap } from './overlap.mjs';
 
 function sourceTable() {
@@ -11,10 +12,15 @@ function sourceTable() {
 
 export function experiments() {
   return `<section id="experiments" data-chapter aria-labelledby="experiments-title"><div class="wrap">
-    <span class="exp-anchor" id="storm-replay"></span><span class="exp-anchor" id="participant-overlap"></span>
+    <span class="exp-anchor" id="summary-test"></span><span class="exp-anchor" id="storm-replay"></span><span class="exp-anchor" id="participant-overlap"></span>
     <div class="exp-head"><h2 id="experiments-title">Field experiments</h2>
-      <nav aria-label="Choose an experiment"><a href="#storm-replay" aria-controls="exp-storm">Storm forecasts</a><a href="#participant-overlap" aria-controls="exp-survey">Shared participants</a></nav>
+      <nav aria-label="Choose an experiment">
+        <a href="#summary-test" aria-controls="exp-memory">Summary test</a>
+        <a href="#storm-replay" aria-controls="exp-storm"><span class="exp-short">Storms</span><span class="exp-long">Storm forecasts</span></a>
+        <a href="#participant-overlap" aria-controls="exp-survey"><span class="exp-short">Participants</span><span class="exp-long">Shared participants</span></a>
+      </nav>
     </div>
+    ${summary()}
     <div id="exp-storm" class="exp-storm">
       <div class="exp-layout">
         <div class="exp-intro">
@@ -48,6 +54,7 @@ export function experiments() {
     <div id="exp-survey">${overlap()}</div>
     <a class="exp-forward" href="#atlas">Explore the evidence by field <span aria-hidden="true">↓</span></a>
     <script type="module" src="/company-assets/browser/experiments.mjs"></script>
+    <script type="module" src="/company-assets/browser/summary.mjs"></script>
     <script type="module" src="/company-assets/browser/overlap.mjs"></script>
   </div></section>`;
 }

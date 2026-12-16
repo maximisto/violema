@@ -2,7 +2,6 @@ import { compareStorms, order } from './storm.mjs';
 
 const section = document.querySelector('#experiments');
 const storm = section.querySelector('#exp-storm');
-const survey = section.querySelector('#exp-survey');
 const links = [...section.querySelectorAll('.exp-head a')];
 const files = new Set(order.slice(0,2));
 const sky = storm.querySelector('canvas');
@@ -13,18 +12,42 @@ const next = storm.querySelector('[data-next-storm]');
 const colors = {later:'#dfafff', earlier:'#ffbd70', uncertain:'#d2d4e6', unopened:'#9884aa'};
 let animation, rows, visible = false;
 
-// The two fragment targets sit above both panels so the switch stays in view.
+// Keep the switch in view even when a visitor opens a saved experiment link.
 function choosePanel() {
-  const showSurvey = location.hash === links[1].hash;
-  storm.hidden = showSurvey;
-  survey.hidden = !showSurvey;
+  const current = links.find(link => link.hash === location.hash);
+  if (!current && location.hash !== '#experiments' && links.some(link => link.hasAttribute('aria-current'))) return;
   for (const link of links) {
-    if (link === links[Number(showSurvey)]) link.setAttribute('aria-current','true');
-    else link.removeAttribute('aria-current');
+    const panel = document.getElementById(link.getAttribute('aria-controls'));
+    panel.hidden = link !== (current || links[0]);
+    if (panel.hidden) link.removeAttribute('aria-current');
+    else link.setAttribute('aria-current','true');
   }
-  if (!showSurvey) draw();
+  if (!storm.hidden) draw();
 }
 window.addEventListener('hashchange', choosePanel);
+
+// Safari can resolve the initial fragment before the previous chapters settle.
+// Realign once after fonts and media load, unless the reader has taken control.
+const initial = location.hash;
+if (initial === '#experiments' || links.some(link => link.hash === initial)) {
+  const pending = new AbortController();
+  const cancel = () => pending.abort();
+  for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange']) {
+    window.addEventListener(event, cancel, { passive:true, signal:pending.signal });
+  }
+  window.addEventListener('load', async () => {
+    // site.mjs imports the film asynchronously. Its scene notes can appear
+    // after window.load and move the experiment by a full paragraph.
+    await Promise.allSettled([import('./film.mjs')]);
+    await document.fonts.ready;
+    requestAnimationFrame(() => {
+      if (!pending.signal.aborted && location.hash === initial) {
+        document.getElementById(initial.slice(1)).scrollIntoView({ behavior:'instant', block:'start' });
+      }
+      cancel();
+    });
+  }, { once:true, signal:pending.signal });
+}
 
 function result(count) {
   if (count === 3) return ['You can stop.', files.size === order.length
