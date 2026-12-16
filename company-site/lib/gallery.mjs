@@ -1,3 +1,4 @@
+import { studyNotes, furtherReading } from './study-notes.mjs';
 import { shell } from './pages.mjs';
 import { libraryIndex, recordMetadata } from './library.mjs';
 import { catalog } from './atlas.mjs';
@@ -28,6 +29,13 @@ function sourceTrail(claim,sources,papers){
     };
     return p;
   });
+  const note=studyNotes[claim];
+  if(note){
+    const index=entries.findIndex(p=>p.id===note.original);
+    if(index===-1)throw Error('Missing study preprint for '+claim);
+    entries[index]={...entries[index],showByline:true,authors:note.preprintAuthors};
+    entries.push({...note.paper,showByline:true});
+  }
   if(claim==='c-trd-single-dose'){
     const index=entries.findIndex(p=>p.id==='goodwin-2022');
     if(index===-1)throw Error('Missing primary Goodwin trial reference');
@@ -47,6 +55,15 @@ function sourceTrail(claim,sources,papers){
 }
 
 function sourceRow(p,i){
+  if(p.showByline){
+    const names=p.authors.map(e).join(' · ');
+    return `<div class="source-row publication" id="source-${e(p.id)}"><span>${number(i)}</span><div>
+      <p class="folio">${e(p.label)} · ${e(p.venue)}</p>
+      ${link(p.href,p.title)}
+      <p>${names}</p>
+      <p class="identifiers">DOI ${e(p.doi)}${p.pubmed?' · '+link(p.pubmed,'PMID '+p.pmid):''}</p>
+    </div></div>`;
+  }
   const names=p.authors?.join(' · ');
   const heading=p.authors?`<details><summary>${e(p.label)} · ${e(p.venue)} · Authors</summary>
     <p>${p.authors.includes('…')?'Selected authors · ':''}${e(names)}</p></details>`:
@@ -123,6 +140,9 @@ function eventsFor(c,papers,map) {
       add(packetRevision.revisedAt,'Revision','Packet revision',packetRevision.summary,[link(c.path,'Research packet')]);
     }
   }
+  const note=studyNotes[c.id];
+  if(note)add(note.updated,'Source update',note.updateTitle,note.updateText,
+    [cite(note.paper),link(note.table,note.tableLabel)]);
   return events.sort((a,b)=>a.date.localeCompare(b.date));
 }
 
@@ -146,7 +166,7 @@ function interpretations(c,q,context) {
       <div class="citations">${link('/?intent=expert-review&topic='+encodeURIComponent(q.title)+'#briefing','Offer to review')}
       ${link('/?intent=correction&topic='+encodeURIComponent(q.title)+'#briefing','Suggest a correction')}</div></article>
     <article>${context?`<p class="folio">Outside evidence</p><h3>${context[0]}</h3><p>${context[1]}</p>${link(context[3],context[2])}`:
-      `<p class="folio">Review question</p><h3>What would settle this?</h3><p>${e(c.wouldChangeIf||q.test)}</p><a href="#sources">Read the source material ↓</a>`}</article></div>
+      `<p class="folio">Review question</p><h3>What would settle this?</h3><p>${snippetRule(q,e(c.wouldChangeIf||q.test))}</p><a href="#sources">Read the source material ↓</a>`}</article></div>
     <details data-private hidden><summary>Write a private review</summary>
       <form data-review><label for="assessment">Which reading fits best? What evidence could change your mind?</label>
       <textarea id="assessment" required maxlength="4000" rows="4"></textarea>
@@ -156,10 +176,15 @@ function interpretations(c,q,context) {
   </section>`;
 }
 
+// A search excerpt once presented this future condition as an observed result.
+function snippetRule(q,text){
+  return studyNotes[q.claim]?`<span data-nosnippet>${text}</span>`:text;
+}
+
 function forecasts(q) {
   return `<section id="history" class="chapter"><p class="folio">Personal forecast · By 31 Dec 2028</p>
     <h2>Forecast history</h2><div class="split"><article><h3>${e(q.question)}</h3>
-    <details><summary>How this resolves</summary><p>${e(criterion(q))}</p></details>
+    <details><summary>How this resolves</summary><p>${snippetRule(q,e(criterion(q)))}</p></details>
     <form data-forecast hidden>
       <div data-attached hidden><span></span> <button type="button" aria-label="Detach event">×</button></div>
       <label for="reason">What shapes your estimate? (optional)</label>
@@ -182,7 +207,10 @@ function recordPage(c,field,map,all) {
   const title=flagship?plate.headline:q.title;
   const intro=flagship?plate.intro:q.question;
   const references=sourceTrail(c.id,sources,all.papers);
-  const meta=recordMetadata(c,intro,references);
+  const note=studyNotes[c.id];
+  const reading=furtherReading[c.id];
+  const meta=recordMetadata(c,note?.summary||intro,references);
+  const noteDate=note&&new Date(note.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const related=new Map();
   for(const r of map.relations){
     if([r.from,r.to].includes(c.id))related.set(r.from===c.id?r.to:r.from,r.label);
@@ -193,23 +221,26 @@ function recordPage(c,field,map,all) {
     <div class="record-cover">
       <a class="cover-art" href="/art/#${c.field}"><img src="${art(c.field)}" width="1536" height="1024" alt="${e(plate.alt)}"><span>Explore the artwork ↗</span></a>
       <div class="cover-copy"><p class="folio">${c.number?'Psilocybin research':'Scientific record'} &nbsp; / &nbsp; ${e(c.posedAsQuestion?'Open question':c.tier.replaceAll('-',' '))}</p>
-        <h1>${e(title)}</h1><p>${e(intro)}</p>
+        <h1>${e(note?.heading||title)}</h1>${note?`<div class="study-answer">
+          <h2>${e(note.question)}</h2><p>${e(note.answer)}</p>
+          <div class="credit"><time datetime="${note.updated}">${noteDate}</time> · ${link(note.table,note.tableLabel)}</div>
+        </div>`:`<p>${e(intro)}</p>`}
         <div class="actions-row"><a class="primary-action" href="/?claim=${c.id}#example">Test the evidence ↗</a>
-        ${c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
+        ${note?'<a href="#sources">Compare papers ↓</a>':c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
       </div>
     </div>
     <nav class="jump" aria-label="On this record">${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
     ${timeline(eventsFor(c,sources,map))}
     <section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
-      <h2>What the record says</h2>
+      <h2>${note?'What the archive said':'What the record says'}</h2>
       ${revisions[c.id]?`<p class="revision">December 4 revision · ${e(revisions[c.id])}</p>`:''}
       <p>${e(c.text)}</p><details><summary>Scope and limitations</summary><p>${e(c.basis)}</p>${link(c.href||c.path,'Read full context')}</details>
     </section>
     ${interpretations(c,q,flagship&&plate.context)}
     ${forecasts(q)}
-    <section class="chapter" id="sources"><p class="folio">Linked library sources</p><h2>Source trail</h2>
+    <section class="chapter" id="sources"><p class="folio">Linked library sources</p><h2>${note?e(note.sourcesHeading):'Source trail'}</h2>${note?`<p>${e(note.sourcesIntro)}</p>`:''}
     ${references.map(sourceRow).join('')}
-    ${related.size?`<h3>Connected records</h3>${[...related].map(([id,why])=>`<p>${link(recordURL(id),byClaim.get(id).title)} · ${e(why)}</p>`).join('')}`:''}
+    ${related.size?`<h3>Connected records</h3>${[...related].map(([id,why])=>`<p>${link(recordURL(id),byClaim.get(id).title)} · ${e(why)}</p>`).join('')}`:''}${reading?`\n    <h3>Further reading</h3><p>${link(recordURL(reading.claim),reading.label)}</p>`:''}
     <div class="actions-row">${link('/#brief','Discuss a decision brief')} ${link('/?industry='+c.field+'#atlas','Browse '+field)} <a href="#main">Back to top ↑</a></div>
     </section></div></div>${script}`;
   return shell(recordURL(c.id),meta.title,meta.description,body.replaceAll('—','&mdash;'),meta.options);

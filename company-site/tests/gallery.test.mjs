@@ -80,7 +80,10 @@ test('the HTML directory reaches every article with a matching canonical address
   assert.equal(titles.size,forecasts.length);
 });
 
-test('cited papers keep their archived bylines, year and DOI separate from Violema',async()=>{
+const preprintByline=['Leonardo Novelli','Devon Stoliker','Tamrin Barta','Matthew D. Greaves',
+  'Sidhant Chopra','James Jackson','Jessica Kwee','Martin L. Williams','Adeel Razi'];
+
+test('cited papers keep their own bylines, year and DOI separate from Violema',async()=>{
   for(const claim of evidenceMap.claims){
     const html=await page(recordURL(claim.id));
     const trail=html.split('id="sources"')[1].split('</section>')[0];
@@ -92,8 +95,9 @@ test('cited papers keep their archived bylines, year and DOI separate from Viole
       assert.equal(ref.name,paper.title);
       assert.equal(ref.datePublished,String(paper.year));
       assert.equal(ref.identifier.find(i=>i.propertyID==='DOI').value,paper.doi);
-      assert.deepEqual(ref.author.map(a=>a.name),paper.authors.filter(name=>name!=='…'));
-      assert.ok(trail.includes(escapeHTML(paper.authors.join(' · '))));
+      const names=id==='psiconnect-2025'?preprintByline:paper.authors;
+      assert.deepEqual(ref.author.map(a=>a.name),names.filter(name=>name!=='…'));
+      assert.ok(trail.includes(escapeHTML(names.join(' · '))));
       assert.ok(trail.includes(escapeHTML(paper.label+' · '+paper.venue)));
       if(paper.venue.includes('(preprint)'))assert.equal(ref.creativeWorkStatus,'Preprint');
     }
@@ -140,4 +144,29 @@ test('SYPRES credits distinguish the versioned dataset from its companion review
     }
     for(const ref of article.citation.filter(c=>c.author))assert.ok(trail.includes(escapeHTML(ref.author.map(a=>a.name).join(' · '))));
   }
+});
+
+test('PsiConnect separates the two publications, the dated note and the future test',async()=>{
+  const html=await page(recordURL('c-psiconnect'));
+  const [article]=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*"@graph"[^<]*)<\/script>/)[1])['@graph'];
+  const [preprint,journal]=article.citation;
+  assert.equal(article.citation.length,2);
+  assert.equal(preprint.creativeWorkStatus,'Preprint');
+  assert.equal(journal.url,'https://doi.org/10.1038/s41597-026-07312-1');
+  assert.equal(journal.sameAs,'https://pubmed.ncbi.nlm.nih.gov/42168232/');
+  assert.equal(journal.datePublished,'2026-05-21');
+  const byline=[...preprintByline.slice(0,7),'James C. Pang',...preprintByline.slice(7)];
+  assert.deepEqual(journal.author.map(a=>a.name),byline);
+  assert.ok(html.includes(byline.join(' · ')));
+  assert.equal(article.dateModified,'2026-12-16');
+  assert.match(html,/The one-year follow-up used questionnaires\./);
+  assert.ok(html.includes('https://www.nature.com/articles/s41597-026-07312-1/tables/2'));
+  assert.ok(html.includes('data-record="forecast-psiconnect"'));
+  assert.equal((html.match(/<span data-nosnippet>A peer-reviewed PsiConnect paper reports/g)||[]).length,2);
+  const claim=evidenceMap.claims.find(c=>c.id==='c-psiconnect');
+  assert.deepEqual(claim.sourceIds,['psiconnect-2025']);
+  assert.ok(html.includes(escapeHTML(claim.text)));
+  const related=recordURL('c-reviews-follow-up');
+  assert.ok(html.includes('href="'+related+'"'));
+  assert.ok((await page(related)).includes('href="'+recordURL('c-psiconnect')+'"'));
 });

@@ -1,6 +1,7 @@
 import { recordURL } from './routes.mjs';
 import { byClaim } from './questions.mjs';
 import { escapeHTML as e } from './render.mjs';
+import { studyNotes } from './study-notes.mjs';
 import { plates } from './plates.mjs';
 
 const origin='https://violema.com';
@@ -15,11 +16,11 @@ const titles={
   'c-patients-integration':'Psilocybin and brain network integration in depression',
   'c-rct-escitalopram':'Psilocybin versus escitalopram in depression',
   'c-reviews-follow-up':'What reviews say about follow-up after psilocybin',
-  'c-psiconnect':'PsiConnect and long-term follow-up after psilocybin',
   'c-patients-duration':'How long do brain network changes after psilocybin last?',
   'c-healthy-fst-dynamics':'Brain dynamics after psilocybin: reanalyzing one cohort',
 };
 export function subject(q){
+  if(studyNotes[q.claim])return studyNotes[q.claim].title;
   if(titles[q.claim])return titles[q.claim];
   if(q.claim.startsWith('psychdoc-'))return 'Psychedelic research: '+q.title;
   return 'Psilocybin research: '+q.title;
@@ -34,7 +35,7 @@ function citation(p){
     work.author=p.authors.filter(name=>name!=='…').map(name=>({'@type':'Person',name}));
     if(p.venue.includes('(preprint)'))work.creativeWorkStatus='Preprint';
   }
-  if(p.year&&p.authors)work.datePublished=String(p.year);
+  if(p.year&&p.authors)work.datePublished=p.published||String(p.year);
   if(p.pmid)work.sameAs=p.pubmed;
   const ids=[['DOI',p.doi],['PMID',p.pmid]].filter(([,value])=>value);
   if(ids.length)work.identifier=ids.map(([propertyID,value])=>({'@type':'PropertyValue',propertyID,value}));
@@ -42,6 +43,7 @@ function citation(p){
 }
 
 export function recordMetadata(c,summary,sources){
+  const note=studyNotes[c.id];
   const headline=subject(byClaim.get(c.id));
   const url=origin+recordURL(c.id);
   const image='/company-assets/plates/'+c.field+'.webp';
@@ -51,6 +53,7 @@ export function recordMetadata(c,summary,sources){
     '@context':'https://schema.org','@graph':[
       {'@type':'Article','@id':url+'#article',mainEntityOfPage:url,headline,description:summary,
         image:origin+image,author:organization,publisher:organization,inLanguage:'en',
+        ...(note?{dateModified:note.updated}:{}),
         citation:sources.map(citation)},
       {'@type':'BreadcrumbList',itemListElement:[
         {'@type':'ListItem',position:1,name:'Evidence library',item:origin+'/library/'},

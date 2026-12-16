@@ -35,6 +35,12 @@
 .record-cover {display:grid;grid-template-columns:46% 54%;align-items:center;}
 .cover-copy {grid-area:1/1;padding:34px 0 50px;z-index:1;}
 .cover-copy>p:not(.folio) {font-size:clamp(18px,1.5vw,22px);line-height:1.48;max-width:44ch;}
+.study-answer h2 {font-size:clamp(23px,2.1vw,31px);line-height:1.2;max-width:29ch;margin:0 0 14px;}
+.study-answer p {max-width:49ch;line-height:1.55;}
+.study-answer .credit {margin-top:16px;}
+.gallery .publication .folio {color:var(--gold);font-size:12px;margin:0 0 8px;}
+.gallery .publication div>a {font-size:clamp(18px,1.55vw,22px);line-height:1.35;}
+.gallery .publication div>p {max-width:80ch;}
 .cover-art {position:relative;grid-area:1/2;mix-blend-mode:screen;}
 .cover-art img,.plate-stage img {display:block;width:100%;height:auto;mask-image:radial-gradient(ellipse 54% 54%,black 74%,transparent 100%);}
 .cover-art span {position:absolute;bottom:6%;right:1%;font-size:14px;text-decoration:underline;text-underline-offset:4px;}

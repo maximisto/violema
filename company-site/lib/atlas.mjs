@@ -1,5 +1,6 @@
 import { ZERO_BABIES } from '../data/films.mjs';
 import { FE4S4_ROUTE, FE4S4_RECORD_ROUTE, ZERO_BABIES_ROUTE } from './routes.mjs';
+import { studyNotes } from './study-notes.mjs';
 import { byClaim } from './questions.mjs';
 
 const fields = [
@@ -78,6 +79,7 @@ export function atlas(map,corpora) {
     <p>These are selected examples. The PsychDoc map reflects ${map.synthesis.updatedAt} and includes 23 claims and 24 papers. Later revisions appear alongside the archived text. Independent review remains open.</p>
     <p>A cohort is a group of participants. Several papers can describe one cohort. For an independent replication, look for a separately recruited group testing the same question.</p><p>A primary outcome is the main measure chosen to judge a study. A change within one group alone cannot tell you how it compares with another group.</p></details>
     <a href="#evidence-map">View the PsychDoc map ↓</a></div>
+    <script type="application/json" data-study-notes>${JSON.stringify(studyNotes).replaceAll('<','\\u003c')}</script>
     <script type="application/json" data-collections>${json}</script>
   </div></section>`;
 }

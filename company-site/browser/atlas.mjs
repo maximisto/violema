@@ -1,7 +1,7 @@
 import { escapeHTML as e, sourceURL } from './render.mjs';
 import { revisions } from './evidence-map-render.mjs';
 
-import {claims,papers,relations,industries,fieldFor} from './collections.mjs';
+import {claims,papers as archivedPapers,relations,industries,fieldFor} from './collections.mjs';
 import { forecasts, byClaim, criterion, trialId as defaultId, storageKey, historyFor, saveRow } from './questions.mjs';
 
 const root=document.querySelector('#atlas');
@@ -9,6 +9,15 @@ const subject=root.querySelector('[data-subject]');
 let industry='all',savedOnly=false;
 const savedFilter=root.querySelector('.saved-filter');
 const labLink=id=>`<a class="lab-link" href="/library/${id}/">Open record ↗</a> <a class="lab-link" data-lab="${id}" href="?claim=${id}#example">Explore in the lab ↑</a>`;
+// Keep editorial publications in the reader only, outside the lab's source count.
+const notes=JSON.parse(root.querySelector('[data-study-notes]')?.textContent||'{}');
+const papers=[...archivedPapers];
+for(const [id,note] of Object.entries(notes)){
+  const i=papers.findIndex(p=>p.id===note.original);
+  if(i<0)continue;
+  papers[i]={...papers[i],authors:note.preprintAuthors};
+  papers.push({...note.paper,claimIds:[id]});
+}
 const shelves = { claims, papers, forecasts };
 const entries = new Map(Object.values(shelves).flat().map(item=>[item.id,item]));
 const title = item => item.sourceIds ? byClaim.get(item.id)?.title || 'Claim '+item.number : item.label || item.title;
@@ -24,7 +33,9 @@ function article(item) {
   if (item.claim) return journal(item);
   if (item.label) return `<p class="label">${e(item.label)} · ${e(item.venue||"Source record")}</p>
     <h3>${e(item.title)}</h3><p>${e(item.note||item.authors?.join(', ')||'')}</p>
-    ${source(item,item.authors?'Read the paper':'Open source')}<h4>Linked records</h4>
+    ${source(item,item.authors?'Read the paper':'Open source')}
+    ${item.claimIds.filter(id=>notes[id]).map(id=>` · <a href="/library/${e(id)}/#sources">Compare papers ↗</a>`).join('')}
+    <h4>Linked records</h4>
     ${item.claimIds.map(id=>link(id)).join('<br>') || '<p>No linked claim in this archive.</p>'}`;
   const descriptors=[...(item.populations||[]),...(item.methods||[]).map(m=>m.label)];
   const related = relations.filter(r=>[r.from,r.to].includes(item.id));
@@ -36,6 +47,8 @@ function article(item) {
     <div class="claim-actions">${labLink(item.id)} ${link(question.id,'My forecast →')}</div>
     ${descriptors.length?`<p class="record-metadata">${e(descriptors.join('  ·  '))}</p>`:''}
     ${change?`<div class="amendment"><b>Revised December 4, 2026</b> · ${e(change)}<br>${source(item,'Check current wording')}</div>`:''}
+    ${notes[item.id]?`<div class="amendment"><b>${e(notes[item.id].question)}</b><p>${e(notes[item.id].answer)}</p>
+      <a href="/library/${e(item.id)}/#sources">Compare the papers ↗</a></div>`:''}
     ${block(e(item.scope||'October 2026 archive'),item.text)}
     ${block(item.number?'Basis':'Limits',item.basis)}${block('What would change this?',item.wouldChangeIf)}
     <h4>Sources</h4>${item.sourceIds.map(id=>link(id)).join(' · ')||'No direct citation'}
@@ -93,6 +106,7 @@ function list(id) {
   const scoped=claims.filter(c=>(industry==='all'||c.field===industry)&&(!subject.value||c.topic===subject.value||c.methods?.some(m=>m.label===subject.value)));
   const ids=new Set(scoped.map(c=>c.id));
   const sources=new Set(scoped.flatMap(c=>c.sourceIds));
+  for(const id of ids)if(notes[id])sources.add(notes[id].paper.id);
   const results={claims:scoped,papers:papers.filter(p=>sources.has(p.id)),forecasts:forecasts.filter(q=>ids.has(q.claim))};
   savedFilter.hidden=shelf!=='forecasts';
   const saved=shelf==='forecasts'?new Map(results.forecasts.map(q=>[q.id,historyFor(q.id).at(-1)]).filter(([,v])=>v)):new Map();
@@ -101,7 +115,9 @@ function list(id) {
   const matches=item=>{
     if(item.claim && savedOnly && !saved.has(item.id))return false;
     const c=item.claim?entries.get(item.claim):item;
-    const text=[industries.get(fieldFor(item)),c.topic,c.text,title(item),item.question,item.basis,item.title,item.authors,item.year,item.venue,item.doi,
+    const note=notes[c.id];
+    const text=[note?.question,note?.answer,note?.paper.title,note?.paper.authors,note?.paper.doi,note?.paper.venue,note?.paper.year,
+      industries.get(fieldFor(item)),c.topic,c.text,title(item),item.question,item.basis,item.title,item.authors,item.year,item.venue,item.doi,item.href,
       item.populations,item.tier,item.number,item.methods?.map(m=>m.label),revisions[item.id],
       c.sourceIds?.map(id=>{
         const p=entries.get(id);
