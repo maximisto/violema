@@ -83,6 +83,9 @@ for (const { route, file } of PAGES) {
   await writeFile(join(dist, file), rendered.get(route));
 }
 for (const [source, destination] of [
+  ['browser/editions.css', 'company-assets/editions.css'],
+  ['browser/press.css', 'company-assets/press.css'],
+  ['browser/press.mjs', 'company-assets/browser/press.mjs'],
   ['browser/quantum.css', 'company-assets/quantum.css'],
   ['browser/quantum.mjs', 'company-assets/browser/quantum.mjs'],
   ['lib/quantum-score.mjs', 'company-assets/browser/quantum-score.mjs'],

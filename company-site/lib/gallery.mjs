@@ -1,3 +1,5 @@
+import { deskID } from './editions.mjs';
+import { press } from './press.mjs';
 import { studyNotes, furtherReading } from './study-notes.mjs';
 import { quantumRace } from './quantum.mjs';
 import { spineViewer } from './spines.mjs';
@@ -214,6 +216,7 @@ function recordPage(c,field,map,all) {
   const note=studyNotes[c.id];
   const reading=furtherReading[c.id];
   const quantum=c.id==='fe4s4-protocol';
+  const desk=c.id===deskID;
   const spines=c.id==='c-mouse-spines-persist';
   const mozart=c.id==='music-transfer';
   const visits=c.id==='c-psiconnect'?studyVisits():'';
@@ -233,12 +236,12 @@ function recordPage(c,field,map,all) {
           <h2>${e(note.question)}</h2><p>${e(note.answer)}</p>
           <div class="credit"><time datetime="${note.updated}">${noteDate}</time> · ${link(note.table,note.tableLabel)}</div>
         </div>`:`<p>${e(intro)}</p>`}
-        <div class="actions-row">${quantum?'<a class="primary-action" href="#race">Run the race ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':spines?'<a class="primary-action" href="#spines">Follow the spines ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':mozart?'<a class="primary-action" href="#claim">Change the claim ↓</a>':visits?`<a class="primary-action" href="#questions">Change the question ↓</a>
+        <div class="actions-row">${desk?'<a class="primary-action" href="#press">Compare outcomes ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':quantum?'<a class="primary-action" href="#race">Run the race ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':spines?'<a class="primary-action" href="#spines">Follow the spines ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':mozart?'<a class="primary-action" href="#claim">Change the claim ↓</a>':visits?`<a class="primary-action" href="#questions">Change the question ↓</a>
         <a href="/?claim=${c.id}#example"><span>Evidence </span>Lab ↗</a>`:`<a class="primary-action" href="/?claim=${c.id}#example">Test the evidence ↗</a>`}
         ${note?'<a href="#sources"><span>Compare </span>papers ↓</a>':c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
       </div>
     </div>
-    ${quantum?quantumRace():spines?spineViewer():mozart?mozartScene():visits}<nav class="jump" aria-label="On this record">${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
+    ${desk?press():quantum?quantumRace():spines?spineViewer():mozart?mozartScene():visits}<nav class="jump" aria-label="On this record">${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
     ${timeline(eventsFor(c,sources,map))}
     <section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
       <h2>${note?'What the archive said':'What the record says'}</h2>

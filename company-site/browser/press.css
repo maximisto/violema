@@ -1,0 +1,80 @@
+.press {padding:30px 0 38px;margin:24px 0;border-block:var(--hairline);scroll-margin-top:8px}
+.press [hidden] {display:none}
+.trial-top,.trial-source,.ink-controls,.trial-difference {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.trial-top {margin-bottom:26px;align-items:flex-end}
+.trial-kicker,.trial-kind {color:var(--accent);font:550 16px/1.4 var(--font-display)}
+.gallery .press h2 {margin:8px 0 0;color:var(--ink);font-size:clamp(33px,3.55vw,57px);letter-spacing:-.045em}
+.ink-controls {padding:5px;gap:3px;border:var(--hairline);border-radius:40px;background:#110d20;flex-wrap:nowrap}
+.ink-controls button {color:var(--ink-2);font:550 16px var(--font-display);padding:0 19px;min-height:46px;border-radius:30px}
+.ink-controls button:hover {background:#31264b}
+.gallery .ink-controls button[aria-pressed=true] {background:#e3d2ff;color:#190f2b;box-shadow:0 0 20px #af79ff29}
+.ink-issue {display:grid;grid-template-columns:1.1fr 1fr;border-radius:26px;border:var(--hairline);background:radial-gradient(ellipse at 15% 35%,#38225875,transparent 53%),#100d20;overflow:hidden}
+.ink-issue + .ink-issue {margin-top:16px}
+.trial-data,.trial-reading {padding:clamp(24px,3.2vw,50px)}
+.trial-data {background:radial-gradient(ellipse at 85% 87%,#c4794715,transparent 42%)}
+.trial-data p {margin:6px 0 14px;max-width:46ch;line-height:1.48;min-height:3em}
+.trial-kind {display:flex;align-items:center;gap:10px}
+.trial-kind:before {content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px}
+.trial-arm {--tint:#ceabff;display:grid;align-items:baseline;grid-template-columns:1fr auto;color:var(--tint);margin-top:18px}
+.trial-arm + .trial-arm {--tint:#ffbb80}
+.trial-name {font:550 clamp(18px,1.7vw,26px)/1.15 var(--font-display);letter-spacing:-.025em;color:var(--ink)}
+.trial-name span {margin-left:8px;font:450 15px var(--font-body);color:var(--ink-2);letter-spacing:0}
+.trial-arm strong {font:500 clamp(34px,3.55vw,57px)/1 var(--font-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.trial-arm > div:last-child {grid-column:1/-1;min-height:46px;margin-top:12px}
+.trial-beam {height:10px;position:relative;display:flex;align-items:center;background:repeating-linear-gradient(90deg,#ffffff45 0 1px,transparent 1px 10%);border-right:1px solid #ffffff45}
+.trial-beam:before {content:'';position:absolute;inset:45% 0;background:#fff3}
+.trial-beam i,.trial-plot i {display:block;position:relative;height:3px;border-radius:4px;background:linear-gradient(90deg,transparent,currentColor 55%,white);box-shadow:0 0 14px;transform-origin:left}
+.trial-beam i:after,.trial-plot b {content:'';width:12px;height:12px;position:absolute;top:50%;left:100%;border-radius:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 5px 2px,0 0 16px 4px}
+.trial-scale {display:flex;justify-content:space-between;color:#b4adc7;font-size:13px;padding-top:4px;position:relative}
+.trial-scale span:nth-child(2) {position:absolute;left:50%;transform:translateX(-50%)}
+.trial-stars {display:grid;grid-template-columns:repeat(15,1fr);justify-items:center;row-gap:10px}
+.trial-stars i {display:block;border:1px solid #ffffff55;width:clamp(10px,1vw,16px);aspect-ratio:1;border-radius:50%}
+.trial-stars .lit {background:radial-gradient(ellipse at 38% 33%,#fff 2%,currentColor 57%,transparent 97%);border:none;box-shadow:0 0 10px color-mix(in srgb,currentColor 58%,transparent)}
+.trial-key,.trial-source,.trial-reading .trial-range {color:#beb6d3;font-size:15px}
+.trial-key {margin-top:14px}
+.trial-reading {border-left:var(--hairline);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.gallery .trial-reading h3 {margin:0 0 30px;font-size:clamp(28px,2.6vw,42px);color:var(--ink);text-wrap:balance}
+.trial-difference {border-top:var(--hairline);padding-top:22px;font-size:17px}
+.trial-difference b {font:550 clamp(19px,1.6vw,25px) var(--font-display);color:var(--ink)}
+.trial-plot {position:relative;height:60px;color:#ccaeff;margin-top:3px}
+.trial-plot:before {content:'';position:absolute;inset:60% 0 auto;border-top:1px solid #b6a7ed66}
+.trial-plot i,.trial-plot b {position:absolute;top:60%}
+.trial-plot i {background:currentColor;height:2px}
+.trial-plot i:before {content:'';position:absolute;inset:-5px 0;border-inline:2px solid}
+.trial-plot span {font-size:13px;position:absolute;transform:translateX(-50%);color:#eee7ff;text-align:center}
+.trial-plot span:after {display:block;content:'';height:30px;border-left:1px dashed;margin-left:50%}
+.trial-note {border-left:2px solid var(--gold);padding-left:16px;color:var(--ink);line-height:1.5;margin-top:9px}
+.trial-reading .ink-reset {min-height:44px;font:550 16px var(--font-display);color:var(--accent);align-self:flex-start;text-align:left;margin-top:10px}
+.trial-source {margin-top:16px;color:var(--accent)}
+.trial-source a,.trial-source summary {padding:10px 0}
+.trial-source details[open] {width:100%;max-width:74ch}
+.trial-source p {color:var(--ink-2)}
+.trial-reader {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference) {
+  .trial-beam i {animation:beam-in .65s cubic-bezier(.15,.72,.34,1) both}
+  .trial-stars .lit {animation:beam-in .32s calc(var(--k)*17ms) both}
+  @keyframes beam-in {from{transform:scale(.05);opacity:.15}}
+}
+@media(max-width:850px) {
+  .press {font-size:16px;line-height:1.43;padding:14px 0 20px;scroll-margin-top:3px}
+  .press h2#press-title {font-size:clamp(25px,7.8vw,38px);margin-top:5px}
+  .trial-top {gap:14px;margin-bottom:14px}
+  .trial-kicker,.trial-kind {font-size:14px}
+  .ink-controls {width:100%;padding:3px;gap:0}
+  .ink-controls button {font-size:clamp(13px,3.65vw,16px);flex:1 1 auto;padding:0 5px;min-height:44px}
+  .ink-issue {display:block;border-radius:18px}
+  .trial-data,.trial-reading {padding:18px}
+  .trial-data p {margin:6px 0 10px;min-height:0;font-size:15px}
+  .trial-arm {margin-top:12px}
+  .trial-arm > div:last-child {min-height:34px;margin-top:8px}
+  .trial-key,.trial-name span,.trial-reading .trial-range {font-size:13px}
+  .trial-key {margin-top:8px}
+  .trial-name span {margin-left:3px}
+  .trial-reading {border-left:none;border-top:var(--hairline)}
+  .gallery .trial-reading h3 {font-size:24px;margin:0 0 14px}
+  .trial-difference {font-size:15px;padding-top:12px;gap:4px}
+  .trial-difference b {font-size:16px}
+  .trial-plot {height:52px}
+  .trial-note {margin:0;padding-left:10px;font-size:15px}
+  .trial-source {gap:0 18px}
+}

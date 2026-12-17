@@ -78,7 +78,7 @@ export function observatory() {
         <a href="/?intent=correction&amp;topic=Goodwin%20trial%20example#briefing">Challenge this reading ↗</a>
       </details>
       <a data-open-claim href="/library/c-trd-single-dose/">Open scientific record ↗</a>
-      <a href="#brief">What a decision brief includes ↓</a>
+      <a href="#interactives">Try another case ↓</a>
     </div>
     <noscript><p>The two reports cover a single trial. Enable JavaScript for hypothetical changes.</p></noscript>
   </div></section>`;

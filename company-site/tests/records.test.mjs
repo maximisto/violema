@@ -240,7 +240,7 @@ test('every preset intent and role in the reviewer links is a value the briefing
 
 test('the benchmark page head carries the reviewer line once, after the amendment and before its actions', async () => {
   const page = await readFile(join(dist, 'records/fe4s4-benchmark/index.html'), 'utf8');
-  const head = page.match(/<section class="page-head record-head" data-fe4s4>[\s\S]*?<\/section>/)[0];
+  const head = page.match(/<section class="page-head record-head ed-field" data-fe4s4>[\s\S]*?<\/section>/)[0];
   const line = reviewerSought();
   assert.equal(page.split(line).length - 1, 1, 'once on the page');
   assert.ok(head.includes(line), 'inside the head');

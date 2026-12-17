@@ -31,7 +31,7 @@ test('the guided journey preserves the claim, its limits and every cited source 
   assert.doesNotMatch(html, /<details[^>]*class="full-map"/);
   assert.match(html, /href="#evidence-map"/);
   const chapters = [...html.matchAll(/<section[^>]+id="([^"]+)"[^>]+data-chapter/g)].map(match => match[1]);
-  assert.deepEqual(chapters, ['overview', 'meet', 'example', 'brief', 'vision', 'experiments', 'evidence', 'method', 'applications', 'connect']);
+  assert.deepEqual(chapters, ['overview', 'meet', 'example', 'interactives', 'brief', 'vision', 'experiments', 'evidence', 'method', 'applications', 'connect']);
 });
 
 test('the prepaint theme handles denied storage and rejects arbitrary stored values', () => {
