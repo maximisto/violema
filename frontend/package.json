@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint \"**/*.{ts,tsx}\" --max-warnings 0",
     "test": "npm run test:brand-bleed && npm run test:integrations && npm run test:dashboard-integrations && npm run test:review-queue && npm run test:run-timestamp && npm run test:workspace-surfaces && npm run test:guided-start && npm run test:admin-surface && npm run test:run-warnings && npm run test:magic-link && npm run test:delivery-lane && npm run test:signup-application && npm run test:mission-collection && npm run test:business-context && npm run test:evidence-link && npm run test:folder-drop",
     "test:mission-collection": "node tests/missionCollectionCollapse.contract.mjs",
     "test:magic-link": "node tests/magicLinkSignIn.contract.mjs",
@@ -30,21 +30,21 @@
     "lucide-react": "^0.344.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^7.18.2"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.17",
-    "eslint": "^8.57.1",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "eslint-plugin-react-refresh": "^0.4.26",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "typescript": "5.3.3",
-    "vite": "^6.4.3"
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.4.6"
   }
 }

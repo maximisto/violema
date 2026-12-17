@@ -4519,7 +4519,7 @@ export default function AgentStudio() {
     threshold: number,
   ) => {
     const nextState: AutomationStudioStateDraft = { ...selectedStudioState };
-    let message = `Auto-promotion gate set to ${threshold}% confidence.`;
+    let message: string;
 
     if (scope === 'scenario') {
       nextState.autoPromotionScenarioThresholds = {
@@ -4543,7 +4543,7 @@ export default function AgentStudio() {
 
   const handleClearScopedAutoPromotionThreshold = useCallback((scope: 'global' | 'scenario' | 'archetype') => {
     const nextState: AutomationStudioStateDraft = { ...selectedStudioState };
-    let message = 'Reset auto-promotion gate.';
+    let message: string;
 
     if (scope === 'scenario') {
       nextState.autoPromotionScenarioThresholds = omitThresholdKey(selectedStudioState.autoPromotionScenarioThresholds, selectedScenario.id);
@@ -5125,7 +5125,7 @@ export default function AgentStudio() {
 
   const handleSetScopedAutoGraduateThreshold = useCallback((scope: 'global' | 'scenario' | 'archetype', threshold: number) => {
     const nextState: AutomationStudioStateDraft = { ...selectedStudioState };
-    let message = `Automatic graduation gate set to ${threshold}% confidence.`;
+    let message: string;
     if (scope === 'scenario') {
       nextState.autoGraduateScenarioThresholds = {
         ...(selectedStudioState.autoGraduateScenarioThresholds || {}),
@@ -5147,7 +5147,7 @@ export default function AgentStudio() {
 
   const handleClearScopedAutoGraduateThreshold = useCallback((scope: 'global' | 'scenario' | 'archetype') => {
     const nextState: AutomationStudioStateDraft = { ...selectedStudioState };
-    let message = 'Reset automatic graduation gate.';
+    let message: string;
     if (scope === 'scenario') {
       nextState.autoGraduateScenarioThresholds = omitThresholdKey(selectedStudioState.autoGraduateScenarioThresholds, selectedScenario.id);
       message = `Reset ${selectedScenario.label} graduation gate back to the inherited value.`;
