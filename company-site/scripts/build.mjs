@@ -83,6 +83,8 @@ for (const { route, file } of PAGES) {
   await writeFile(join(dist, file), rendered.get(route));
 }
 for (const [source, destination] of [
+  ['browser/spines.css', 'company-assets/spines.css'],
+  ['browser/spines.mjs', 'company-assets/browser/spines.mjs'],
   ['browser/mozart.css', 'company-assets/mozart.css'],
   ['browser/mozart.mjs', 'company-assets/browser/mozart.mjs'],
   ['browser/film-claim.mjs', 'company-assets/browser/film-claim.mjs'],
@@ -153,6 +155,7 @@ for (const name of clientLogoFiles) await copyFile(join(assets, 'clients', name)
 await copyFile(join(assets, 'violema-social-hero.jpg'), join(dist, 'company-assets/violema-social-hero.jpg'));
 await copyFile(join(assets, 'max-markovtsev.jpg'), join(dist, 'company-assets/max-markovtsev.jpg'));
 // Film 01: posters and share card from assets/films/, captions from data/films.mjs, media from the pinned folder.
+await cp(join(assets, 'spines'), join(dist, 'company-assets/spines'), { recursive: true });
 await cp(join(assets, 'mozart'), join(dist, 'company-assets/mozart'), { recursive: true });
 const filmDir = join(dist, filmAssetBase(ZERO_BABIES).slice(1));
 await mkdir(filmDir, { recursive: true });
