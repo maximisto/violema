@@ -1,6 +1,6 @@
 import { shell, longDate } from './pages.mjs';
 import { escapeHTML as e } from './render.mjs';
-import { filmAssetBase, pageFor } from './routes.mjs';
+import { filmAssetBase, pageFor, recordURL } from './routes.mjs';
 
 // A film page: the film in both cuts, then its record. Every line the film speaks or shows is listed with its
 // sources and limits, and the sources are numbered as in the film. Content comes from data/films.mjs.
@@ -42,13 +42,19 @@ export function filmCaptions(film) {
   return `WEBVTT\n\n${film.cues.map(([start, end, text], i) => `${i + 1}\n${stamp(start)} --> ${stamp(end)}\n${text}\n`).join('\n')}`;
 }
 
+const mozartRecord = recordURL('music-transfer');
+const claimCue = `<div aria-live="polite"><a class="film-next" data-film-next href="${mozartRecord}#claim-headline" hidden>
+  <span>Swap <em>babies</em> for <strong>students</strong>. What else has to change?</span>
+  <span class="film-next-action">Change the claim <span aria-hidden="true">→</span></span>
+</a></div>`;
+
 function player(film) {
   const base = filmAssetBase(film);
   const frames = film.media.cuts.map(cut => `<div class="film-frame film-frame-${cut.id}" data-cut="${cut.id}"><video controls playsinline preload="none" width="${cut.width}" height="${cut.height}" poster="${base}${cut.poster}" aria-label="${e(film.title)}, ${cut.label.toLowerCase()} cut"><source src="${base}${cut.file}" type="video/mp4"><track kind="captions" src="${base}${film.media.captions}" srclang="en" label="English"><p>This browser cannot play the film. <a href="${base}${cut.file}" download>Download the ${cut.label.toLowerCase()} cut</a>.</p></video></div>`).join('');
   const choices = film.media.cuts.map(cut => `<button class="film-cut" type="button" aria-pressed="false" data-cut-choice="${cut.id}">${cut.label} <span>${cut.ratio}</span></button>`).join('');
   const downloads = film.media.cuts.map(cut => `<a href="${base}${cut.file}" download>${cut.label} cut, ${cut.ratio}, MP4, ${megabytes(cut.bytes)}</a>`).join('');
   const draft = film.status === 'draft' ? `<p class="film-draft"><span class="pill">Draft cut</span><span>${e(film.draftNote)}</span></p>` : '';
-  return `<figure class="film-player instrument" data-film><div class="film-bar"><p class="instrument-title">Film ${film.number} · ${e(film.title)} · ${clock(film.runtime)}</p><div class="film-cuts" role="group" aria-label="Cut" data-film-cuts hidden>${choices}</div></div><div class="film-stage">${frames}</div><figcaption class="film-foot">${draft}<p class="film-downloads"><span>Download</span>${downloads}</p></figcaption></figure>`;
+  return `<figure class="film-player instrument" data-film><div class="film-bar"><p class="instrument-title">Film ${film.number} · ${e(film.title)} · ${clock(film.runtime)}</p><div class="film-cuts" role="group" aria-label="Cut" data-film-cuts hidden>${choices}</div></div><div class="film-stage">${frames}</div>${claimCue}<figcaption class="film-foot">${draft}<p class="film-downloads"><span>Download</span>${downloads}</p></figcaption></figure>`;
 }
 
 function filmSection(film) {
@@ -62,7 +68,7 @@ function recordSection(film) {
   const entry = item => `<li class="film-entry" id="record-${item.year}"><p class="film-entry-year"><time datetime="${item.year}">${item.year}</time></p><div class="film-entry-body"><p class="film-onscreen"><span class="film-tag">On screen</span>${e(item.screen)} <span class="film-refs">${refs(film, item.refs)}</span></p><dl class="film-entry-facts"><div><dt>What the sources say</dt><dd>${e(item.found)}</dd></div><div><dt>Limits</dt><dd>${e(item.limits)}${also(item.also)}</dd></div></dl></div></li>`;
   const now = `<li class="film-entry film-entry-now"><p class="film-entry-year"><time datetime="${record.now.year}">${record.now.year}</time></p><div class="film-entry-body"><p class="film-onscreen"><span class="film-tag">On screen</span>${e(record.now.screen)}</p></div></li>`;
   const claim = `<div class="film-claim"><p class="film-claim-label">Claim</p><p class="film-claim-text">“${e(record.claim)}”</p><p class="film-chip">${e(record.chip)}</p></div>`;
-  return `<section class="section record-section" id="record" aria-labelledby="record-title"><div class="wrap">${sectionHead('record', '02', 'The record', 'One claim, every entry dated', 'The film ends on this record. Here each entry carries its sources and its limits.')}${claim}<ol class="film-timeline">${record.entries.map(entry).join('')}${now}</ol></div></section>`;
+  return `<section class="section record-section" id="record" aria-labelledby="record-title"><div class="wrap">${sectionHead('record', '02', 'The record', 'One claim, every entry dated', 'The film ends on this record. Here each entry carries its sources and its limits.')}${claim}<ol class="film-timeline">${record.entries.map(entry).join('')}${now}</ol><a class="text-link" href="${mozartRecord}#timeline">Interactive timeline ↗</a></div></section>`;
 }
 
 function linesSection(film) {
@@ -104,7 +110,7 @@ function videoObject(film, route) {
 
 export function filmPage(film, route) {
   pageFor(route);
-  const head = `<section class="page-head record-head film-head"><div class="wrap"><nav class="legal-breadcrumb record-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Film ${film.number}</span></nav><p class="label">Violema film ${film.number} · ${film.runtime} seconds</p><h1>${e(film.title)}</h1><p class="lede">${e(film.lede)}</p><div class="actions"><a class="button button-primary" href="#film">Watch the film</a><a class="button button-secondary" href="#record">Read the record</a><a class="text-link" href="/library/music-transfer/">Interactive timeline ↗</a></div></div></section>`;
+  const head = `<section class="page-head record-head film-head"><div class="wrap"><nav class="legal-breadcrumb record-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Film ${film.number}</span></nav><p class="label">Violema film ${film.number} · ${film.runtime} seconds</p><h1>${e(film.title)}</h1><p class="lede">${e(film.lede)}</p><div class="actions"><a class="button button-primary" href="#film">Watch the film</a><a class="button button-secondary" href="${mozartRecord}#claim">Change the claim <span aria-hidden="true">↗</span></a><a class="text-link" href="#record">Read the record ↓</a></div></div></section>`;
   const card = { image: `${filmAssetBase(film)}${film.media.card.file}`, ogAlt: film.media.card.alt, twitterAlt: film.media.card.alt };
-  return shell(route, `${film.title} | A short film about the Mozart effect | Violema`, film.description, [head, filmSection(film), recordSection(film), linesSection(film), sourcesSection(film), closeSection(film)].join(''), { card, structuredData: videoObject(film, route) });
+  return shell(route, `${film.title} | A short film about the Mozart effect | Violema`, film.description, [head, filmSection(film), recordSection(film), linesSection(film), sourcesSection(film), closeSection(film), '<script type="module" src="/company-assets/browser/film-claim.mjs"></script>'].join(''), { card, structuredData: videoObject(film, route) });
 }

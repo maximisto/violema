@@ -77,6 +77,16 @@ test('the player offers both cuts with posters and captions, and never plays on 
   assert.match(html, /<div class="film-cuts" role="group" aria-label="Cut" data-film-cuts hidden>/, 'cut buttons wait for the script');
 });
 
+test('Zero Babies offers the editable claim before and after playback', () => {
+  const html = filmPage(film, ZERO_BABIES_ROUTE);
+  const shortcut = html.indexOf('href="/library/music-transfer/#claim"');
+  assert.ok(shortcut > html.indexOf('href="#film"') && shortcut < html.indexOf('id="film"'));
+  const cue = html.indexOf('data-film-next href="/library/music-transfer/#claim-headline" hidden');
+  assert.ok(cue > html.lastIndexOf('</video>') && cue < html.indexOf('</figure>'));
+  assert.ok(html.includes('href="/library/music-transfer/#timeline"'));
+  assert.ok(html.includes('src="/company-assets/browser/film-claim.mjs"'));
+});
+
 test('the draft note shows while the film is a draft, and search engines get a VideoObject only once it is released', async () => {
   const html = await read(pageFile);
   assert.equal(film.status, 'final');
