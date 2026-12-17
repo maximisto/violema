@@ -32,7 +32,7 @@ export const plates = {
   },
   education: {
     claim:'music-transfer', name:'An echo in law', headline:'The Mozart effect',
-    intro:'Does classical music make babies smarter? The original study tested 36 college students. It measured immediate spatial performance, with no babies and no delayed test.',
+    intro:'Does classical music make babies smarter? The Mozart study tested spatial skills in 36 college students right after listening. No babies or delayed tests.',
     alt:'The strings of a golden violin unfurl into violet waves and a fan of paper.',
     points:[
       [68,38,'The music','The violin is a visual metaphor for classical music. Students actually heard Mozart’s K. 448 for two pianos before completing spatial tasks.','Rauscher et al. · 1993','https://doi.org/10.1038/365611a0'],

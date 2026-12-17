@@ -27,12 +27,18 @@ export function mozartScene(){
   const base=filmAssetBase(film);
   const cuts=Object.fromEntries(film.media.cuts.map(c=>[c.id,{src:base+c.file,poster:base+c.poster}]));
   // Stills from the existing wide cut, at 15.44, 29.25, 16.76, 13.37 and 3.21 s.
-  const images=['students','babies','paper','clock','music'];
+  const images=[
+    ['students','College students put on headphones in a classroom.'],
+    ['babies','A baby looks up from a blanket.'],
+    ['paper','Hands unfold a sheet of paper with cutouts.'],
+    ['clock','A wall clock hangs above students in the classroom.'],
+    ['music','A compact disc sits in a music player.']
+  ];
   return `<section class="moz" id="claim" aria-label="Change the Mozart claim">
     <span id="claim-headline" aria-hidden="true"></span>
     <div class="moz-body" hidden>
       <div class="moz-screen">
-        <div class="moz-shots" aria-hidden="true">${images.map((name,i)=>`<img src="/company-assets/mozart/${name}.webp" data-shot="${name}" alt="" decoding="async" fetchpriority="low" ${i?'':'class="current"'}>`).join('')}</div>
+        <div class="moz-shots" aria-hidden="true">${images.map(([name,alt],i)=>`<img src="/company-assets/mozart/${name}.webp" data-shot="${name}" alt="${alt}" decoding="async" fetchpriority="low" ${i?'':'class="current"'}>`).join('')}</div>
         <div class="moz-bar">
           <button type="button" data-play data-fallback="/films/zero-babies/#film" aria-haspopup="dialog"><span class="moz-play" aria-hidden="true"></span>Play Zero Babies <span>0:52</span></button>
           <button type="button" data-sound aria-pressed="false" title="Hear each change as a note" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4M7 5v14M12 2v20M17 7v10M22 10v4"/></svg><span>Sound off</span></button>

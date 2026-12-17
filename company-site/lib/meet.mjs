@@ -5,11 +5,11 @@ import { filmAssetBase } from './routes.mjs';
 const base = filmAssetBase(HISTORY);
 
 export function heroGuide() {
-  return `<a class="hero-guide" href="#meet"><span><img src="${base}guide.webp" alt="" width="64" height="64" decoding="async" fetchpriority="low"></span>Meet Violema <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>`;
+  return `<a class="hero-guide" href="#meet"><span><img src="${base}guide.webp" alt="Violema’s guide" aria-hidden="true" width="64" height="64" decoding="async" fetchpriority="low"></span>Meet Violema <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>`;
 }
 
 export function presenterLink() {
-  return `<a href="#meet" class="meet-link"><span><img width="38" height="38" loading="lazy" src="${base}guide.webp" alt=""></span>Meet Violema</a>`;
+  return `<a href="#meet" class="meet-link"><span><img width="38" height="38" loading="lazy" src="${base}guide.webp" alt="Violema’s guide" aria-hidden="true"></span>Meet Violema</a>`;
 }
 
 export function introduction() {
@@ -22,7 +22,7 @@ export function introduction() {
   <div class="meet-still">
   <div class="meet-frame">
     <canvas class="gesture" aria-hidden="true"></canvas>
-    <img class="meet-art" src="${base}guide.webp" alt="" width="1672" height="941" loading="lazy" fetchpriority="low">
+    <img class="meet-art" src="${base}guide.webp" alt="Violema’s illustrated guide in a laboratory lit in violet and gold." width="1672" height="941" loading="lazy" fetchpriority="low">
     <div class="wrap meet-layout">
       <div class="meet-copy">
         <div class="meet-eyebrow"><i></i> A short film <span></span> 01:00</div>

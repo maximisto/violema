@@ -107,7 +107,7 @@ function artPage(fields) {
   return shell('/art/','The art of evidence | Violema','Explore the meaning behind four scientific illustrations and trace each one to a source and a question.',`
     <div class="gallery" data-art><div class="wrap">
       <div class="art-head"><h1>The art of evidence</h1><a href="/library/">Evidence library ↗</a></div>
-      <nav class="plate-nav" aria-label="Illustrations">${fields.map(([id,field],i)=>`<a href="#${id}"><img src="${art(id,true)}" width="90" height="60" alt=""><span><small>${number(i)}</small>${e(field)}</span></a>`).join('')}</nav>
+      <nav class="plate-nav" aria-label="Illustrations">${fields.map(([id,field],i)=>`<a href="#${id}"><img src="${art(id,true)}" width="90" height="60" alt="${e(plates[id].alt)}" aria-hidden="true"><span><small>${number(i)}</small>${e(field)}</span></a>`).join('')}</nav>
       ${slides}
       <p class="credit">AI-generated illustrations · Interpretive artwork. Numbers mark details to explore.</p>
     </div></div>${script}`);

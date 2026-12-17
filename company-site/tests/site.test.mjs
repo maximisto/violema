@@ -72,7 +72,12 @@ for(const [route,file] of pages)test(`${route} is meaningful HTML with correct m
   assert.match(html,/<!doctype html>/i);
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
   assert.match(html,/<html lang="en">/);
-  assert.match(html,/<meta name="description" content="[^\"]{40,}/);
+  const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  const length = description?.replace(/&(?:amp|quot|#39|lt|gt);/g, 'x').length;
+  assert.ok(length >= 40 && length <= 160, `${route} description length: ${length}`);
+  for (const [,tag] of html.matchAll(/<(img\b[^>]*)>/g)) {
+    assert.ok(tag.match(/\salt="([^"]*)"/)?.[1].trim(), `${route} missing image text: ${tag}`);
+  }
   assert.ok(html.includes(`rel="canonical" href="https://violema.com${route}"`));
   assert.ok(html.includes(`<meta name="robots" content="${PAGES.find(p=>p.route===route).indexable ? 'index,follow' : 'noindex,follow'}">`));
   assert.match(html,/id="main"/);

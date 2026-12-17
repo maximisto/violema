@@ -1,3 +1,5 @@
+import { plates } from './plates.mjs';
+import { escapeHTML as e } from './render.mjs';
 import { ZERO_BABIES } from '../data/films.mjs';
 import { FE4S4_ROUTE, FE4S4_RECORD_ROUTE, ZERO_BABIES_ROUTE } from './routes.mjs';
 import { studyNotes } from './study-notes.mjs';
@@ -46,7 +48,7 @@ export function catalog(map,corpora) {
 }
 
 function plate(id) {
-  return `<img src="/company-assets/plates/${id}-small.webp" width="480" height="320" loading="lazy" alt="">`;
+  return `<img src="/company-assets/plates/${id}-small.webp" width="480" height="320" loading="lazy" alt="${e(plates[id].alt)}" aria-hidden="true">`;
 }
 
 export function atlas(map,corpora) {

@@ -10,7 +10,7 @@ const marks = {
 function plate(day) {
   return `<picture data-day="${day}">
     <source media="(max-width: 680px)" srcset="/company-assets/spines/narrow${day}.webp">
-    <img src="/company-assets/spines/wide${day}.webp" alt="" decoding="async">
+    <img src="/company-assets/spines/wide${day}.webp" alt="Illustration of a mouse neuron on day ${day} with new dendritic spines marked in gold." decoding="async">
   </picture>`;
 }
 
