@@ -39,7 +39,7 @@ test('old workspace pages, old assets and unknown paths are the company 404 page
 });
 
 test('company pages and metadata use company HTML; non-read methods are refused', () => {
-  const pages = ['/', '/index.html', '/method', '/method/', '/method/index.html', '/demo', '/demo/', '/demo/index.html', '/review', '/review/', '/review/index.html', '/about', '/about/', '/about/index.html', '/legal/terms', '/legal/terms/', '/legal/privacy/', '/legal/privacy/index.html', '/fields/quantum-advantage', '/fields/quantum-advantage/', '/fields/quantum-advantage/index.html', '/records/fe4s4-benchmark', '/records/fe4s4-benchmark/', '/records/fe4s4-benchmark/index.html', '/records/fe4s4-benchmark/record', '/records/fe4s4-benchmark/record/', '/records/fe4s4-benchmark/record/index.html', '/robots.txt', '/sitemap.xml', '/llms.txt', '/company-assets/site.css', '/company-assets/data/psychdoc.json'];
+  const pages = ['/', '/index.html', '/method', '/method/', '/method/index.html', '/demo', '/demo/', '/demo/index.html', '/review', '/review/', '/review/index.html', '/about', '/about/', '/about/index.html', '/legal/terms', '/legal/terms/', '/legal/privacy/', '/legal/privacy/index.html', '/fields/quantum-advantage', '/fields/quantum-advantage/', '/fields/quantum-advantage/index.html', '/records/fe4s4-benchmark', '/records/fe4s4-benchmark/', '/records/fe4s4-benchmark/index.html', '/records/fe4s4-benchmark/record', '/records/fe4s4-benchmark/record/', '/records/fe4s4-benchmark/record/index.html', '/robots.txt', '/sitemap.xml', '/llms.txt', '/feed.xml', '/favicon.ico', '/company-assets/site.css', '/company-assets/data/psychdoc.json'];
   for (const host of oldHosts) for (const target of pages) {
     assert.equal(classify({ host, target }).kind, 'company', target);
     assert.equal(classify({ host, method: 'POST', target }).kind, 'method-not-allowed', target);
@@ -64,13 +64,26 @@ test('rendered configs match committed inert templates and proxy all API locatio
     assert.deepEqual([...new Set(upstreams)], [backend]);
     assert.equal((output.match(/location \^~ \/api\/ \{/g) || []).length, mode === 'preview' ? 2 : 3);
     assert.match(output, /location = \/api \{/);
-    assert.match(output, /location = \/method \{[\s\S]*?try_files \/method\/index\.html =404;/);
+    assert.match(output, mode === 'cutover'
+      ? /location = \/method \{\n {8}if \(\$request_method !~ \^\(GET\|HEAD\)\$\) \{ return 405; \}\n {8}return 301 https:\/\/\$host\/method\/;\n {4}\}/
+      : /location = \/method \{\n {8}if \(\$request_method !~ \^\(GET\|HEAD\)\$\) \{ return 405; \}\n {8}return 301 \/method\/;\n {4}\}/);
+    assert.match(output, /location = \/method\/ \{[\s\S]*?try_files \/method\/index\.html =404;/);
     // Every company server types the film files: stock mime.types has no text/vtt, and nosniff drops a mistyped track.
-    const films = output.match(/location \^~ \/company-assets\/films\/ \{\n {8}if \(\$request_method !~ \^\(GET\|HEAD\)\$\) \{ return 405; \}\n {8}types \{ video\/mp4 mp4; text\/vtt vtt; image\/webp webp; image\/jpeg jpg; \}\n {8}default_type application\/octet-stream;\n {8}try_files \$uri =404;\n {4}\}/g) || [];
+    const films = output.match(/location \^~ \/company-assets\/films\/ \{[\s\S]*?types \{ video\/mp4 mp4; text\/vtt vtt; image\/webp webp; image\/jpeg jpg; \}[\s\S]*?Cache-Control "public, max-age=31536000, immutable" always;[\s\S]*?\n {4}\}/g) || [];
     assert.ok(films.length > 0 && films.length === (output.match(/location \^~ \/company-assets\/ \{/g) || []).length, mode);
+    assert.match(output, /location \^~ \/company-assets\/fonts\/ \{[\s\S]*?Cache-Control "public, max-age=31536000, immutable" always;/);
+    assert.match(output, /location \^~ \/company-assets\/ \{[\s\S]*?Cache-Control "public, max-age=3600, must-revalidate" always;/);
     assert.match(output, /location \/ \{ return 404; \}/);
     assert.match(output, /error_page 404 \/404\.html;\n    location = \/404\.html \{\n        internal;/);
-    assert.doesNotMatch(output, /proxy_redirect|proxy_cookie_domain|rewrite\s|return 30[12]|scientific_browser_redirect|\$request_uri#/);
+    assert.doesNotMatch(output, /proxy_redirect|proxy_cookie_domain|rewrite\s|return 302|scientific_browser_redirect|\$request_uri#/);
+    // HSTS: short max-age=300 and NO preload, only on HTTPS cutover blocks.
+    assert.doesNotMatch(output, /preload/i);
+    if (mode === 'preview') assert.doesNotMatch(output, /Strict-Transport-Security/);
+    else {
+      assert.match(output, /Strict-Transport-Security "max-age=300; includeSubDomains" always;/);
+      const httpBlock = output.split('server {')[1];
+      assert.doesNotMatch(httpBlock, /Strict-Transport-Security/);
+    }
     // The company server never reads the old app's root or names the app host.
     const company = output.split('server {').find(block => /listen (?:127\.0\.0\.1:8088|443 ssl);\n    server_name (?:localhost|violema\.com)/.test(block));
     assert.ok(company, `${mode} company server`);
@@ -116,8 +129,10 @@ test('the live-vhost fields snippet holds exactly the modelled field routes', ()
   assert.deepEqual(exact, companyPages.filter(([route]) => route.startsWith('/fields/')).map(([route]) => route));
   for (const block of snippet.split('location = ').slice(1)) {
     assert.match(block, /if \(\$request_method !~ \^\(GET\|HEAD\)\$\) \{ return 405; \}/);
-    assert.match(block, /try_files \/fields\/quantum-advantage\/index\.html =404;/);
+    if (block.startsWith('/fields/quantum-advantage {')) assert.match(block, /return 301 https:\/\/\$host\/fields\/quantum-advantage\/;/);
+    else assert.match(block, /try_files \/fields\/quantum-advantage\/index\.html =404;/);
   }
+  assert.doesNotMatch(snippet, /preload/i);
   assert.match(snippet, /^    # BEGIN VIOLEMA FIELDS\n[\s\S]*\n    # END VIOLEMA FIELDS\n$/);
 });
 
@@ -127,13 +142,21 @@ test('the live-vhost films snippet holds exactly the modelled film routes and ty
   assert.deepEqual(exact, companyPages.filter(([route]) => route.startsWith('/films/')).map(([route]) => route));
   for (const route of exact) assert.equal(classify({ target: route }).kind, 'company', route);
   for (const block of snippet.split('location ').slice(1)) assert.match(block, /if \(\$request_method !~ \^\(GET\|HEAD\)\$\) \{ return 405; \}/);
-  for (const block of snippet.split('location = ').slice(1)) assert.match(block, /try_files \/films\/zero-babies\/index\.html =404;/);
+  for (const block of snippet.split('location = ').slice(1)) {
+    if (block.startsWith('/films/zero-babies {')) assert.match(block, /return 301 https:\/\/\$host\/films\/zero-babies\/;/);
+    else assert.match(block, /try_files \/films\/zero-babies\/index\.html =404;/);
+  }
   // Stock mime.types has no text/vtt, and with nosniff a mistyped caption track is dropped.
   const assets = snippet.match(/location \^~ \/company-assets\/films\/ \{[\s\S]*?\n    \}/)?.[0];
   assert.ok(assets, 'the film assets have their own location');
   assert.match(assets, /types \{ video\/mp4 mp4; text\/vtt vtt; image\/webp webp; image\/jpeg jpg; \}/);
-  // A location's own add_header drops the server's, so each location repeats every server-level header.
-  for (const block of snippet.split('location ').slice(1)) for (const header of ['X-Content-Type-Options "nosniff"', 'X-Frame-Options "SAMEORIGIN"', 'Referrer-Policy "strict-origin"']) assert.ok(block.includes(`add_header ${header} always;`), header);
+  assert.match(assets, /Cache-Control "public, max-age=31536000, immutable" always;/);
+  // A location's own add_header drops the server's, so each location that serves content repeats every server-level header.
+  for (const block of snippet.split('location ').slice(1)) {
+    if (block.includes('return 301 ')) continue;
+    for (const header of ['X-Content-Type-Options "nosniff"', 'X-Frame-Options "SAMEORIGIN"', 'Referrer-Policy "strict-origin"', 'Strict-Transport-Security "max-age=300; includeSubDomains"']) assert.ok(block.includes(`add_header ${header} always;`), header);
+  }
+  assert.doesNotMatch(snippet, /preload/i);
   assert.match(snippet, /^    # BEGIN VIOLEMA FILMS\n[\s\S]*\n    # END VIOLEMA FILMS\n$/);
 });
 
@@ -146,9 +169,16 @@ test('library overlay serves all and only registered reading routes with read-on
   for(const {route,file} of expected){
     for(const path of [route,route.slice(0,-1),'/'+file]){
       const block=blocks.find(b=>b.startsWith(path+' {'));
-      assert.ok(block?.includes('try_files /'+file+' =404;'),path);
+      assert.ok(block,path);
       assert.ok(block.includes('if ($request_method !~ ^(GET|HEAD)$) { return 405; }'));
-      assert.ok(block.includes('add_header X-Frame-Options "SAMEORIGIN" always;'));
+      if(path===route.slice(0,-1)){
+        assert.ok(block.includes(`return 301 https://$host${route};`),path);
+      }else{
+        assert.ok(block.includes('try_files /'+file+' =404;'),path);
+        assert.ok(block.includes('add_header X-Frame-Options "SAMEORIGIN" always;'));
+        assert.ok(block.includes('add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;'));
+      }
     }
   }
+  assert.doesNotMatch(snippet, /preload/i);
 });

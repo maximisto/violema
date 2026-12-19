@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "title": "Fe4S4 CAS(54,36) Quantum Advantage Benchmark Evidence Record (Draft Protocol v2)",
+    "upload_type": "dataset",
+    "publication_date": "2026-11-05",
+    "description": "Draft committed-test protocol, outcome decision rules, ten-year published energy timeline, active-space parameters, and OpenTimestamps verification bundle comparing quantum-assisted and classical solvers on the [Fe4S4(SCH3)4]2- (54 electrons, 36 orbitals) iron-sulfur benchmark. Draft protocol, not yet registered. No domain expert has reviewed this record yet.",
+    "creators": [
+      {
+        "name": "Markovtsev, Max",
+        "affiliation": "Violema, Inc.",
+        "orcid": "0009-0009-9354-2207"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Fe4S4",
+      "iron-sulfur cluster",
+      "quantum advantage",
+      "quantum chemistry benchmark",
+      "CAS(54,36)",
+      "DMRG",
+      "TrimCI",
+      "SQD",
+      "pre-registration",
+      "OpenTimestamps"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://violema.com/records/fe4s4-benchmark/record/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-other",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://violema.com/records/fe4s4-benchmark/",
+        "relation": "isDocumentedBy",
+        "resource_type": "publication-other",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://quantum-advantage-tracker.github.io/",
+        "relation": "references",
+        "resource_type": "dataset",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.48550/arXiv.2511.00224",
+        "relation": "cites",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.48550/arXiv.2511.14734",
+        "relation": "cites",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.48550/arXiv.2601.04621",
+        "relation": "cites",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.48550/arXiv.2603.28648",
+        "relation": "cites",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1038/s41586-023-06096-3",
+        "relation": "cites",
+        "scheme": "doi"
+      }
+    ],
+    "version": "2026-11-05-amendment-2",
+    "notes": "Canonical record hosted at https://violema.com/records/fe4s4-benchmark/record/. OpenTimestamps manifest SHA-256 6fb0ba55bd4c84f54d18b996aaac1bc30b639260a6fe160a3f4ac1472aaf266b anchored in Bitcoin block 974660 (2026-11-05). Draft protocol, not yet registered; pending independent domain review."
+  }
+}

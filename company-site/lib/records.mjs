@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { shell, longDate } from './pages.mjs';
 import {
   DETERMINANT_TEXT, SINGLET_TEXT, SQD_SUBSPACE, DETERMINANTS, ACTIVE_SPACE, clusterSVG, ENERGIES, GAP, TRIMCI_GAIN,
-  KCAL_PER_MILLIHARTREE, MATCH_DAYS, RACE_SCALES, raceSVG, evidenceSVG, evidenceDetail, futureSVG, CLOCK, outcomeList, verdict,
+  KCAL_PER_MILLIHARTREE, MATCH_DAYS, RACE_SCALES, raceSVG, evidenceSVG, evidenceDetail, futureSVG, CLOCK, OUTCOMES, EVIDENCE, outcomeList, verdict,
   ledgerSVG, LEDGER, LEDGER_EVENTS, RECORD_CHECKED, IBM_USD_PER_QPU_MINUTE, SQD_QPU_USD, BUDGET_USD, QUANTUM_GAP_BY_YEAR,
   RESPONSE_DAYS,
 } from './fe4s4-figures.mjs';
@@ -121,10 +121,120 @@ export function fe4s4Facts() {
   ].map(([label, value, note, cls]) => `<div><dt>${label}</dt><dd><span class="fact-value${cls ? ` ${cls}` : ''}">${value}</span><span class="fact-note">${note}</span></dd></div>`).join('');
 }
 
+export const FE4S4_DATASET_URL = '/company-assets/data/fe4s4-benchmark.json';
+const FE4S4_PUBLISHED = '2026-10-23';
+const FE4S4_MODIFIED = '2026-11-05';
+const organizationRef = { '@id': 'https://violema.com/#organization' };
+const fe4s4DatasetId = `https://violema.com${FE4S4_RECORD_ROUTE}#dataset`;
+
+export function fe4s4BenchmarkDataset() {
+  return {
+    schemaVersion: '1.0',
+    canonicalUrl: `https://violema.com${FE4S4_RECORD_ROUTE}`,
+    overviewUrl: `https://violema.com${FE4S4_ROUTE}`,
+    title: FE4S4_TITLE,
+    status: 'draft-protocol-not-yet-registered',
+    publishedAt: FE4S4_PUBLISHED,
+    modifiedAt: FE4S4_MODIFIED,
+    checkedAt: RECORD_CHECKED,
+    activeSpace: ACTIVE_SPACE,
+    determinants: DETERMINANTS.toString(),
+    clock: CLOCK,
+    energiesHartree: ENERGIES,
+    gapsMillihartree: GAP,
+    budgetUsd: BUDGET_USD,
+    ibmUsdPerQpuMinute: IBM_USD_PER_QPU_MINUTE,
+    sqdQpuUsd: SQD_QPU_USD,
+    outcomes: OUTCOMES,
+    evidenceTimeline: EVIDENCE,
+    anchor: ANCHOR,
+  };
+}
+
+function fe4s4OverviewSchema() {
+  const url = `https://violema.com${FE4S4_ROUTE}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ScholarlyArticle',
+        '@id': `${url}#article`,
+        headline: FE4S4_TITLE,
+        description: 'Can a quantum computer beat classical methods on the Fe4S4 benchmark? Compare published energies, ten years of evidence and a proposed test.',
+        mainEntityOfPage: url,
+        url,
+        datePublished: FE4S4_PUBLISHED,
+        dateModified: FE4S4_MODIFIED,
+        author: organizationRef,
+        publisher: organizationRef,
+        inLanguage: 'en',
+        isBasedOn: fe4s4DatasetId,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://violema.com/' },
+          { '@type': 'ListItem', position: 2, name: FIELD.name, item: `https://violema.com${FIELD.route}` },
+          { '@type': 'ListItem', position: 3, name: 'Fe4S4 benchmark', item: url },
+        ],
+      },
+    ],
+  };
+}
+
+function fe4s4RecordSchema() {
+  const url = `https://violema.com${FE4S4_RECORD_ROUTE}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ScholarlyArticle',
+        '@id': `${url}#article`,
+        headline: 'Can quantum assistance halve the time to a verified iron-sulfur benchmark result?',
+        description: 'Read the full Fe4S4 iron-sulfur benchmark record, including the quantum advantage claim, draft protocol, outcome rules and evidence timeline.',
+        mainEntityOfPage: url,
+        url,
+        datePublished: FE4S4_PUBLISHED,
+        dateModified: FE4S4_MODIFIED,
+        author: organizationRef,
+        publisher: organizationRef,
+        inLanguage: 'en',
+        isBasedOn: { '@id': fe4s4DatasetId },
+      },
+      {
+        '@type': 'Dataset',
+        '@id': fe4s4DatasetId,
+        name: 'Fe4S4 CAS(54,36) quantum advantage benchmark evidence record',
+        description: 'Draft committed-test outcome rules, ten-year published energy timeline, active-space parameters, and OpenTimestamps verification manifest for [Fe4S4(SCH3)4]2- (54e, 36o).',
+        url,
+        datePublished: FE4S4_PUBLISHED,
+        dateModified: FE4S4_MODIFIED,
+        isAccessibleForFree: true,
+        creator: organizationRef,
+        publisher: organizationRef,
+        keywords: ['Fe4S4', 'iron-sulfur cluster', 'quantum advantage benchmark', 'DMRG', 'TrimCI', 'SQD', 'CAS(54,36)'],
+        distribution: [
+          { '@type': 'DataDownload', name: 'Fe4S4 benchmark structured record (JSON)', contentUrl: `https://violema.com${FE4S4_DATASET_URL}`, encodingFormat: 'application/json' },
+          { '@type': 'DataDownload', name: 'OpenTimestamps release SHA256SUMS manifest', contentUrl: `https://violema.com${ANCHOR.url}${ANCHOR.manifest}`, encodingFormat: 'text/plain' },
+        ],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://violema.com/' },
+          { '@type': 'ListItem', position: 2, name: FIELD.name, item: `https://violema.com${FIELD.route}` },
+          { '@type': 'ListItem', position: 3, name: 'Fe4S4 benchmark', item: `https://violema.com${FE4S4_ROUTE}` },
+          { '@type': 'ListItem', position: 4, name: 'Full record', item: url },
+        ],
+      },
+    ],
+  };
+}
+
 export function fe4s4Page() {
   const head = `<section class="page-head record-head ed-field" data-fe4s4><div class="wrap">${breadcrumb(['Fe₄S₄ benchmark', FE4S4_ROUTE])}<div class="ed-split"><div><p class="label">Hypothesis record · Draft protocol, not yet registered</p><h1>${FE4S4_TITLE}</h1><p class="lede">Try the draft speed rule with simulated clocks. Then explore the published energies below. The draft requires registration before any run counts. Earlier results stay outside the test.</p></div>${racePortal()}</div><p class="caption record-status record-amendment">${keepDates(AMENDMENT_NOTE)} <a href="${FE4S4_RECORD_ROUTE}#map-h">Read the record’s history</a></p>${reviewerSought()}<div class="actions"><a class="button button-primary" href="${FE4S4_RECORD_ROUTE}">Read the full record</a><a class="button button-secondary" href="/method/">How the method works</a></div><dl class="instrument record-facts">${fe4s4Facts()}</dl></div></section>`;
-  const close = `<section class="section record-close" aria-labelledby="close-title"><div class="wrap"><h2 id="close-title">Rules first, and no probabilities yet.</h2><p class="lede">The outcomes of this test map to tiers written in advance, the way a funder’s prize criteria already work. The historical marks are observations, not tiered claims. Facts are from the hypothesis record, checked against primary sources on ${RECORD_CHECKED}; no domain expert has reviewed it yet.</p><p class="caption record-coi">Cited work includes IBM, RIKEN, Algorithmiq and Cleveland Clinic. IBM and Algorithmiq also sell hardware and software used in that work. That is context, not grounds to exclude anything: the same eligibility and comparison rules apply to every team, and naming an institution is not a claim that anyone there has joined this test. Violema builds evidence records and has a commercial interest in this one being read.</p><div class="actions"><a class="button button-primary" href="${FE4S4_RECORD_ROUTE}">Read the full record</a></div></div></section>`;
-  return shell(FE4S4_ROUTE, 'Fe₄S₄ benchmark record | Violema', 'Can a quantum computer beat classical methods on the Fe₄S₄ benchmark? Compare published energies, ten years of evidence and a proposed test.', [head, problemSection(), raceSection(), evidenceSection(), futureSection(), ledgerSection(), close].join(''), recordHead);
+  const close = `<section class="section record-close" aria-labelledby="close-title"><div class="wrap"><h2 id="close-title">Rules first, and no probabilities yet.</h2><p class="lede">The outcomes of this test map to tiers written in advance, the way a funder’s prize criteria already work. The historical marks are observations, not tiered claims. Facts are from the hypothesis record, checked against primary sources on ${RECORD_CHECKED}; no domain expert has reviewed it yet.</p><p class="caption record-coi">Cited work includes IBM, RIKEN, Algorithmiq and Cleveland Clinic. IBM and Algorithmiq also sell hardware and software used in that work. That is context, not grounds to exclude anything: the same eligibility and comparison rules apply to every team, and naming an institution is not a claim that anyone there has joined this test. Violema builds evidence records and has a commercial interest in this one being read.</p><div class="actions"><a class="button button-primary" href="${FE4S4_RECORD_ROUTE}">Read the full record</a><a class="button button-secondary" href="/library/fe4s4-protocol/">Protocol summary</a></div></div></section>`;
+  return shell(FE4S4_ROUTE, 'Fe₄S₄ benchmark record | Violema', 'Can a quantum computer beat classical methods on the Fe₄S₄ benchmark? Compare published energies, ten years of evidence and a proposed test.', [head, problemSection(), raceSection(), evidenceSection(), futureSection(), ledgerSection(), close].join(''), { ...recordHead, structuredData: fe4s4OverviewSchema() });
 }
 
 // What the outside timestamp shows and what it does not, with the files that let a reader check it.
@@ -133,10 +243,10 @@ function anchorNote() {
   const recorded = bitcoinBlock ? `, and Bitcoin block ${bitcoinBlock.height.toLocaleString('en-US')} records it as of ${bitcoinBlock.date}` : '; its Bitcoin confirmation was pending when this page was built';
   const record = pages.find(page => page.startsWith('records/fe4s4-benchmark/record/'));
   const link = (href, label) => `<a href="${url}${href}" download>${label}</a>`;
-  return `<p class="caption record-status record-anchor"><strong>Timestamped, not registered.</strong> ${keepDates(`This site’s release ${release}, live from 2026-11-05, served this record with Amendment 1. Its manifest lists the SHA-256 hash of each of the release’s ${files} files. On ${submitted} the manifest’s own hash`)}, <code>${manifestSha256}</code>, ${keepDates(`was submitted to OpenTimestamps${recorded}. That shows those files, this record’s text as it then read among them, existed by then. It is not a registration: it does not make the protocol binding, the draft can still change, and the record’s history lists each change.`)} ${link(manifest, 'Manifest')} · ${link(`${manifest}.ots`, 'Timestamp proof')} · ${link(`release/${record}`, 'This record as stamped')}</p>`;
+  return `<p class="caption record-status record-anchor"><strong>Timestamped, not registered.</strong> ${keepDates(`This site’s release ${release}, live from 2026-11-05, served this record with Amendment 1. Its manifest lists the SHA-256 hash of each of the release’s ${files} files. On ${submitted} the manifest’s own hash`)}, <code>${manifestSha256}</code>, ${keepDates(`was submitted to OpenTimestamps${recorded}. That shows those files, this record’s text as it then read among them, existed by then. It is not a registration: it does not make the protocol binding, the draft can still change, and the record’s history lists each change.`)} ${link(manifest, 'Manifest')} · ${link(`${manifest}.ots`, 'Timestamp proof')} · ${link(`release/${record}`, 'This record as stamped')} · <a href="${FE4S4_DATASET_URL}" download>Structured data JSON</a></p>`;
 }
 
 export function fe4s4RecordPage() {
   const head = `${breadcrumb(['Fe₄S₄ benchmark', FE4S4_ROUTE], ['Full record', FE4S4_RECORD_ROUTE])}<p class="caption record-status">${keepDates('Demo record. Built 2026-10-23, load-bearing facts checked against primary sources 2026-10-24, amended 2026-10-31 and 2026-11-05. The record’s history lists every review and change. Draft protocol, not yet registered.')}</p>${reviewerSought()}<p><a href="${raceURL}">Try the speed rule with simulated clocks ↗</a></p>${anchorNote()}`;
-  return shell(FE4S4_RECORD_ROUTE, 'Fe₄S₄ benchmark: full record | Violema', 'Read the full Fe₄S₄ iron–sulfur benchmark record, including the quantum advantage claim, draft protocol, outcome rules and evidence timeline.', `<div class="wrap record-doc-wrap">${head}<article class="record-doc">${recordMarkup}</article></div>`, recordHead);
+  return shell(FE4S4_RECORD_ROUTE, 'Fe₄S₄ benchmark: full record | Violema', 'Read the full Fe₄S₄ iron–sulfur benchmark record, including the quantum advantage claim, draft protocol, outcome rules and evidence timeline.', `<div class="wrap record-doc-wrap">${head}<article class="record-doc">${recordMarkup}</article></div>`, { ...recordHead, structuredData: fe4s4RecordSchema() });
 }

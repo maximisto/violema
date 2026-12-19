@@ -20,37 +20,59 @@ function proxyLocations() {
   return ['= /api', '^~ /api/'].map(location => `    location ${location} {\n${body}\n    }`).join('\n');
 }
 
-function common() {
+// Short initial HSTS (no preload) for HTTPS blocks only; extend after confirming HTTPS across subdomains.
+const hstsHeader = '    add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;\n';
+const securityHeaders = (tls = false) => `        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin always;${tls ? '\n        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;' : ''}`;
+
+function common(tls = false) {
   return `    # Return-only if is intentional: protect source paths before ^~ locations.
     if ($scientific_protected_path) { return 404; }
     add_header X-Content-Type-Options nosniff always;
     add_header X-Frame-Options SAMEORIGIN always;
     add_header Referrer-Policy strict-origin always;
-${proxyLocations()}`;
+${tls ? hstsHeader : ''}${proxyLocations()}`;
 }
 
-function companyLocations(companyRoot) {
-  const exact = companyPages
-    .map(([route, file]) => `    location = ${route} {\n${readOnly}        try_files ${file} =404;\n    }`).join('\n');
-  // A location-level add_header drops the server-level ones, so the 404 page repeats them.
+function isSlashlessDirectoryRoute(route, file) {
+  return file.endsWith('/index.html') && file !== '/index.html' && `${route}/index.html` === file;
+}
+
+function companyLocations(companyRoot, { tls = false } = {}) {
+  const exact = companyPages.map(([route, file]) => {
+    if (isSlashlessDirectoryRoute(route, file)) {
+      const target = tls ? `https://$host${route}/` : `${route}/`;
+      return `    location = ${route} {\n${readOnly}        return 301 ${target};\n    }`;
+    }
+    return `    location = ${route} {\n${readOnly}        try_files ${file} =404;\n    }`;
+  }).join('\n');
+  // A location-level add_header drops the server-level ones, so blocks that set Cache-Control repeat security headers.
   return `    root ${companyRoot};
     error_page 404 ${notFoundPage};
     location = ${notFoundPage} {
         internal;
         add_header Cache-Control no-cache always;
-        add_header X-Content-Type-Options nosniff always;
-        add_header X-Frame-Options SAMEORIGIN always;
-        add_header Referrer-Policy strict-origin always;
+${securityHeaders(tls)}
     }
 ${exact}
+    location ^~ /company-assets/fonts/ {
+${readOnly}        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+${securityHeaders(tls)}
+    }
     location ^~ /company-assets/ {
 ${readOnly}        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600, must-revalidate" always;
+${securityHeaders(tls)}
     }
     # Stock mime.types has no text/vtt, and with nosniff a browser drops a mistyped caption track.
     location ^~ /company-assets/films/ {
 ${readOnly}        types { video/mp4 mp4; text/vtt vtt; image/webp webp; image/jpeg jpg; }
         default_type application/octet-stream;
         try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+${securityHeaders(tls)}
     }
     # The old workspace app moved to agent.purpleorange.ai: its pages, assets and
     # unknown paths are the company 404 page, never a redirect or the legacy SPA.
@@ -84,11 +106,11 @@ map $uri $scientific_protected_path {
   const server = (listen, name, tls, content) => `server {
     listen ${listen};
     server_name ${name};
-${tls}${common()}
+${tls}${common(Boolean(tls))}
 ${content}
 }
 `;
-  if (mode === 'preview') return banner + '# LOOPBACK ONLY. Requires a separately approved local backend fixture on :3001.\n' + maps + server('127.0.0.1:8088', 'localhost', '', companyLocations(companyRoot)) + server('127.0.0.1:8089', 'localhost', '', appLocations(legacyRoot));
+  if (mode === 'preview') return banner + '# LOOPBACK ONLY. Requires a separately approved local backend fixture on :3001.\n' + maps + server('127.0.0.1:8088', 'localhost', '', companyLocations(companyRoot, { tls: false })) + server('127.0.0.1:8089', 'localhost', '', appLocations(legacyRoot));
   const tls = name => `    ssl_certificate /etc/letsencrypt/live/${name}/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/${name}/privkey.pem;
     include /etc/letsencrypt/options-ssl-nginx.conf;
@@ -99,7 +121,7 @@ ${readOnly}        return 308 https://$host$request_uri;
     }`;
   return banner + '# TLS paths are prerequisites, NOT evidence certificates exist.\n' + maps
     + server('80', 'violema.com www.violema.com agent.purpleorange.ai', '', httpOnly)
-    + server('443 ssl', 'violema.com www.violema.com', tls('violema.com'), companyLocations(companyRoot))
+    + server('443 ssl', 'violema.com www.violema.com', tls('violema.com'), companyLocations(companyRoot, { tls: true }))
     + server('443 ssl', 'agent.purpleorange.ai', tls('agent.purpleorange.ai'), appLocations(legacyRoot));
 }
 

@@ -17,6 +17,7 @@ export const companyPages = [
   ['/', '/index.html'], ['/index.html', '/index.html'],
   ...companyDirectories.flatMap(dir => [dir, `${dir}/`, `${dir}/index.html`].map(route => [route, `${dir}/index.html`])),
   ['/robots.txt', '/robots.txt'], ['/sitemap.xml', '/sitemap.xml'], ['/llms.txt', '/llms.txt'],
+  ['/feed.xml', '/feed.xml'], ['/favicon.ico', '/favicon.ico'],
 ];
 const companyRoutes = new Set(companyPages.map(([route]) => route));
 const readOnly = method => ['GET', 'HEAD'].includes(method);
