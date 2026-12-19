@@ -1,13 +1,16 @@
-import { mkdir, writeFile, copyFile, cp, rm, access, readdir } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile, readFile, cp, rm, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
-import { corpora, stressTest } from '../data/corpora.mjs';
+import { corpora, stressTest, packetRevision } from '../data/corpora.mjs';
 import { forecasts } from '../lib/questions.mjs';
-import { subject } from '../lib/library.mjs';
+import { subject, recordDescriptions } from '../lib/library.mjs';
 import { recordURL } from '../lib/routes.mjs';
 import { galleryPages } from '../lib/gallery.mjs';
 import { evidenceMap, presentedCorpora, homePage, methodPage, demoPage, reviewPage, aboutPage, legalPage, notFoundPage } from '../lib/pages.mjs';
-import { fe4s4Page, fe4s4RecordPage } from '../lib/records.mjs';
+import { fe4s4Page, fe4s4RecordPage, fe4s4BenchmarkDataset } from '../lib/records.mjs';
+import { legalPolicies, legalUpdatedAt } from '../lib/legal.mjs';
+import { revisions } from '../lib/evidence-map.mjs';
+import { studyNotes } from '../lib/study-notes.mjs';
 import { fieldPage } from '../lib/fields.mjs';
 import { filmPage, filmCaptions, filmAssetBase } from '../lib/films.mjs';
 import { ZERO_BABIES, HISTORY, FILMS } from '../data/films.mjs';
@@ -146,6 +149,8 @@ for (const corpus of corpora) {
 for (const name of ['provenance.md', 'stage-b-snapshot.json', 'portability-receipt.json', 'sypres-primary-trials.json', 'evidence-map.json']) {
   await copyFile(join(root, 'data', name), join(dist, 'company-assets/data', name));
 }
+// Machine-readable Fe4S4 benchmark dataset derived from lib/fe4s4-figures.mjs and ANCHOR.
+await writeFile(join(dist, 'company-assets/data/fe4s4-benchmark.json'), JSON.stringify(fe4s4BenchmarkDataset(), null, 2) + '\n');
 // Earlier packet revisions stay downloadable byte for byte, so each one's receipt still verifies (see provenance.md).
 for (const version of await readdir(join(root, 'data/archive'))) {
   if (version.startsWith('.')) continue;
@@ -173,13 +178,78 @@ await cp(join(assets, 'films', HISTORY.slug), shortDir, { recursive: true });
 if (!skipFilmMedia) {
   for (const film of FILMS) await stageFilmMedia(film, join(dist, filmAssetBase(film).slice(1)));
 }
+// Minimal PNG-in-ICO wrapper around the 96x96 PNG mark so /favicon.ico returns 200 without extra dependencies.
+const iconPng = await readFile(join(root, 'brand', 'violema-icon-96.png'));
+const icoHeader = Buffer.alloc(22);
+icoHeader.writeUInt16LE(0, 0);
+icoHeader.writeUInt16LE(1, 2);
+icoHeader.writeUInt16LE(1, 4);
+icoHeader.writeUInt8(96, 6);
+icoHeader.writeUInt8(96, 7);
+icoHeader.writeUInt8(0, 8);
+icoHeader.writeUInt8(0, 9);
+icoHeader.writeUInt16LE(1, 10);
+icoHeader.writeUInt16LE(32, 12);
+icoHeader.writeUInt32LE(iconPng.length, 14);
+icoHeader.writeUInt32LE(22, 18);
+await writeFile(join(dist, 'favicon.ico'), Buffer.concat([icoHeader, iconPng]));
+
+const escapeXML = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[ch]));
+const siteReleaseDate = '2026-12-17';
+const claimById = new Map(evidenceMap.claims.map(claim => [claim.id, claim]));
+function lastModifiedFor(route) {
+  if (route === '/legal/terms/') return legalUpdatedAt;
+  if (route === '/legal/privacy/') return legalPolicies.find(policy => policy.slug === 'privacy')?.updatedAt || legalUpdatedAt;
+  if (route === ZERO_BABIES_ROUTE) return ZERO_BABIES.published || '2026-12-14';
+  if ([FIELD.route, FE4S4_ROUTE, FE4S4_RECORD_ROUTE].includes(route)) return '2026-11-05';
+  if (route === '/demo/') return packetRevision.revisedAt;
+  if (route.startsWith('/library/') && route !== '/library/') {
+    const id = route.slice('/library/'.length, -1);
+    if (studyNotes[id]) return studyNotes[id].updated;
+    if (id === 'music-transfer') return ZERO_BABIES.checked || '2026-11-15';
+    if (id === 'fe4s4-protocol') return '2026-11-05';
+    if (claimById.get(id)?.number) return revisions[id] ? '2026-12-04' : evidenceMap.synthesis.updatedAt;
+    return packetRevision.revisedAt;
+  }
+  return siteReleaseDate;
+}
+
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: https://violema.com/sitemap.xml\n');
 // Every indexable page in registry order; the physician walkthrough and the 404 page stay out.
 const sitemapRoutes = PAGES.filter(page => page.indexable).map(page => page.route);
-await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemapRoutes.map(path => `<url><loc>https://violema.com${path}</loc></url>`).join('') + '</urlset>\n');
+await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemapRoutes.map(path => `<url><loc>https://violema.com${path}</loc><lastmod>${lastModifiedFor(path)}</lastmod></url>`).join('') + '</urlset>\n');
+
+const feedEntries = [
+  { route: FE4S4_ROUTE, title: 'Fe₄S₄ benchmark record', summary: 'Draft committed test of one narrow quantum-advantage claim on an iron-sulfur benchmark, with outcome rules written in advance.' },
+  { route: ZERO_BABIES_ROUTE, title: 'Zero Babies, film 01', summary: ZERO_BABIES.description },
+  { route: '/demo/', title: 'PsychDoc prepared evidence packet', summary: 'Downloadable, source-linked scientific evidence packet with visible limits and pinned SYPRES primary trial records.' },
+  ...forecasts.map(q => ({
+    route: recordURL(q.claim),
+    title: subject(q),
+    summary: studyNotes[q.claim]?.summary || recordDescriptions[q.claim] || q.question,
+  })),
+].sort((a, b) => lastModifiedFor(b.route).localeCompare(lastModifiedFor(a.route)) || a.route.localeCompare(b.route));
+const feedUpdated = `${lastModifiedFor(feedEntries[0].route)}T00:00:00Z`;
+await writeFile(join(dist, 'feed.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+  + '  <id>https://violema.com/feed.xml</id>\n'
+  + '  <title>Violema canonical evidence records</title>\n'
+  + '  <subtitle>Source-linked scientific decision briefs, benchmark protocols, and evidence library updates.</subtitle>\n'
+  + `  <updated>${feedUpdated}</updated>\n`
+  + '  <link rel="self" type="application/atom+xml" href="https://violema.com/feed.xml"/>\n'
+  + '  <link rel="alternate" type="text/html" href="https://violema.com/"/>\n'
+  + '  <author><name>Violema, Inc.</name><uri>https://violema.com/</uri></author>\n'
+  + feedEntries.map(entry => {
+    const url = `https://violema.com${entry.route}`;
+    return `  <entry>\n    <id>${escapeXML(url)}</id>\n    <title>${escapeXML(entry.title)}</title>\n    <link rel="alternate" type="text/html" href="${escapeXML(url)}"/>\n    <updated>${lastModifiedFor(entry.route)}T00:00:00Z</updated>\n    <summary>${escapeXML(entry.summary)}</summary>\n  </entry>`;
+  }).join('\n')
+  + '\n</feed>\n'
+);
+
 const libraryLinks=forecasts.map(q=>`
 - [${subject(q)}](https://violema.com${recordURL(q.claim)})`).join('');
-await writeFile(join(dist, 'llms.txt'), '# Violema\n\nViolema prepares scientific decision briefs for research funders. The worked example compares two papers from one trial and shows what would change the decision. Prepared demonstrations remain subject to independent scientific review.\n\n- [Method](https://violema.com/method/): source, claim, assumption, review and version records.\n- [Evidence lab](https://violema.com/demo/): one manually prepared PsychDoc packet; a demonstration, not universal scientific validity.\n- [About Violema](https://violema.com/about/): company charter, scientific governance, and divisions.\n- [Quantum advantage records](https://violema.com/fields/quantum-advantage/): draft protocols for committed tests of claims that a quantum-assisted workflow beats the strongest publicly tested classical methods on a defined problem, chemistry first.\n- [Fe₄S₄ benchmark record](https://violema.com/records/fe4s4-benchmark/): a draft committed test of one narrow quantum-advantage claim on an iron-sulfur benchmark, with its outcome rule written before any result counts.\n- [Fe₄S₄ full record](https://violema.com/records/fe4s4-benchmark/record/): the claim, the test and its outcome rule, and the evidence in the order it became public.\n- [Zero Babies, film 01](https://violema.com/films/zero-babies/): a 52-second film on how a 1993 study of 36 college students became a claim about babies, with each claim\'s sources, limits and date.\n- [PsychDoc](https://psychdoc.ai/): first scientific application.\n- [Website Terms of Use](https://violema.com/legal/terms/): public scientific website terms.\n- [Website Privacy Policy](https://violema.com/legal/privacy/): public scientific website information practices.\n\n## Evidence library\n\n- [Browse by field](https://violema.com/library/)\n- [The art of evidence](https://violema.com/art/)'+libraryLinks+'\n');
+await writeFile(join(dist, 'llms.txt'), '# Violema\n\nViolema is the scientific evidence engine and home of canonical decision records for research funders. PsychDoc.AI is its clinical workspace that links back to these records for its sources. Prepared demonstrations remain subject to independent scientific review.\n\n- [Method](https://violema.com/method/): source, claim, assumption, review and version records.\n- [Evidence lab](https://violema.com/demo/): one manually prepared PsychDoc packet; a demonstration, not universal scientific validity.\n- [About Violema](https://violema.com/about/): company charter, scientific governance, and divisions.\n- [Quantum advantage records](https://violema.com/fields/quantum-advantage/): draft protocols for committed tests of claims that a quantum-assisted workflow beats the strongest publicly tested classical methods on a defined problem, chemistry first.\n- [Fe₄S₄ benchmark record](https://violema.com/records/fe4s4-benchmark/): a draft committed test of one narrow quantum-advantage claim on an iron-sulfur benchmark, with its outcome rule written before any result counts.\n- [Fe₄S₄ full record](https://violema.com/records/fe4s4-benchmark/record/): the claim, the test and its outcome rule, and the evidence in the order it became public.\n- [Zero Babies, film 01](https://violema.com/films/zero-babies/): a 52-second film on how a 1993 study of 36 college students became a claim about babies, with each claim\'s sources, limits and date.\n- [PsychDoc](https://psychdoc.ai/): clinical workspace linking back to Violema canonical records.\n- [Website Terms of Use](https://violema.com/legal/terms/): public scientific website terms.\n- [Website Privacy Policy](https://violema.com/legal/privacy/): public scientific website information practices.\n\n## Evidence library\n\n- [Browse by field](https://violema.com/library/)\n- [The art of evidence](https://violema.com/art/)'+libraryLinks+'\n');
 console.log(`Built ${rendered.size} pages including the film${skipFilmMedia ? ' (no film media)' : ''}, and ${corpora.length} source packets in company-site/dist.`);
 
 const heroAssets = join(assets, 'violema-hero');

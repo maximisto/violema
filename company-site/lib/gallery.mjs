@@ -6,7 +6,7 @@ import { spineViewer } from './spines.mjs';
 import { mozartScene } from './mozart.mjs';
 import { studyVisits } from './study-visits.mjs';
 import { shell } from './pages.mjs';
-import { libraryIndex, recordMetadata } from './library.mjs';
+import { libraryIndex, recordDescriptions, recordMetadata } from './library.mjs';
 import { catalog } from './atlas.mjs';
 import { byClaim, collect, criterion } from './questions.mjs';
 import { recordURL } from './routes.mjs';
@@ -220,7 +220,15 @@ function recordPage(c,field,map,all) {
   const spines=c.id==='c-mouse-spines-persist';
   const mozart=c.id==='music-transfer';
   const visits=c.id==='c-psiconnect'?studyVisits():'';
-  const meta=recordMetadata(c,note?.summary||intro,references);
+  const description=note?.summary||(flagship?plate.intro:recordDescriptions[c.id])||intro;
+  const claimDates=c.id==='music-transfer'
+    ?{published:ZERO_BABIES.published||'2026-12-14',modified:ZERO_BABIES.checked||'2026-12-14'}
+    :c.id==='fe4s4-protocol'
+      ?{published:'2026-10-23',modified:'2026-11-05'}
+      :c.number
+        ?{published:map.revisions[0]?.at||'2026-10-10',modified:revisions[c.id]?'2026-12-04':map.synthesis.updatedAt}
+        :{published:packetRevision.selectedAt,modified:packetRevision.revisedAt};
+  const meta=recordMetadata(c,description,references,claimDates);
   const noteDate=note&&new Date(note.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const related=new Map();
   for(const r of map.relations){

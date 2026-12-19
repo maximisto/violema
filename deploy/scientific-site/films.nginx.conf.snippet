@@ -2,12 +2,7 @@
     # Film pages: public and in the sitemap. Exact routes, like every page above, with the field block's method guard, root and headers.
     location = /films/zero-babies {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        root /var/www/violema-science/current;
-        try_files /films/zero-babies/index.html =404;
-        add_header Cache-Control "no-cache" always;
-        add_header X-Content-Type-Options "nosniff" always;
-        add_header X-Frame-Options "SAMEORIGIN" always;
-        add_header Referrer-Policy "strict-origin" always;
+        return 301 https://$host/films/zero-babies/;
     }
     location = /films/zero-babies/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -17,6 +12,7 @@
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Referrer-Policy "strict-origin" always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     }
     location = /films/zero-babies/index.html {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -26,6 +22,7 @@
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Referrer-Policy "strict-origin" always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     }
     # Film media, posters and captions. A longer prefix than /company-assets/, so it wins for these files only.
     # Types are set here because stock mime.types has no text/vtt, and with nosniff a browser drops a mistyped
@@ -37,9 +34,10 @@
         types { video/mp4 mp4; text/vtt vtt; image/webp webp; image/jpeg jpg; }
         default_type application/octet-stream;
         try_files $uri =404;
-        add_header Cache-Control "no-cache" always;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Referrer-Policy "strict-origin" always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     }
     # END VIOLEMA FILMS

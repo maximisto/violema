@@ -60,6 +60,7 @@ server {
     add_header X-Content-Type-Options nosniff always;
     add_header X-Frame-Options SAMEORIGIN always;
     add_header Referrer-Policy strict-origin always;
+    add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     location = /api {
         proxy_pass http://127.0.0.1:3001;
         proxy_http_version 1.1;
@@ -96,6 +97,7 @@ server {
         add_header X-Content-Type-Options nosniff always;
         add_header X-Frame-Options SAMEORIGIN always;
         add_header Referrer-Policy strict-origin always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     }
     location = / {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -107,7 +109,7 @@ server {
     }
     location = /method {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /method/index.html =404;
+        return 301 https://$host/method/;
     }
     location = /method/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -119,7 +121,7 @@ server {
     }
     location = /demo {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /demo/index.html =404;
+        return 301 https://$host/demo/;
     }
     location = /demo/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -131,7 +133,7 @@ server {
     }
     location = /review {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /review/index.html =404;
+        return 301 https://$host/review/;
     }
     location = /review/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -143,7 +145,7 @@ server {
     }
     location = /about {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /about/index.html =404;
+        return 301 https://$host/about/;
     }
     location = /about/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -155,7 +157,7 @@ server {
     }
     location = /legal/terms {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /legal/terms/index.html =404;
+        return 301 https://$host/legal/terms/;
     }
     location = /legal/terms/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -167,7 +169,7 @@ server {
     }
     location = /legal/privacy {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /legal/privacy/index.html =404;
+        return 301 https://$host/legal/privacy/;
     }
     location = /legal/privacy/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -179,7 +181,7 @@ server {
     }
     location = /fields/quantum-advantage {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /fields/quantum-advantage/index.html =404;
+        return 301 https://$host/fields/quantum-advantage/;
     }
     location = /fields/quantum-advantage/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -191,7 +193,7 @@ server {
     }
     location = /records/fe4s4-benchmark {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /records/fe4s4-benchmark/index.html =404;
+        return 301 https://$host/records/fe4s4-benchmark/;
     }
     location = /records/fe4s4-benchmark/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -203,7 +205,7 @@ server {
     }
     location = /records/fe4s4-benchmark/record {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /records/fe4s4-benchmark/record/index.html =404;
+        return 301 https://$host/records/fe4s4-benchmark/record/;
     }
     location = /records/fe4s4-benchmark/record/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -215,7 +217,7 @@ server {
     }
     location = /films/zero-babies {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /films/zero-babies/index.html =404;
+        return 301 https://$host/films/zero-babies/;
     }
     location = /films/zero-babies/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -227,7 +229,7 @@ server {
     }
     location = /library {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/index.html =404;
+        return 301 https://$host/library/;
     }
     location = /library/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -239,7 +241,7 @@ server {
     }
     location = /art {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /art/index.html =404;
+        return 301 https://$host/art/;
     }
     location = /art/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -251,7 +253,7 @@ server {
     }
     location = /library/c-healthy-absent {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-healthy-absent/index.html =404;
+        return 301 https://$host/library/c-healthy-absent/;
     }
     location = /library/c-healthy-absent/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -263,7 +265,7 @@ server {
     }
     location = /library/c-patients-integration {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-patients-integration/index.html =404;
+        return 301 https://$host/library/c-patients-integration/;
     }
     location = /library/c-patients-integration/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -275,7 +277,7 @@ server {
     }
     location = /library/c-patients-duration {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-patients-duration/index.html =404;
+        return 301 https://$host/library/c-patients-duration/;
     }
     location = /library/c-patients-duration/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -287,7 +289,7 @@ server {
     }
     location = /library/c-mouse-mechanism {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-mouse-mechanism/index.html =404;
+        return 301 https://$host/library/c-mouse-mechanism/;
     }
     location = /library/c-mouse-mechanism/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -299,7 +301,7 @@ server {
     }
     location = /library/c-mouse-window {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-mouse-window/index.html =404;
+        return 301 https://$host/library/c-mouse-window/;
     }
     location = /library/c-mouse-window/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -311,7 +313,7 @@ server {
     }
     location = /library/c-window-myth {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-window-myth/index.html =404;
+        return 301 https://$host/library/c-window-myth/;
     }
     location = /library/c-window-myth/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -323,7 +325,7 @@ server {
     }
     location = /library/c-healthy-hippocampus {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-healthy-hippocampus/index.html =404;
+        return 301 https://$host/library/c-healthy-hippocampus/;
     }
     location = /library/c-healthy-hippocampus/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -335,7 +337,7 @@ server {
     }
     location = /library/c-trd-single-dose {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-trd-single-dose/index.html =404;
+        return 301 https://$host/library/c-trd-single-dose/;
     }
     location = /library/c-trd-single-dose/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -347,7 +349,7 @@ server {
     }
     location = /library/c-rct-escitalopram {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-rct-escitalopram/index.html =404;
+        return 301 https://$host/library/c-rct-escitalopram/;
     }
     location = /library/c-rct-escitalopram/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -359,7 +361,7 @@ server {
     }
     location = /library/c-mouse-spines-persist {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-mouse-spines-persist/index.html =404;
+        return 301 https://$host/library/c-mouse-spines-persist/;
     }
     location = /library/c-mouse-spines-persist/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -371,7 +373,7 @@ server {
     }
     location = /library/c-same-program {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-same-program/index.html =404;
+        return 301 https://$host/library/c-same-program/;
     }
     location = /library/c-same-program/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -383,7 +385,7 @@ server {
     }
     location = /library/c-psiconnect {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-psiconnect/index.html =404;
+        return 301 https://$host/library/c-psiconnect/;
     }
     location = /library/c-psiconnect/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -395,7 +397,7 @@ server {
     }
     location = /library/c-healthy-sv2a {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-healthy-sv2a/index.html =404;
+        return 301 https://$host/library/c-healthy-sv2a/;
     }
     location = /library/c-healthy-sv2a/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -407,7 +409,7 @@ server {
     }
     location = /library/c-healthy-fst-dynamics {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-healthy-fst-dynamics/index.html =404;
+        return 301 https://$host/library/c-healthy-fst-dynamics/;
     }
     location = /library/c-healthy-fst-dynamics/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -419,7 +421,7 @@ server {
     }
     location = /library/c-healthy-low-dose-week {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-healthy-low-dose-week/index.html =404;
+        return 301 https://$host/library/c-healthy-low-dose-week/;
     }
     location = /library/c-healthy-low-dose-week/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -431,7 +433,7 @@ server {
     }
     location = /library/c-cluster-headache-week {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-cluster-headache-week/index.html =404;
+        return 301 https://$host/library/c-cluster-headache-week/;
     }
     location = /library/c-cluster-headache-week/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -443,7 +445,7 @@ server {
     }
     location = /library/c-patients-music-fmri {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-patients-music-fmri/index.html =404;
+        return 301 https://$host/library/c-patients-music-fmri/;
     }
     location = /library/c-patients-music-fmri/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -455,7 +457,7 @@ server {
     }
     location = /library/c-reviews-follow-up {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-reviews-follow-up/index.html =404;
+        return 301 https://$host/library/c-reviews-follow-up/;
     }
     location = /library/c-reviews-follow-up/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -467,7 +469,7 @@ server {
     }
     location = /library/c-rat-months-function {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-rat-months-function/index.html =404;
+        return 301 https://$host/library/c-rat-months-function/;
     }
     location = /library/c-rat-months-function/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -479,7 +481,7 @@ server {
     }
     location = /library/c-rat-metabolism-week {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-rat-metabolism-week/index.html =404;
+        return 301 https://$host/library/c-rat-metabolism-week/;
     }
     location = /library/c-rat-metabolism-week/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -491,7 +493,7 @@ server {
     }
     location = /library/c-mouse-synapse-month-null {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-mouse-synapse-month-null/index.html =404;
+        return 301 https://$host/library/c-mouse-synapse-month-null/;
     }
     location = /library/c-mouse-synapse-month-null/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -503,7 +505,7 @@ server {
     }
     location = /library/c-adolescent-repeated {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-adolescent-repeated/index.html =404;
+        return 301 https://$host/library/c-adolescent-repeated/;
     }
     location = /library/c-adolescent-repeated/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -515,7 +517,7 @@ server {
     }
     location = /library/c-clinical-follow-up {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/c-clinical-follow-up/index.html =404;
+        return 301 https://$host/library/c-clinical-follow-up/;
     }
     location = /library/c-clinical-follow-up/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -527,7 +529,7 @@ server {
     }
     location = /library/psychdoc-primary {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/psychdoc-primary/index.html =404;
+        return 301 https://$host/library/psychdoc-primary/;
     }
     location = /library/psychdoc-primary/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -539,7 +541,7 @@ server {
     }
     location = /library/psychdoc-subgroup {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/psychdoc-subgroup/index.html =404;
+        return 301 https://$host/library/psychdoc-subgroup/;
     }
     location = /library/psychdoc-subgroup/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -551,7 +553,7 @@ server {
     }
     location = /library/psychdoc-prediction {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/psychdoc-prediction/index.html =404;
+        return 301 https://$host/library/psychdoc-prediction/;
     }
     location = /library/psychdoc-prediction/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -563,7 +565,7 @@ server {
     }
     location = /library/fe4s4-protocol {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/fe4s4-protocol/index.html =404;
+        return 301 https://$host/library/fe4s4-protocol/;
     }
     location = /library/fe4s4-protocol/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -575,7 +577,7 @@ server {
     }
     location = /library/music-transfer {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-        try_files /library/music-transfer/index.html =404;
+        return 301 https://$host/library/music-transfer/;
     }
     location = /library/music-transfer/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
@@ -597,9 +599,31 @@ server {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
         try_files /llms.txt =404;
     }
+    location = /feed.xml {
+        if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+        try_files /feed.xml =404;
+    }
+    location = /favicon.ico {
+        if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+        try_files /favicon.ico =404;
+    }
+    location ^~ /company-assets/fonts/ {
+        if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
+    }
     location ^~ /company-assets/ {
         if ($request_method !~ ^(GET|HEAD)$) { return 405; }
         try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600, must-revalidate" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     }
     # Stock mime.types has no text/vtt, and with nosniff a browser drops a mistyped caption track.
     location ^~ /company-assets/films/ {
@@ -607,6 +631,11 @@ server {
         types { video/mp4 mp4; text/vtt vtt; image/webp webp; image/jpeg jpg; }
         default_type application/octet-stream;
         try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin always;
+        add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     }
     # The old workspace app moved to agent.purpleorange.ai: its pages, assets and
     # unknown paths are the company 404 page, never a redirect or the legacy SPA.
@@ -624,6 +653,7 @@ server {
     add_header X-Content-Type-Options nosniff always;
     add_header X-Frame-Options SAMEORIGIN always;
     add_header Referrer-Policy strict-origin always;
+    add_header Strict-Transport-Security "max-age=300; includeSubDomains" always;
     location = /api {
         proxy_pass http://127.0.0.1:3001;
         proxy_http_version 1.1;

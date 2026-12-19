@@ -308,7 +308,7 @@ export function evidenceSVG(selected = DEFAULT_EVIDENCE) {
 export function evidenceDetail(i = DEFAULT_EVIDENCE) {
   const item = EVIDENCE[i];
   const lane = laneOf(item.lane);
-  return `<div class="evidence-when"><span class="evidence-date">${item.d}</span><span class="evidence-lane lane-text-${lane.key}">${lane.name}</span></div><div class="evidence-body"><h4>${escapeHTML(item.who)}</h4><p class="evidence-venue"><a href="${escapeHTML(item.url)}" rel="noopener" target="_blank">${escapeHTML(item.venue)} <span class="external-glyph" aria-hidden="true">↗</span></a></p><p>${escapeHTML(item.text)}</p></div>`;
+  return `<div class="evidence-when"><span class="evidence-date">${item.d}</span><span class="evidence-lane lane-text-${lane.key}">${lane.name}</span></div><div class="evidence-body"><h3>${escapeHTML(item.who)}</h3><p class="evidence-venue"><a href="${escapeHTML(item.url)}" rel="noopener" target="_blank">${escapeHTML(item.venue)} <span class="external-glyph" aria-hidden="true">↗</span></a></p><p>${escapeHTML(item.text)}</p></div>`;
 }
 
 /* ---------- The committed future ---------- */
