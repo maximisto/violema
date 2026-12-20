@@ -37,14 +37,14 @@ test('static markup includes the storm and survey source trails, observed count 
   for (const value of ['ftp.nhc.noaa.gov','www.nhc.noaa.gov/verification','cls.ucl.ac.uk','3,910','5,320','4,319','1,439','7,168','5,758']) {
     assert.ok(markup.includes(value),value);
   }
-  assert.equal(markup.match(/<th scope="row">/g).length,29);
+  assert.equal(markup.match(/<th scope="row">AL[0-9]{2}/g).length,29);
 });
 
 test('the summary leads the field experiments without changing earlier deep links', () => {
   const markup = experiments();
   const switches = [...markup.matchAll(/href="#([^"]+)" aria-controls="([^"]+)"/g)];
   assert.deepEqual(switches.map(([,hash,id]) => [hash,id]), [
-    ['summary-test','exp-memory'], ['storm-replay','exp-storm'], ['participant-overlap','exp-survey'],
+    ['summary-test','exp-memory'], ['storm-replay','exp-storm'], ['participant-overlap','exp-survey'], ['unflagged','exp-alerts'],
   ]);
   for (const [,hash,id] of switches) {
     assert.equal(markup.split(`id="${hash}"`).length,2);
@@ -73,4 +73,17 @@ test('O’Hare uses the same precipitation rule for the wet count and overlap', 
     assert.equal(union.length, mm === 1 ? 148 : 143);
   }
   assert.match(markup, /88 \+ 60 = 148/);
+});
+
+test('missed alerts preserve paired repairs and the direction of the census comparison', () => {
+  const html = experiments();
+  const hits = [...html.matchAll(/data-case="([^"]+)" data-hits="([^"]*)"/g)].map(([, id, group]) => [id, group]);
+  assert.equal(hits.length, 34);
+  assert.equal(new Set(hits.map(([id]) => id)).size, 34);
+  assert.equal(hits.filter(([, group]) => !group).length, 30);
+  assert.equal(hits.filter(([, group]) => group === 'ordinary sheet linked').length, 3);
+  assert.deepEqual(hits.filter(([, group]) => group === 'ordinary'), [['B2-01A','ordinary']]);
+  for (const text of ['AI reviewers','Simulated errors','519,716','510,550','142,907','+367,643','www150.statcan.gc.ca','neither its accuracy']) {
+    assert.ok(html.includes(text), text);
+  }
 });

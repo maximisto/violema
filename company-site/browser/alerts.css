@@ -1,0 +1,91 @@
+#exp-alerts[hidden],#exp-alerts [hidden] { display:none }
+.iris-wrap { display:grid; grid-template-columns:.99fr 1.05fr; column-gap:4%; align-items:center }
+.iris-text { align-self:end }
+.iris-text h3 { font-size:clamp(3.4rem,5.55vw,5.95rem); font-weight:560; line-height:.99; letter-spacing:-.06em; margin:1.05rem 0 1.4rem; max-width:13ch }
+.iris-text em { font-style:normal; color:#dfb6ff }
+#exp-alerts p { color:var(--exp-soft); max-width:58ch }
+.iris-text p { font-size:clamp(1rem,1.52vw,1.32rem); line-height:1.45 }
+.iris-text strong { color:#fff; font-weight:610 }
+.iris-art { grid-area:1/2/3/3; margin:0; text-align:center }
+.iris-art figcaption { color:var(--exp-soft); font-size:.94rem }
+#iris { margin:auto; display:block; width:100%; max-width:585px; overflow:visible }
+#iris text { text-anchor:middle; fill:var(--ink); font-weight:540 }
+#iris .iris-number { font-size:100px; font-variant-numeric:tabular-nums; letter-spacing:-.06em; transform:translateX(-3px) }
+#iris .iris-small { font:600 13px var(--font-mono); letter-spacing:.18em; fill:#e0b8ff }
+#iris .iris-desc { font-size:22px; fill:#e8dfff }
+#iris .iris-dot { color:#ffc587 }
+.iris-dot circle { stroke:currentColor; fill:#432241; stroke-width:1.45; filter:drop-shadow(0 0 4px currentColor) }
+.iris-dot path { stroke:currentColor; stroke-width:1.85; fill:none; stroke-linecap:round; stroke-linejoin:round }
+#iris .iris-dot.caught { color:#7ffff4 }
+.iris-dot.caught circle { fill:#084850 }
+@media(prefers-reduced-motion:no-preference) {
+ #iris [data-plume] { animation:iris-glow 2s ease-in-out 2 alternate }
+ .iris-dot { transition:color .3s }
+ @keyframes iris-glow { from { opacity:.72; transform:rotate(-2deg) scale(.98) } to { opacity:1; transform:rotate(1deg) } }
+ }
+.iris-steps { align-self:start; padding-top:1.4rem }
+.iris-method { display:flex; justify-content:space-between; gap:2px; background:#ffffff0a; border:1px solid #ffffff37; border-radius:29px; padding:4px }
+#exp-alerts button { min-height:46px; cursor:pointer; line-height:1.15; font-weight:560; border:0; appearance:none; -webkit-appearance:none; font-family:inherit }
+.iris-method button { background:transparent; border-radius:28px; padding-inline:.64rem; flex:auto; color:#e3daf8; font-size:clamp(.86rem,1.12vw,1.05rem) }
+.iris-method button:hover { background:#ffffff18 }
+.iris-method button[aria-pressed=true] { background:#e5d5ff; color:#231533 }
+#exp-alerts .iris-key { display:flex; align-items:center; gap:1.45rem; margin:1rem 0 .45rem; font-size:.97rem; color:white }
+.iris-key span::before { display:inline-grid; place-items:center; font:600 14px/1 system-ui; width:18px; height:18px; border:1.5px solid; border-radius:50%; margin-right:7px; content:'✓'; color:#7ffff4 }
+.iris-key span+span::before { content:'×'; color:#ffc587 }
+#iris-judgment { min-height:4.45em; line-height:1.45; font-size:1.03rem }
+#iris-example,#iris-flip { background:#f0e8ff; border-radius:30px; padding:.8rem 1.4rem; color:#180d2c; font-size:1rem; scroll-margin-top:100px }
+#iris-example:hover,#iris-flip:hover { background:#fff }
+#iris-example span,#iris-flip span { margin-left:1.1rem }
+#iris-case { display:grid; grid-template-columns:.99fr 1.05fr; gap:1rem 4%; padding:2.2rem 0 0; margin:2.1rem 0 0; border-top:1px solid var(--exp-rule) }
+#iris-case h4 { font-size:clamp(1.9rem,3.7vw,3.5rem); line-height:1.07; letter-spacing:-.045em; margin:.65rem 0 1rem }
+#iris-case a,.iris-unit { font-size:.91rem }
+#iris-case a { color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+#iris-case .exp-tag { color:var(--exp-gold) }
+.iris-table { display:grid; grid-template-columns:1fr 1fr 1fr; font-size:1rem; color:#d3c6e9; font-variant-numeric:tabular-nums }
+.iris-table b { display:block; font-size:clamp(1.28rem,2.44vw,2.6rem); color:white; letter-spacing:-.045em; font-weight:550 }
+.iris-table b[data-census] { color:#f2c796 }
+#iris-flip { margin:1.3rem 0 .8rem }
+[data-resolution]:not(:empty) { margin:0 0 .75rem }
+.iris-notes { margin-top:2rem; border-block:1px solid var(--exp-rule); font-size:1rem }
+.iris-notes summary { padding:1rem 0; color:#ddbcff; cursor:pointer }
+#exp-alerts .iris-notes p { max-width:80ch; padding-bottom:1rem }
+.iris-notes table { font-size:inherit; width:min(100%,620px); text-align:left; margin:.5rem 0 1.4rem }
+.iris-notes :is(th,td) { padding:.5rem .2rem; border-bottom:1px solid var(--exp-rule) }
+.iris-notes :is(th,td):not(:first-child) { text-align:right }
+.iris-notes caption { text-align:left; color:var(--exp-gold) }
+@media(max-width:1050px) {
+ .exp-head { flex-wrap:wrap }
+ .exp-head nav { flex-wrap:wrap }
+ .iris-method button { padding-inline:.32rem }
+ .iris-text h3 { font-size:clamp(2.9rem,5.2vw,3.6rem) }
+ }
+@media(max-width:870px) {
+ .iris-wrap,#iris-case { display:flex; flex-direction:column; align-items:stretch }
+ .iris-art { margin:.2rem 0 0 }
+ #iris { width:min(100%,34svh); max-width:370px }
+ .iris-text,.iris-steps { align-self:stretch }
+ .iris-text h3 { font-size:clamp(2rem,9vw,3.1rem); max-width:21ch; line-height:1; margin:.45rem 0 .58rem }
+ .iris-text p,.iris-text strong { font-size:.97rem; line-height:1.32 }
+ #exp-alerts .exp-tag { font-size:.68rem; letter-spacing:.06em }
+ .iris-art figcaption { font-size:.81rem; line-height:1.2 }
+ .iris-key span { font-size:.88rem }
+ .iris-steps { padding-top:.68rem }
+ #exp-alerts .iris-key { margin:.64rem 0 .3rem; font-size:.9rem }
+ #iris-judgment { font-size:.94rem; line-height:1.38; min-height:0; margin-bottom:.92rem }
+ .iris-method button { font-size:clamp(.78rem,3.4vw,.96rem); padding-inline:.13rem }
+ .iris-notes table { font-size:.84rem }
+ #iris-example { width:100%; display:flex; justify-content:space-between; align-items:center }
+ #experiments .exp-head nav { gap:4px }
+ #experiments .exp-head nav a { font-size:clamp(.74rem,3.46vw,1rem) }
+ #exp-alerts button { min-height:44px }
+ #exp-alerts .iris-unit { font-size:.89rem }
+ #iris-case { margin-top:1.3rem; padding-top:1.25rem }
+ }
+@media(max-width:360px) { .iris-method { display:grid; grid-template-columns:1fr 1fr; border-radius:20px }.iris-art figcaption { font-size:.79rem } }
+.iris-notes table { min-width:0; table-layout:fixed }
+.iris-notes :is(th,td) { min-width:0; max-width:none; background:none; color:#faf8ff; white-space:normal; overflow-wrap:anywhere; border-right:0 }
+.iris-notes th:first-child { width:34% }
+.iris-dot.inspected circle { stroke-width:3; }
+.iris-dot.inspected { filter:drop-shadow(0 0 5px currentColor); }
+#iris-case a { display:inline-flex; align-items:center; min-height:44px; }
+.iris-notes summary { min-height:44px; }

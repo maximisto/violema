@@ -105,6 +105,8 @@ for (const [source, destination] of [
   ['browser/experiments.css', 'company-assets/experiments.css'],
   ['browser/experiments.mjs', 'company-assets/browser/experiments.mjs'],
   ['browser/summary.mjs', 'company-assets/browser/summary.mjs'],
+  ['browser/alerts.css', 'company-assets/alerts.css'],
+  ['browser/alerts.mjs', 'company-assets/browser/alerts.mjs'],
   ['browser/overlap.css', 'company-assets/overlap.css'],
   ['browser/overlap.mjs', 'company-assets/browser/overlap.mjs'],
   ['browser/meet.css', 'company-assets/meet.css'],
