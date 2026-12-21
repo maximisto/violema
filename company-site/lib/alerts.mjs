@@ -63,7 +63,8 @@ export function alerts() {
           <p class="iris-key"><span><b id="iris-repaired">4</b> corrected</span> <span><b id="iris-missed">30</b> missed</span></p>
           <p id="iris-judgment">All three methods caught the same three errors. Ordinary review caught a fourth. We count each correction once.</p>
         </div>
-        <button type="button" id="iris-example" aria-expanded="false" aria-controls="iris-case" hidden>Inspect one error <span aria-hidden="true">↘</span></button>
+        <div class="sc-paths"><button type="button" id="iris-example" aria-expanded="false" aria-controls="iris-case" hidden>Inspect one error <span aria-hidden="true">↘</span></button>
+        <a href="#wrong-source">Right answer, wrong source <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
     <div id="iris-case" hidden>

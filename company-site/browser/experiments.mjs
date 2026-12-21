@@ -14,12 +14,18 @@ let animation, rows, visible = false;
 
 // Keep the switch in view even when a visitor opens a saved experiment link.
 function choosePanel() {
-  const current = links.find(link => link.hash === location.hash);
+  const showSource = location.hash === '#wrong-source';
+  const current = links.find(link => link.hash === (showSource ? '#unflagged' : location.hash));
   if (!current && location.hash !== '#experiments' && links.some(link => link.hasAttribute('aria-current'))) return;
+  const source = section.querySelector('#exp-source');
+  source.hidden = !showSource;
+  if (showSource) {
+    import('./source-check.mjs').catch(() => { source.querySelector('.sc-notes').open = true; });
+  }
   for (const link of links) {
     const panel = document.getElementById(link.getAttribute('aria-controls'));
-    panel.hidden = link !== (current || links[0]);
-    if (panel.hidden) link.removeAttribute('aria-current');
+    panel.hidden = showSource || link !== (current || links[0]);
+    if (link !== (current || links[0])) link.removeAttribute('aria-current');
     else link.setAttribute('aria-current','true');
   }
   if (!storm.hidden) draw();
@@ -29,7 +35,7 @@ window.addEventListener('hashchange', choosePanel);
 // Safari can resolve the initial fragment before the previous chapters settle.
 // Realign once after fonts and media load, unless the reader has taken control.
 const initial = location.hash;
-if (initial === '#experiments' || links.some(link => link.hash === initial)) {
+if (initial === '#wrong-source' || initial === '#experiments' || links.some(link => link.hash === initial)) {
   const pending = new AbortController();
   const cancel = () => pending.abort();
   for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'hashchange']) {
@@ -39,12 +45,18 @@ if (initial === '#experiments' || links.some(link => link.hash === initial)) {
     // site.mjs imports the film asynchronously. Its scene notes can appear
     // after window.load and move the experiment by a full paragraph.
     await Promise.allSettled([import('./film.mjs')]);
+    if (initial === '#wrong-source') await Promise.allSettled([import('./source-check.mjs')]);
     await document.fonts.ready;
-    requestAnimationFrame(() => {
+    const align = () => {
       if (!pending.signal.aborted && location.hash === initial) {
         document.getElementById(initial.slice(1)).scrollIntoView({ behavior:'instant', block:'start' });
       }
-      cancel();
+    };
+    requestAnimationFrame(() => {
+      align();
+      // Some WebKit loads resize the film block after the first layout.
+      if (initial === '#wrong-source') setTimeout(() => { align(); cancel(); }, 400);
+      else cancel();
     });
   }, { once:true, signal:pending.signal });
 }

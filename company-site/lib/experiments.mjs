@@ -1,6 +1,7 @@
 import { order, observations } from './storm.mjs';
 import { summary } from './summary.mjs';
 import { overlap } from './overlap.mjs';
+import { sourceCheck } from './source-check.mjs';
 import { alerts } from './alerts.mjs';
 
 function sourceTable() {
@@ -56,6 +57,8 @@ export function experiments() {
     </div>
     <div id="exp-survey">${overlap()}</div>
     ${alerts()}
+    <span class="exp-anchor" id="wrong-source"></span>
+    ${sourceCheck()}
     <a class="exp-forward" href="#atlas">Explore the evidence by field <span aria-hidden="true">↓</span></a>
     <script type="module" src="/company-assets/browser/experiments.mjs"></script>
     <script type="module" src="/company-assets/browser/summary.mjs"></script>
