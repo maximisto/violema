@@ -129,7 +129,11 @@ body:has(#forecast-timing:target) .site-header {background:var(--bg)}
 @media(max-width:590px) and (max-height:775px) {
   .ft-sky {max-width:min(100%,42svh);margin:auto}
   .ft-marks {max-width:min(100%,42svh);margin-inline:auto}
-  .ft-layout {gap:.48rem}
+  .ft-layout {gap:.38rem}
+  .ft-marks {padding-top:.55rem}
+  .ft-scene .ft-effect {margin-top:.5rem;padding-top:.5rem}
+  .ft-copy p {margin-bottom:.45rem;line-height:1.32}
+  .ft-actions {margin-top:.48rem}
   .ft-marks div {font-size:.79rem}
   .ft-marks div:nth-child(2) strong {font-size:.84rem}
   .ft-effect strong {font-size:1.3rem}

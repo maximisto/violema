@@ -42,7 +42,7 @@ export function forecastTime() {
       </figure>
       <div class="ft-copy">
         <div data-ft-step="intro">
-          <p>It’s 31 December 2020. You predict no clear difference in walking speed between people taught with analogies and those given step-by-step cues.</p>
+          <p>It’s 31 December 2020. You predict no clear difference in walking speed with analogies versus step-by-step cues.</p>
           <p>A 2021 paper reports just that after training. <strong>Does your prediction count?</strong></p>
         </div>
         <div data-ft-step="reveal" hidden>
