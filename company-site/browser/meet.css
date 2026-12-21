@@ -586,6 +586,12 @@ canvas.light-path[hidden] {display:none}
   .hero-scene .hero-guide {top:min(calc(var(--scene-height) - 88px), max(510px,calc(100svh - 178px)));font-size:14px;gap:8px;padding-right:12px}
   .hero-guide img {width:48px;height:48px}
 }
+/* Desktop: centred under the hand axe. The axe (.vha-handaxe) is 32% wide and sits 17% from the
+   right of the hero art, which overhangs the scene by 40px on each side, so its centre is at
+   0.67 × (scene + 80px) − 40px = 67% + 13.6px from the scene's left edge. */
+@media(min-width:1024px) {
+  .hero-scene .hero-guide {right:auto;left:calc(67% + 13.6px);translate:-50% 0}
+}
 @media(prefers-reduced-motion:no-preference) {
   .hero-guide img, .hero-guide svg {transition:transform .3s ease}
   .hero-guide:hover img {transform:scale(1.43)}
