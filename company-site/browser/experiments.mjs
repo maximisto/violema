@@ -28,6 +28,9 @@ function choosePanel() {
     if (link !== (current || links[0])) link.removeAttribute('aria-current');
     else link.setAttribute('aria-current','true');
   }
+  if (location.hash === '#forecast-timing') {
+    import('./forecast-time.mjs').catch(() => { section.querySelector('.ft-notes').open = true; });
+  }
   if (!storm.hidden) draw();
 }
 window.addEventListener('hashchange', choosePanel);
@@ -46,6 +49,7 @@ if (initial === '#wrong-source' || initial === '#experiments' || links.some(link
     // after window.load and move the experiment by a full paragraph.
     await Promise.allSettled([import('./film.mjs')]);
     if (initial === '#wrong-source') await Promise.allSettled([import('./source-check.mjs')]);
+    if (initial === '#forecast-timing') await Promise.allSettled([import('./forecast-time.mjs')]);
     await document.fonts.ready;
     const align = () => {
       if (!pending.signal.aborted && location.hash === initial) {
@@ -55,7 +59,7 @@ if (initial === '#wrong-source' || initial === '#experiments' || links.some(link
     requestAnimationFrame(() => {
       align();
       // Some WebKit loads resize the film block after the first layout.
-      if (initial === '#wrong-source') setTimeout(() => { align(); cancel(); }, 400);
+      if (initial === '#wrong-source' || initial === '#forecast-timing') setTimeout(() => { align(); cancel(); }, 400);
       else cancel();
     });
   }, { once:true, signal:pending.signal });

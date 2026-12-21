@@ -45,6 +45,7 @@ test('the summary leads the field experiments without changing earlier deep link
   const switches = [...markup.matchAll(/href="#([^"]+)" aria-controls="([^"]+)"/g)];
   assert.deepEqual(switches.map(([,hash,id]) => [hash,id]), [
     ['summary-test','exp-memory'], ['storm-replay','exp-storm'], ['participant-overlap','exp-survey'], ['unflagged','exp-alerts'],
+    ['forecast-timing','exp-timing'],
   ]);
   for (const [,hash,id] of switches) {
     assert.equal(markup.split(`id="${hash}"`).length,2);
@@ -86,4 +87,24 @@ test('missed alerts preserve paired repairs and the direction of the census comp
   for (const text of ['AI reviewers','Simulated errors','519,716','510,550','142,907','+367,643','www150.statcan.gc.ca','neither its accuracy']) {
     assert.ok(html.includes(text), text);
   }
+});
+
+test('forecast timing compares one immediate result against a hypothetical cutoff', () => {
+  const markup = experiments().split('<article id="exp-timing"')[1].split('</article>')[0];
+  for (const fact of [
+    '2 November 2019', '31 December 2020', '22 January 2021', 'immediately after',
+    '+0.02 m/s', '−0.04 to +0.08', 'does not prove the methods are equivalent',
+    'hypothetical forecast', 'NTR6272', 'NL6133', '/33482007/', '19008797v1.full.pdf#page=11',
+  ]) assert.ok(markup.includes(fact), fact);
+  assert.equal(markup.match(/<a href=/g).length, 5);
+  assert.equal(markup.match(/class="ft-effect"/g).length, 1);
+});
+
+test('the headcount separates randomized, starting and assessed populations', () => {
+  const markup = experiments().split('<article id="exp-timing"')[1].split('</article>')[0];
+  for (const fact of ['39 and 41', '38 and 41', '81 randomized', '79 who started', '72 assessed', '34 and 38']) {
+    assert.ok(markup.includes(fact), fact);
+  }
+  assert.equal(markup.match(/<i><\/i>/g).length, 81);
+  assert.deepEqual([...markup.matchAll(/data-count="(\w+)"/g)].map(m => m[1]), ['abstract', 'table', 'flow']);
 });

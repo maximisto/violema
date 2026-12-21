@@ -2,6 +2,7 @@ import { order, observations } from './storm.mjs';
 import { summary } from './summary.mjs';
 import { overlap } from './overlap.mjs';
 import { sourceCheck } from './source-check.mjs';
+import { forecastTime } from './forecast-time.mjs';
 import { alerts } from './alerts.mjs';
 
 function sourceTable() {
@@ -15,13 +16,14 @@ function sourceTable() {
 export function experiments() {
   return `<section id="experiments" data-chapter aria-labelledby="experiments-title"><div class="wrap">
     <span class="exp-anchor" id="summary-test"></span><span class="exp-anchor" id="storm-replay"></span><span class="exp-anchor" id="participant-overlap"></span>
-    <span class="exp-anchor" id="unflagged"></span>
+    <span class="exp-anchor" id="unflagged"></span><span class="exp-anchor" id="forecast-timing"></span>
     <div class="exp-head"><h2 id="experiments-title">Field experiments</h2>
       <nav aria-label="Choose an experiment">
-        <a href="#summary-test" aria-controls="exp-memory">Summary test</a>
+        <a href="#summary-test" aria-controls="exp-memory"><span class="exp-short">Summary</span><span class="exp-long">Summary test</span></a>
         <a href="#storm-replay" aria-controls="exp-storm"><span class="exp-short">Storms</span><span class="exp-long">Storm forecasts</span></a>
         <a href="#participant-overlap" aria-controls="exp-survey"><span class="exp-short">Participants</span><span class="exp-long">Shared participants</span></a>
         <a href="#unflagged" aria-controls="exp-alerts"><span class="exp-short">Alerts</span><span class="exp-long">Missed alerts</span></a>
+        <a href="#forecast-timing" aria-controls="exp-timing"><span class="exp-short">Timing</span><span class="exp-long">Forecast timing</span></a>
       </nav>
     </div>
     ${summary()}
@@ -59,6 +61,7 @@ export function experiments() {
     ${alerts()}
     <span class="exp-anchor" id="wrong-source"></span>
     ${sourceCheck()}
+    ${forecastTime()}
     <a class="exp-forward" href="#atlas">Explore the evidence by field <span aria-hidden="true">↓</span></a>
     <script type="module" src="/company-assets/browser/experiments.mjs"></script>
     <script type="module" src="/company-assets/browser/summary.mjs"></script>
