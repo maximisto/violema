@@ -8,7 +8,7 @@ import { howItWorks } from '../data/how-it-works.mjs';
 import { packetRevision } from '../data/corpora.mjs';
 import { analyticsScript } from './analytics.mjs';
 import { legalPolicies, legalUpdatedAt } from './legal.mjs';
-import { founderOrcidLink, profileLinks } from './social.mjs';
+import { founderOrcidLink, profileLinks, profiles } from './social.mjs';
 import { FIELD, FE4S4_ROUTE, pageFor, recordURL } from './routes.mjs';
 import { escapeHTML as e, sourceURL, corpusPanel, intervalFigure, calculateBiasScenario, chartLegend, biasControl, biasExplanation, referenceNote, scenarioSummary, traceSpecimen } from './render.mjs';
 
@@ -36,10 +36,47 @@ const shareCard = {
 // Dates in running text read as "31 December 2027".
 export const longDate = iso => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
+function siteOrganizationSchema() {
+  const sameAs = [...profiles.filter(p => p.href).map(p => p.href), `${psychdoc}/`];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Corporation',
+    '@id': 'https://violema.com/#organization',
+    name: 'Violema',
+    legalName: 'Violema, Inc.',
+    url: 'https://violema.com/',
+    description: 'Violema is the scientific evidence engine and home of canonical, source-linked decision records for research funders, scientists, and clinical teams.',
+    logo: { '@type': 'ImageObject', url: 'https://violema.com/company-assets/violema-icon-96.png', width: 96, height: 96 },
+    contactPoint: { '@type': 'ContactPoint', email: 'accounts@violema.com', contactType: 'research inquiries' },
+    sameAs,
+  };
+}
+
 // Indexing and the 404 page's missing canonical come from the page registry; records are articles rather than site pages.
 // A page may bring its own 1200 × 630 card (a film shows its still) and one extra JSON-LD object.
 function head(route, title, description, { lab = false, ogType = 'website', card = shareCard, structuredData = null } = {}) {
   const { indexable, notFound } = pageFor(route);
+  const homeGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://violema.com/#webpage',
+        url: 'https://violema.com/',
+        name: 'Scientific decision briefs for research funders | Violema',
+        isPartOf: { '@id': 'https://violema.com/#website' },
+        primaryImageOfPage: { '@type': 'ImageObject', url: 'https://violema.com/company-assets/violema-social-hero.jpg', width: 1200, height: 630 },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://violema.com/#website',
+        url: 'https://violema.com/',
+        name: 'Violema',
+        inLanguage: 'en',
+        publisher: { '@id': 'https://violema.com/#organization' },
+      },
+    ],
+  };
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -49,7 +86,7 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     '<meta name="color-scheme" content="light dark">',
     '<meta name="theme-color" content="#F5F6F8">',
     ...(notFound ? [] : [`<link rel="canonical" href="https://violema.com${route}">`]),
-    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Corporation","@id":"https://violema.com/#organization","name":"Violema","legalName":"Violema, Inc.","url":"https://violema.com/"}</script>',
+    `<script type="application/ld+json">${JSON.stringify(siteOrganizationSchema()).replaceAll('<', '\\u003c')}</script>`,
     `<meta property="og:type" content="${ogType}">`,
     '<meta property="og:site_name" content="Violema">',
     `<meta property="og:title" content="${e(title)}">`,
@@ -66,9 +103,11 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     `<meta name="twitter:image" content="https://violema.com${card.image}">`,
     `<meta name="twitter:image:alt" content="${e(card.twitterAlt)}">`,
     ...(indexable ? ['<meta name="googlebot" content="max-image-preview:large">'] : []),
-    ...(route === '/' ? ['<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://violema.com/#webpage","url":"https://violema.com/","name":"Scientific decision briefs for research funders | Violema","primaryImageOfPage":{"@type":"ImageObject","url":"https://violema.com/company-assets/violema-social-hero.jpg","width":1200,"height":630}}</script>'] : []),
+    ...(route === '/' ? [`<script type="application/ld+json">${JSON.stringify(homeGraph).replaceAll('<', '\\u003c')}</script>`] : []),
     // JSON-LD is script text, so "<" is escaped to keep it from closing the element.
     ...(structuredData ? [`<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>`] : []),
+    '<link rel="alternate" type="application/atom+xml" title="Violema evidence records" href="https://violema.com/feed.xml">',
+    '<link rel="icon" href="/favicon.ico" sizes="any">',
     '<link rel="icon" href="/company-assets/violema-icon-96.png" type="image/png" sizes="96x96">',
     ...fontFiles.map(file => `<link rel="preload" href="/company-assets/fonts/${file}" as="font" type="font/woff2" crossorigin>`),
     '<script>try{if(localStorage.getItem("violema-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>',
@@ -195,6 +234,27 @@ export const presentedCorpora = corpora => corpora.filter(corpus => !unpresented
 export function demoPage(corpora,stress) {
   const shown = presentedCorpora(corpora);
   const segments = shown.map(c => `<a class="segment" href="#corpus-${e(c.id)}" data-corpus-choice="${e(c.id)}"><span class="segment-indicator" aria-hidden="true"></span><span class="segment-text"><span class="segment-domain">${e(c.domain)}</span><strong>${e(c.title)}</strong></span></a>`).join('');
+  const datasetSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    '@id': 'https://violema.com/demo/#dataset',
+    name: 'Violema PsychDoc prepared scientific evidence corpus',
+    description: 'Hand-selected source-linked evidence packet with claims, linked publications, study conditions, interpretation limits, and pinned SYPRES primary trial records.',
+    url: 'https://violema.com/demo/',
+    version: packetRevision.version,
+    datePublished: packetRevision.selectedAt,
+    dateModified: packetRevision.revisedAt,
+    isAccessibleForFree: true,
+    creator: { '@id': 'https://violema.com/#organization' },
+    publisher: { '@id': 'https://violema.com/#organization' },
+    isBasedOn: 'https://doi.org/10.5281/zenodo.17657950',
+    keywords: ['psilocybin', 'depression trials', 'SYPRES', 'scientific evidence packet', 'meta-analysis'],
+    distribution: [
+      { '@type': 'DataDownload', name: 'PsychDoc prepared evidence packet', contentUrl: 'https://violema.com/company-assets/data/psychdoc.json', encodingFormat: 'application/json' },
+      { '@type': 'DataDownload', name: 'SYPRES primary trial records', contentUrl: 'https://violema.com/company-assets/data/sypres-primary-trials.json', encodingFormat: 'application/json' },
+      { '@type': 'DataDownload', name: 'Pinned Stage B analysis snapshot', contentUrl: 'https://violema.com/company-assets/data/stage-b-snapshot.json', encodingFormat: 'application/json' },
+    ],
+  };
   return shell('/demo/','Scientific evidence examples | Violema','Inspect a prepared scientific evidence packet: a source-linked PsychDoc analysis with visible limits and review status.',[
     `<section class="page-head demo-head"><div class="wrap split"><div><p class="label">Evidence lab</p><h1>Open the record.</h1><p class="lede">One research question. Inspect its sources, its claims, and the limits between them.</p></div><div class="prepared-note"><p class="status-line"><span><strong>Prepared source packets</strong> Sources and claims selected by hand. No live ingestion.<br>Scientific review remains pending.</span></p></div></div></section>`,
     `<div class="wrap lab-toolbar">${shown.length > 1 ? `<nav class="segmented corpus-switch" data-corpus-switch aria-label="Choose a research corpus">${segments}</nav>` : ''}<button class="button button-secondary reset-button" type="button" data-reset hidden>Reset demo <span aria-hidden="true">↺</span></button></div>`,
@@ -202,7 +262,7 @@ export function demoPage(corpora,stress) {
     '<noscript><p class="wrap no-js-note">JavaScript is off. The prepared packet and all its claims are shown below; source links and packet downloads remain available. The bias control requires JavaScript.</p></noscript>',
     `<div class="wrap lab-content">${shown.map(c=>corpusPanel(c,stress,packetRevision)).join('')}</div>`,
     `<section class="wrap demo-closing" aria-label="Scope of this demonstration"><p>This demonstration supports inspection and expert criticism. It is not clinical guidance, a comprehensive literature review, or a claim of validated analysis across arbitrary corpora.</p><div class="demo-closing-links"><a class="text-link" href="/method/">Understand the method</a><a class="text-link" href="${FIELD.route}">See the committed-test records</a></div></section>`,
-  ].join(''), { lab: true });
+  ].join(''), { lab: true, structuredData: datasetSchema });
 }
 
 export function aboutPage() {
@@ -333,7 +393,8 @@ export function aboutPage() {
           <dl class="about-corp-facts">
             <div><dt>Entity</dt><dd>Delaware C-Corporation</dd></div>
             <div><dt>Headquarters</dt><dd>Chicago, Illinois</dd></div>
-            <div><dt>Division</dt><dd><a href="${psychdoc}">PsychDoc.AI ${external}</a></dd></div><div><dt>Second field</dt><dd><a href="${FIELD.route}">${FIELD.name} records</a></dd></div>
+            <div><dt>Clinical workspace</dt><dd><a href="${psychdoc}">PsychDoc.AI ${external}</a></dd></div><div><dt>Second field</dt><dd><a href="${FIELD.route}">${FIELD.name} records</a></dd></div>
+            <div><dt>Canonical records</dt><dd><a href="/records/fe4s4-benchmark/record/">Fe₄S₄ full record</a> · <a href="/films/zero-babies/">Zero Babies film</a></dd></div>
             <div><dt>Accounts</dt><dd><a href="mailto:accounts@violema.com">accounts@violema.com</a></dd></div>
             <div><dt>Governance</dt><dd><a href="${psychdoc}/policies/editorial">Editorial Policy ${external}</a> · <a href="/legal/terms/">Terms</a> · <a href="/legal/privacy/">Privacy</a></dd></div>
           </dl>
@@ -342,10 +403,21 @@ export function aboutPage() {
     </div>
   </section>`;
 
-  return shell('/about/', 'About Violema | Violema', 'The company and charter behind Violema: scientific accountability, the shared evidence engine, PsychDoc.AI and future fields.', [
-    `<section class="experience-chapter chapter-method" id="company" aria-labelledby="company-title"><div class="wrap"><p class="chapter-label"><span aria-hidden="true">01</span>The company &amp; charter</p><div class="about-company-layout"><div class="about-company-left"><h1 id="company-title">One evidence engine.<br>Built for contested science.</h1><p class="lede">When a scientific field moves fast and papers disagree, a paragraph summary hides the exact details a decision depends on.</p>${companyGuide}</div><div class="about-company-right">${accountabilityInstrument}</div></div></div></section>`,
-    `<section class="experience-chapter chapter-applications" id="about-applications" aria-labelledby="about-applications-title"><div class="wrap"><div class="chapter-heading"><p class="chapter-label"><span aria-hidden="true">02</span>Divisions &amp; roadmap</p><h2 id="about-applications-title">Focused products.<br>Shared verification.</h2><p class="lede">Each Violema division serves one scientific community, while company and governance records live here on violema.com.</p></div><article class="product-feature" aria-labelledby="about-psychdoc-title"><div class="product-identity"><p class="label">First division · Live in production</p><h3 id="about-psychdoc-title" class="product-logo"><img class="psychdoc-logo-light" src="/company-assets/psychdoc-wordmark-light.svg" width="1774" height="372" alt="PsychDoc.AI"><img class="psychdoc-logo-dark" src="/company-assets/psychdoc-wordmark-dark.svg" width="1774" height="372" alt="PsychDoc.AI"></h3><p class="product-tagline">Psychedelic research, claim by claim.</p><p>Living public syntheses, interactive bias stress tests, molecule-to-clinic evidence chains, and commissioned reviews for drug developers, investors, and academic trial teams.</p><a class="button button-primary" href="${psychdoc}">Open PsychDoc.AI ${external}</a><p class="caption">October 24, 2026 snapshot · 24 papers grouped into 15 research programs.</p></div><div class="product-paths"><p class="label">Live capabilities on PsychDoc.AI</p><a href="${psychdoc}/evidence/psilocybin-rewiring"><span><strong>Living synthesis dossier</strong><small>Does one dose of psilocybin rewire the brain? Read the current claims and their sources.</small></span>${external}</a><a href="${psychdoc}/#stress"><span><strong>Interactive bias stress test</strong><small>SYPRES 2026 meta-analysis reproduced to four decimals. Set an assumed bias and see where each claim stops holding.</small></span>${external}</a><a href="${psychdoc}/#chain"><span><strong>Molecule-to-clinic chain</strong><small>Psilocybin alongside GH001 and SPL026, showing every published link and every unstudied gap.</small></span>${external}</a></div></article><article class="materials-feature" aria-labelledby="about-quantum-title"><div><p class="label">Second field · draft records</p><h3 id="about-quantum-title">${FIELD.name}</h3><span class="example-label">Draft protocol, not yet registered</span></div><div><h4>An iron-sulfur benchmark with the goalposts set in advance</h4><p>One molecule, one fixed Hamiltonian, one budget and a rule for every outcome, written before any result counts. Classical methods compete for the same target under the same ceilings, and they can win.</p><p class="small">No domain expert has reviewed it yet. No team has agreed to take part.</p><a class="text-link" href="${FIELD.route}">Open the quantum advantage field</a></div></article></div></section>`,
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': 'https://violema.com/about/#webpage',
+    url: 'https://violema.com/about/',
+    name: 'Company charter and scientific governance | Violema',
+    mainEntity: { '@id': 'https://violema.com/#organization' },
+    publisher: { '@id': 'https://violema.com/#organization' },
+    inLanguage: 'en',
+  };
+
+  return shell('/about/', 'Company charter and scientific governance | Violema', 'The charter, governance, and open evidence engine behind Violema, Inc.: canonical research records powering PsychDoc.AI and quantum benchmarks.', [
+    `<section class="experience-chapter chapter-method" id="company" aria-labelledby="company-title"><div class="wrap"><p class="chapter-label"><span aria-hidden="true">01</span>The company &amp; charter</p><div class="about-company-layout"><div class="about-company-left"><h1 id="company-title">One evidence engine.<br>Built for contested science.</h1><h2 class="visually-hidden">Charter and accountability layers</h2><p class="lede">When a scientific field moves fast and papers disagree, a paragraph summary hides the exact details a decision depends on. Violema is the evidence engine and home of canonical records, while PsychDoc.AI is its clinical workspace that links back to these records for its sources.</p>${companyGuide}</div><div class="about-company-right">${accountabilityInstrument}</div></div></div></section>`,
+    `<section class="experience-chapter chapter-applications" id="about-applications" aria-labelledby="about-applications-title"><div class="wrap"><div class="chapter-heading"><p class="chapter-label"><span aria-hidden="true">02</span>Divisions &amp; roadmap</p><h2 id="about-applications-title">Focused products.<br>Shared verification.</h2><p class="lede">Each Violema division serves one scientific community, while canonical evidence records and governance stay on violema.com. PsychDoc.AI is the clinical workspace that links back to Violema for its sources.</p></div><article class="product-feature" aria-labelledby="about-psychdoc-title"><div class="product-identity"><p class="label">First division · Clinical workspace</p><h3 id="about-psychdoc-title" class="product-logo"><span class="visually-hidden">PsychDoc.AI</span><img class="psychdoc-logo-light" src="/company-assets/psychdoc-wordmark-light.svg" width="1774" height="372" alt="PsychDoc.AI"><img class="psychdoc-logo-dark" src="/company-assets/psychdoc-wordmark-dark.svg" width="1774" height="372" alt="PsychDoc.AI" loading="lazy" decoding="async"></h3><p class="product-tagline">Psychedelic research, claim by claim.</p><p>Living public syntheses, interactive bias stress tests, molecule-to-clinic evidence chains, and commissioned reviews for drug developers, investors, and academic trial teams.</p><a class="button button-primary" href="${psychdoc}">Open PsychDoc.AI ${external}</a><p class="caption">October 24, 2026 snapshot · 24 papers grouped into 15 research programs.</p></div><div class="product-paths"><p class="label">Live capabilities on PsychDoc.AI</p><a href="${psychdoc}/evidence/psilocybin-rewiring"><span><strong>Living synthesis dossier</strong><small>Does one dose of psilocybin rewire the brain? Read the current claims and their sources.</small></span>${external}</a><a href="${psychdoc}/#stress"><span><strong>Interactive bias stress test</strong><small>SYPRES 2026 meta-analysis reproduced to four decimals. Set an assumed bias and see where each claim stops holding.</small></span>${external}</a><a href="${psychdoc}/#chain"><span><strong>Molecule-to-clinic chain</strong><small>Psilocybin alongside GH001 and SPL026, showing every published link and every unstudied gap.</small></span>${external}</a></div></article><article class="materials-feature" aria-labelledby="about-quantum-title"><div><p class="label">Second field · draft records</p><h3 id="about-quantum-title">${FIELD.name}</h3><span class="example-label">Draft protocol, not yet registered</span></div><div><h4>An iron-sulfur benchmark with the goalposts set in advance</h4><p>One molecule, one fixed Hamiltonian, one budget and a rule for every outcome, written before any result counts. Classical methods compete for the same target under the same ceilings, and they can win.</p><p class="small">No domain expert has reviewed it yet. No team has agreed to take part.</p><a class="text-link" href="${FIELD.route}">Open the quantum advantage field</a> · <a class="text-link" href="/records/fe4s4-benchmark/record/">Read the full record</a></div></article></div></section>`,
     corporateDirectory,
-  ].join(''), { lab: true });
+  ].join(''), { lab: true, structuredData: aboutSchema });
 }
 

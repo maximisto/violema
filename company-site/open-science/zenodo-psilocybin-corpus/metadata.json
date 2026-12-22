@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "title": "Violema PsychDoc Prepared Scientific Evidence Corpus (Psilocybin & SYPRES Snapshot)",
+    "upload_type": "dataset",
+    "publication_date": "2026-11-05",
+    "description": "Hand-selected, source-linked scientific evidence packet and archived map snapshot covering psilocybin depression trials and neuroplasticity claims, prepared by Violema, Inc. as a transparent demonstration of claim-to-source tracing, explicit interpretation limits, and pinned SYPRES primary trial records. Scientific review remains pending.",
+    "creators": [
+      {
+        "name": "Markovtsev, Max",
+        "affiliation": "Violema, Inc.",
+        "orcid": "0009-0009-9354-2207"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "psilocybin",
+      "psychedelic research",
+      "evidence synthesis",
+      "living evidence",
+      "SYPRES",
+      "meta-analysis",
+      "scientific claims",
+      "reproducibility",
+      "overlapping cohorts"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.17657950",
+        "relation": "isDerivedFrom",
+        "resource_type": "dataset",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1038/s44220-026-00630-8",
+        "relation": "cites",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://violema.com/demo/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-other",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://violema.com/library/",
+        "relation": "isDocumentedBy",
+        "resource_type": "publication-other",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://psychdoc.ai/evidence/psilocybin-rewiring",
+        "relation": "isSupplementTo",
+        "resource_type": "publication-other",
+        "scheme": "url"
+      }
+    ],
+    "version": "2026-11-05.1",
+    "notes": "Canonical evidence records live at https://violema.com/library/ and https://violema.com/demo/. PsychDoc.AI (https://psychdoc.ai/) is the clinical workspace that links back to Violema records for its sources. Built with credit to the SYPRES open dataset (Singleton, Harrer & Sevchik 2025, DOI 10.5281/zenodo.17657950). Hand-selected demonstration; independent scientific review pending."
+  }
+}
