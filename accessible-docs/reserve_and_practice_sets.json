@@ -1,0 +1,435 @@
+{
+ "test": [
+  {
+   "id": "T01",
+   "cell": "1A",
+   "body_name": "Village of Sugar Grove",
+   "body_type": "municipality",
+   "place": "Sugar Grove, IL",
+   "doc_kind": "agenda or minutes",
+   "title": "06 16 2026 MINUTES",
+   "url": "https://www.egovlink.com/public_documents300/sugargrove/published_documents/Minutes/2026/06%2016%202026%20MINUTES.pdf",
+   "host": "www.egovlink.com",
+   "found_via": "Illinois village board meeting minutes 2026 pdf",
+   "date_hint": "2026-06-16"
+  },
+  {
+   "id": "T02",
+   "cell": "1B",
+   "body_name": "Village of Downers Grove",
+   "body_type": "municipality",
+   "place": "Downers Grove, IL",
+   "doc_kind": "number tables",
+   "title": "Section 4 FundSummaries 2",
+   "url": "https://cdn.downers.us/public/docs/budgets/ProposedBudget/Proposed2026/Section 4 - FundSummaries_2.pdf",
+   "host": "cdn.downers.us",
+   "found_via": "Illinois village annual budget fee schedule 2026 pdf",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T03",
+   "cell": "1C",
+   "body_name": "Village of Campton Hills",
+   "body_type": "municipality",
+   "place": "Campton Hills, IL",
+   "doc_kind": "form or application",
+   "title": "08 2026BuildingPermit",
+   "url": "https://camptonhills.illinois.gov/wp-content/uploads/2026/08/08-2026BuildingPermit.pdf",
+   "host": "camptonhills.illinois.gov",
+   "found_via": "Illinois city permit application 2026 pdf resident form village",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T04",
+   "cell": "1D",
+   "body_name": "Village of Lena",
+   "body_type": "municipality",
+   "place": "Lena, IL",
+   "doc_kind": "illustrated document",
+   "title": "Village of Lena Newsletter Spring 2026 2",
+   "url": "https://villageoflenail.gov/wp-content/uploads/Village-of-Lena-Newsletter-Spring-2026-2.pdf",
+   "host": "villageoflenail.gov",
+   "found_via": "Illinois village newsletter 2026 pdf",
+   "date_hint": "Spring 2026"
+  },
+  {
+   "id": "T05",
+   "cell": "2A",
+   "body_name": "Clinton County",
+   "body_type": "county government",
+   "place": "Clinton County, IL",
+   "doc_kind": "agenda or minutes",
+   "title": "February 2026 County Board Minutes",
+   "url": "https://clintonco.illinois.gov/wp-content/uploads/February-2026-County-Board-Minutes.pdf",
+   "host": "clintonco.illinois.gov",
+   "found_via": "Illinois county board meeting minutes 2026 pdf",
+   "date_hint": "2026-02"
+  },
+  {
+   "id": "T06",
+   "cell": "2B",
+   "body_name": "Montgomery County",
+   "body_type": "county government",
+   "place": "Montgomery County, IL",
+   "doc_kind": "number tables",
+   "title": "Treasurers Report 5 26",
+   "url": "https://montgomerycountyil.gov/wp-content/uploads/Treasurers-Report-5-26.pdf",
+   "host": "montgomerycountyil.gov",
+   "found_via": "Illinois county treasurer's monthly report 2026 pdf",
+   "date_hint": "2026-05"
+  },
+  {
+   "id": "T07",
+   "cell": "2C",
+   "body_name": "Cook County",
+   "body_type": "county government",
+   "place": "Cook County, IL",
+   "doc_kind": "form or application",
+   "title": "electricalpermitapplication2026",
+   "url": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2026-05/electricalpermitapplication2026.pdf",
+   "host": "www.cookcountyil.gov",
+   "found_via": "Illinois county building permit application 2026 pdf",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T08",
+   "cell": "2D",
+   "body_name": "Ford County",
+   "body_type": "county government",
+   "place": "Ford County, IL",
+   "doc_kind": "signed ordinance/resolution/IGA",
+   "title": "RES 26 21 INTRGV AGRMNT WITH McLEAN CO",
+   "url": "https://fordcounty.illinois.gov/wp-content/uploads/2026/03/RES-26-21-INTRGV-AGRMNT-WITH-McLEAN-CO.pdf",
+   "host": "fordcounty.illinois.gov",
+   "found_via": "Illinois county signed resolution intergovernmental agreement 2025 pdf county board",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T09",
+   "cell": "3A",
+   "body_name": "Maine Township High School District 207",
+   "body_type": "public school district",
+   "place": "Park Ridge, IL",
+   "doc_kind": "agenda or minutes",
+   "title": "6 1 26 Board Meeting Minutes",
+   "url": "https://maine207.org/wp-content/uploads/2026/08/6-1-26-Board-Meeting-Minutes.pdf",
+   "host": "maine207.org",
+   "found_via": "Illinois high school district board minutes 2026 .pdf District 2 \"Board of Education\" minutes site wp-content",
+   "date_hint": "2026-06-01"
+  },
+  {
+   "id": "T10",
+   "cell": "3B",
+   "body_name": "Robinson Community Unit School District 2",
+   "body_type": "public school district",
+   "place": "Robinson, IL",
+   "doc_kind": "number tables",
+   "title": "Fee Schedule (2026 2027)",
+   "url": "https://robinsonschools.com/unit2/images/files/cusd2-documents//Fee Schedule (2026-2027).pdf",
+   "host": "robinsonschools.com",
+   "found_via": "Illinois school district 2026-27 fee schedule pdf student fees CUSD",
+   "date_hint": "2026-27"
+  },
+  {
+   "id": "T11",
+   "cell": "3C",
+   "body_name": "Chicago Public Schools",
+   "body_type": "public school district",
+   "place": "Chicago, IL",
+   "doc_kind": "form or application",
+   "title": "final sy 26 27 application for transportation service white form english",
+   "url": "https://www.cps.edu/globalassets/cps-pages/services-and-supports/transportation-services/final-_-sy-26-27-_-application-for-transportation-service---white-form-_-english.pdf",
+   "host": "www.cps.edu",
+   "found_via": "Illinois school district 2026-27 medication authorization OR transportation request form pdf wp-content 2026",
+   "date_hint": "SY 2026-27"
+  },
+  {
+   "id": "T12",
+   "cell": "3D",
+   "body_name": "Community Consolidated School District 46",
+   "body_type": "public school district",
+   "place": "Grayslake, IL",
+   "doc_kind": "illustrated document",
+   "title": "CCSD46 NEWS 082626 EN",
+   "url": "https://d46.org/wp-content/uploads/2026/08/CCSD46-NEWS-082626-EN.pdf",
+   "host": "d46.org",
+   "found_via": "Illinois school district fall 2026 community newsletter pdf wp-content uploads \"District\" news magazine",
+   "date_hint": "2026-08-26"
+  },
+  {
+   "id": "T13",
+   "cell": "4A",
+   "body_name": "Peoria Park District",
+   "body_type": "park district",
+   "place": "Peoria, IL",
+   "doc_kind": "agenda or minutes",
+   "title": "3.25.26 Regular Board Meeting Minutes",
+   "url": "https://peoriaparks.org/wp-content/uploads/3.25.26-Regular-Board-Meeting-Minutes.pdf",
+   "host": "peoriaparks.org",
+   "found_via": "Illinois park district board meeting minutes 2026 pdf",
+   "date_hint": "2026-03-25"
+  },
+  {
+   "id": "T14",
+   "cell": "4B",
+   "body_name": "Elmhurst Park District",
+   "body_type": "park district",
+   "place": "Elmhurst, IL",
+   "doc_kind": "number tables",
+   "title": "2026 Tentative Budget and Appropriation Ordinance",
+   "url": "https://www.epd.org/sites/default/files/pdf/2026%20Tentative%20Budget%20and%20Appropriation%20Ordinance.pdf",
+   "host": "www.epd.org",
+   "found_via": "Illinois park district tax levy ordinance budget appropriation 2026 pdf",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T15",
+   "cell": "4C",
+   "body_name": "Arlington Heights Park District",
+   "body_type": "park district",
+   "place": "Arlington Heights, IL",
+   "doc_kind": "form or application",
+   "title": "Athletic Rental Form FILLABLE",
+   "url": "https://www.ahpd.org/wp-content/uploads/2026/05/Athletic-Rental-Form-FILLABLE.pdf",
+   "host": "www.ahpd.org",
+   "found_via": "Illinois park district facility rental application form 2026 pdf",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T16",
+   "cell": "4D",
+   "body_name": "Lisle Park District",
+   "body_type": "park district",
+   "place": "Lisle, IL",
+   "doc_kind": "signed ordinance/resolution/IGA",
+   "title": "Resolution081026 Referendum",
+   "url": "https://www.lisleparkdistrict.org/pdfs/transparency-portal/Resolutions/2026/Resolution081026-Referendum.pdf",
+   "host": "www.lisleparkdistrict.org",
+   "found_via": "park district Illinois ordinance signed president secretary 2026 pdf park board resolution",
+   "date_hint": "2026-08-10"
+  },
+  {
+   "id": "T17",
+   "cell": "5A",
+   "body_name": "Fremont Public Library District",
+   "body_type": "library district / township / special district",
+   "place": "Mundelein, IL",
+   "doc_kind": "agenda or minutes",
+   "title": "2026 05 21 Agenda UPDATED",
+   "url": "https://static.libnet.info/frontend-images/pdfs/fremont/Board%20Meeting%20Minutes%20%26%20Agendas/2026-05-21_Agenda_UPDATED.pdf",
+   "host": "static.libnet.info",
+   "found_via": "Illinois public library district board meeting minutes 2026 pdf",
+   "date_hint": "2026-05-21"
+  },
+  {
+   "id": "T18",
+   "cell": "5B",
+   "body_name": "Rock Island Township",
+   "body_type": "library district / township / special district",
+   "place": "Rock Island, IL",
+   "doc_kind": "number tables",
+   "title": "2026 27 Budget",
+   "url": "https://www.rockislandtownshipil.gov/docs/2026-27-Budget.pdf",
+   "host": "www.rockislandtownshipil.gov",
+   "found_via": "Illinois township annual budget 2026 pdf",
+   "date_hint": "2026-27"
+  },
+  {
+   "id": "T19",
+   "cell": "5C",
+   "body_name": "Four Rivers Sanitation Authority",
+   "body_type": "library district / township / special district",
+   "place": "Rockford, IL",
+   "doc_kind": "form or application",
+   "title": "WPC PS 1 Application for Permit and Construction Approval Fillable",
+   "url": "https://fourrivers.illinois.gov/wp-content/uploads/2026/04/WPC-PS-1-Application-for-Permit-and-Construction-Approval-Fillable.pdf",
+   "host": "fourrivers.illinois.gov",
+   "found_via": "Illinois township OR fire protection district application form 2026 pdf wp-content uploads 2026 township permit",
+   "date_hint": "2026"
+  },
+  {
+   "id": "T20",
+   "cell": "5D",
+   "body_name": "Lisle Library District",
+   "body_type": "library district / township / special district",
+   "place": "Lisle, IL",
+   "doc_kind": "illustrated document",
+   "title": "LLD Apr - May 2026 Connections FINAL",
+   "url": "https://www.lislelibrary.org/sites/default/files/assets/LLD%20Apr%20-%20May%202026%20Connections%20FINAL.pdf",
+   "host": "www.lislelibrary.org",
+   "found_via": "Illinois public library district program guide spring 2026 pdf",
+   "date_hint": "Apr-May 2026"
+  }
+ ],
+ "practice": [
+  {
+   "id": "P01",
+   "body_name": "McKenzie County",
+   "body_type": "county government",
+   "place": "McKenzie County, ND",
+   "doc_kind": "agenda or minutes",
+   "title": "OFFICIAL PROCEEDINGS OF THE BOARD OF COUNTY COMMISSIONERS",
+   "url": "https://storage.googleapis.com/proudcity/mckenziecountynd/2025/12/ca90c72d-01-january-2026-minutes.pdf",
+   "host": "storage.googleapis.com",
+   "found_via": "county OR city meeting minutes 2026 pdf storage.googleapis.com",
+   "date_hint": "2026-01"
+  },
+  {
+   "id": "P02",
+   "body_name": "Waynesboro Area School District",
+   "body_type": "public school district",
+   "place": "Waynesboro, PA",
+   "doc_kind": "number tables",
+   "title": "WAYNESBORO AREA SCHOOL DISTRICT 2025-26 BUDGET UPDATE",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/979/WASDPA/5418834/WASD_2025-26_Budget_Information.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "school district budget 2025-26 core-docs.s3.amazonaws.com pdf",
+   "date_hint": "2025-26"
+  },
+  {
+   "id": "P03",
+   "body_name": "Mendon-Upton Regional School District",
+   "body_type": "public school district",
+   "place": "Mendon/Upton, MA",
+   "doc_kind": "form or application",
+   "title": "Mendon-Upton Regional School District 2025 (Before School Registration Form)",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/937/Mendon_Upton_Regional_School_District/5266710/Before_School_Registration_Form_2025-2026.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "school district enrollment registration form 2026 pdf",
+   "date_hint": "2025-26"
+  },
+  {
+   "id": "P04",
+   "body_name": "Perry Central School District",
+   "body_type": "public school district",
+   "place": "Perry, NY",
+   "doc_kind": "illustrated newsletter",
+   "title": "PERRY CENTRAL SCHOOL DISTRICT (2025-26 Budget Newsletter)",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/3031/PCSD/5567477/2025-26_Budget_Newsletter.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "school district budget 2025-26 core-docs.s3.amazonaws.com pdf",
+   "date_hint": "2025-26"
+  },
+  {
+   "id": "P05",
+   "body_name": "Clovis Municipal Schools",
+   "body_type": "public school district",
+   "place": "Clovis, NM",
+   "doc_kind": "signed resolution (scan not verified)",
+   "title": "STATE OF NEW MEXICO ) )ss COUNTY OF CURRY (Maintain Tax Levy Resolution, Clovis Schools 2025)",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/3492/CMSD/5797785/016_-_Maintain_Tax_Levy_Resolution__Clovis_Schools_2025___W5357441x7A92D___2_.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "certificate of tax levy 2025 signed president clerk school district scanned",
+   "date_hint": "2025"
+  },
+  {
+   "id": "P06",
+   "body_name": "Sullivan School District #300",
+   "body_type": "public school district",
+   "place": "Sullivan, IL",
+   "doc_kind": "handbook",
+   "title": "THINKING OF STUDENTS FIRST SULLIVAN SCHOOL DISTRICT #300 2025-2026",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/212/District/2261554/25-26_Student_Handbook.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "school district newsletter 2026 photos pdf",
+   "date_hint": "2025-26"
+  },
+  {
+   "id": "P07",
+   "body_name": "Jackson Township (Cambria County)",
+   "body_type": "library district / township / special district",
+   "place": "Jackson Township, PA",
+   "doc_kind": "ordinance",
+   "title": "TOWNSHIP OF JACKSON, CAMBRIA COUNTY, PENNSYLVANIA ORDINANCE NO. __________",
+   "url": "https://storage.googleapis.com/juniper-media-library/519/2026/01/Ordinance-143.pdf",
+   "host": "storage.googleapis.com",
+   "found_via": "signed intergovernmental agreement OR ordinance \"signed\" scanned 2025 city county pdf",
+   "date_hint": "2026"
+  }
+ ],
+ "notes": [
+  "No PDF was opened; titles, dates, document kind and page length are judged from search titles and URLs only.",
+  "date_hint is partly inferred from the URL or upload folder.",
+  "T02 is one section of a proposed budget. T14 is a tentative budget and appropriation ordinance used as the number-table document.",
+  "T08 and T16 are resolutions; signatures not verified.",
+  "T19 looks like a state EPA permit form reposted by the authority; aimed at builders/engineers more than residents. Elburn fire burn permit (see skipped) is an undated alternative.",
+  "Cells 3A-3D and 5C needed extra searches: first results were BoardBook ID links, state (ISBE) documents, or nothing fitting.",
+  "Geography leans toward northern Illinois.",
+  "P05 scanned status unverified (guessed from title). P07 title shows a blank ordinance number, so it may be an unsigned draft. Practice set therefore has no confirmed scanned document.",
+  "P06 handbook may be long."
+ ],
+ "skipped": [
+  {
+   "url": "https://cms2.revize.com/revize/arlington/Departments/Finance/Budgets%20%26%20Financial%20Reports/Annual%20Budget%20%26%20Budget/2026%20Budget/2026%20Adopted%20Budget.pdf?t=202601141027290",
+   "reason": "1B: full annual budget (book length)"
+  },
+  {
+   "url": "https://www.lemont.il.us/home/showpublisheddocument/5007/639100425506330000",
+   "reason": "1B: URL/title do not show it is a PDF"
+  },
+  {
+   "url": "https://www.itasca.com/DocumentCenter/View/15946/Budget-FY-25-26",
+   "reason": "1B: full budget"
+  },
+  {
+   "url": "https://cms5.revize.com/revize/burrridge/document%20center/fy2026%20proposed%20budget%20village%20of%20burr%20ridge%20for%20website.pdf",
+   "reason": "1B: full proposed budget"
+  },
+  {
+   "url": "https://cms2.revize.com/revize/arlington/Departments/Finance/Budgets%20&%20Financial%20Reports/2027%20Proposed%20Budget.pdf?t=202611021441390",
+   "reason": "1B: full budget"
+  },
+  {
+   "url": "https://www.bolingbrook.gov/uploads/dm/6909/Village_Fee_Schedule_Rev._41426",
+   "reason": "1B: no .pdf in URL; could not tell it is a PDF"
+  },
+  {
+   "url": "https://romeoville.org/DocumentCenter/View/15272/FY-2025-2026-Final-Budget",
+   "reason": "1B: full budget"
+  },
+  {
+   "url": "https://westchester-il.gov/static/documents/finance/FY2026/Fiscal-Year-2026-Annual-Budget.pdf",
+   "reason": "1B: full budget"
+  },
+  {
+   "url": "https://www.westchester-il.gov/newsletter/pdf/78",
+   "reason": "1D: URL has no .pdf extension"
+  },
+  {
+   "url": "https://tazewell-il.gov/wp-content/uploads/2026/04/2025-Tax-Computation-Reports-for-Website.pdf",
+   "reason": "2B: county-wide tax computation reports, likely book length (judged from title)"
+  },
+  {
+   "url": "https://manuals.boardbook.org/Documents/DownloadPDF/2d7f0941-1ba7-4231-b08f-99617ec96030?org=1758",
+   "reason": "3A-3D: BoardBook results carry only IDs as titles; district and document could not be identified without opening (applies to all BoardBook results and Google Docs exports)"
+  },
+  {
+   "url": "https://nbcusd.schoolboard.net/sites/il.nbcusd.schoolboard.net/files/VII.%20Treasurer%27s%20Report_2.pdf",
+   "reason": "3B: no year shown"
+  },
+  {
+   "url": "https://irp.cdn-website.com/6aa064ea/files/uploaded/Medication+Auth.+Form+2026-27-5676104f.pdf",
+   "reason": "3C: appears to belong to a private school (Forest Bluff)"
+  },
+  {
+   "url": "https://metcalf.illinoisstate.edu/downloads/parents/Medication%20Authorization%20Form%20-%202026.pdf",
+   "reason": "3C: university lab school, not a local public body"
+  },
+  {
+   "url": "https://ahml.info/sites/default/files/2025-12/December%202025%20Highlights.pdf",
+   "reason": "5D: Arlington Heights Memorial Library is a village library, not a district"
+  },
+  {
+   "url": "https://jolietlibrary.org/wp-content/uploads/January.April-2026.pdf",
+   "reason": "5D: city library, not a library district"
+  },
+  {
+   "url": "https://www.toi.org/Resources/cdb17ab6-40d7-4a54-983f-69c15ee86680/2025-2026 Township Budget and Levy (PDF).pdf",
+   "reason": "5B: Township Officials of Illinois is an association, not a public body"
+  },
+  {
+   "url": "https://www.elburnfire.gov/content/villageburnpermit/file/Village_of_Elburn_Permit-Open-Burning.pdf",
+   "reason": "5C: no 2025/2026 date shown"
+  }
+ ]
+}

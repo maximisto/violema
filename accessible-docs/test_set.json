@@ -1,0 +1,328 @@
+{
+ "test": [
+  {
+   "id": "R01",
+   "cell": "1A",
+   "substituted": false,
+   "body_name": "Village of Northbrook",
+   "body_type": "municipality",
+   "place": "Northbrook",
+   "doc_kind": "A: agenda",
+   "title": "1. ROLL CALL 2. MINUTES APPROVAL A. Minutes for Approval - January 26, 2026 3.",
+   "url": "https://granicus_production_attachments.s3.amazonaws.com/northbrook-il/44f109b0472335c88318f2e3322763dc0.pdf",
+   "host": "granicus_production_attachments.s3.amazonaws.com",
+   "found_via": "search: Northbrook OR Lemont village board agenda 2026 granicus_production_attachments",
+   "date_hint": "approves minutes of January 26, 2026"
+  },
+  {
+   "id": "R02",
+   "cell": "1B",
+   "substituted": false,
+   "body_name": "City of West Frankfort",
+   "body_type": "municipality",
+   "place": "West Frankfort",
+   "doc_kind": "B: budget",
+   "title": "Finalized: June 24, 2025 *01-00-411 PROPERTY TAXES 693,000.00",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4697/CWF/5828511/FYE26_Budget.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: Village of Forsyth Illinois minutes 2026 treasurer report budget",
+   "date_hint": "finalized June 24, 2025; FYE26"
+  },
+  {
+   "id": "R03",
+   "cell": "1C",
+   "substituted": false,
+   "body_name": "Village of Hanna City",
+   "body_type": "municipality",
+   "place": "Hanna City",
+   "doc_kind": "C: application form",
+   "title": "Figure 1. Village of Hanna City, Illinois, Business Development District. (2026_Commercial_Fillable.pdf)",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4116/VOHCD/5073681/2026_Commercial_Fillable.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: Village Illinois building permit application 2026 core-docs village of",
+   "date_hint": "2026 in file name"
+  },
+  {
+   "id": "R04",
+   "cell": "1D",
+   "substituted": false,
+   "body_name": "City of Effingham",
+   "body_type": "municipality",
+   "place": "Effingham",
+   "doc_kind": "D: ordinance",
+   "title": "Ordinance No. 042-2026 An Ordinance Amending Appendix B of the City of Effingham",
+   "url": "https://storage.googleapis.com/proudcity/effinghamil/2026/10/new-site-plan-requirements-o-042-2026-zoning-ordinance-text-amendment-5b943bf3.pdf",
+   "host": "storage.googleapis.com",
+   "found_via": "search: Illinois city permit application proudcity",
+   "date_hint": "2026"
+  },
+  {
+   "id": "R05",
+   "cell": "2A",
+   "substituted": false,
+   "body_name": "Clark County",
+   "body_type": "county government",
+   "place": "Clark County",
+   "doc_kind": "A: agenda",
+   "title": "Board of Clark County, IL 501 Archer Avenue, County Board Room",
+   "url": "https://evogov.s3.us-west-2.amazonaws.com/meetings/155/agendas/11efce1d646c4de8850aa67af63db2ce.pdf",
+   "host": "evogov.s3.us-west-2.amazonaws.com",
+   "found_via": "search: Clark County Illinois county board agenda minutes 2026",
+   "date_hint": "UNCONFIRMED: no date shown; the file ID looks time-based and suggests late 2024 or early 2025"
+  },
+  {
+   "id": "R06",
+   "cell": "2B",
+   "substituted": true,
+   "body_name": "Ashton-Franklin Center CUSD 275",
+   "body_type": "public school district",
+   "place": "Ashton / Franklin Grove",
+   "doc_kind": "B: annual statement of affairs",
+   "title": "ASA 2023 Page 1 of 5 (file AFC_ASA_FY_25.pdf)",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/1827/AFC/6143277/AFC_ASA_FY_25.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: Regional Office of Education OR county Illinois annual report 2025 county government amazonaws",
+   "date_hint": "FY25 in file name"
+  },
+  {
+   "id": "R07",
+   "cell": "2C",
+   "substituted": true,
+   "body_name": "Village of Mahomet",
+   "body_type": "municipality",
+   "place": "Mahomet",
+   "doc_kind": "C: permit application",
+   "title": "Village of Mahomet Building Permit Application Form Solar Power Installation",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4603/vom/5202997/Solar_Power_ApplicationFillable2_updated_01162025.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: Village of Mahomet Illinois application permit form 2025",
+   "date_hint": "updated 01/16/2025 in file name"
+  },
+  {
+   "id": "R08",
+   "cell": "2D",
+   "substituted": true,
+   "body_name": "Salt Creek School District 48",
+   "body_type": "public school district",
+   "place": "Villa Park",
+   "doc_kind": "D: newsletter",
+   "title": "A NEWSLETTER FOR THE COMMUNITY OF SALT CREEK SCHOOL DISTRICT 48 - SPRING 2025",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/618/Salt_Creek_School_District_48/5609283/D48_Spring_25_Newsletter_Final__2_.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: Illinois CUSD community newsletter 2025 superintendent",
+   "date_hint": "Spring 2025"
+  },
+  {
+   "id": "R09",
+   "cell": "3A",
+   "substituted": false,
+   "body_name": "Panhandle Community Unit School District No. 2",
+   "body_type": "public school district",
+   "place": "Raymond area",
+   "doc_kind": "A: agenda",
+   "title": "PANHANDLE COMMUNITY UNIT SCHOOL DISTRICT NO. 2 AGENDA January Meeting",
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/1559094/1945da3a-6a61-11ec-856d-0ea78a524d15/3061696/8268bca0-f61a-11f0-a228-024f96481823/file/2026-01-26%20Regular%20Agenda.pdf",
+   "host": "campussuite-storage.s3.amazonaws.com",
+   "found_via": "search: Illinois school district board meeting agenda 2026",
+   "date_hint": "2026-01-26 in file name"
+  },
+  {
+   "id": "R10",
+   "cell": "3B",
+   "substituted": false,
+   "body_name": "Community Unit School District 201",
+   "body_type": "public school district",
+   "place": "Westmont",
+   "doc_kind": "B: budget form",
+   "title": "District Type: x School District Joint Agreement Accounting Basis: (FY26-SD50-36-JA50-39 budget form)",
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/1559035/9336619c-b4c4-11ea-a777-12fb497ae681/3057324/8fbd16f8-eb34-11f0-866a-0246e321c401/file/FY26-SD50-36-JA50-39%20(2).pdf",
+   "host": "campussuite-storage.s3.amazonaws.com",
+   "found_via": "search: Illinois county 2026 budget pdf",
+   "date_hint": "FY26; body name inferred from the CUSD 201 handbook in the same storage folder 1559035"
+  },
+  {
+   "id": "R11",
+   "cell": "3C",
+   "substituted": false,
+   "body_name": "Downers Grove Grade School District 58",
+   "body_type": "public school district",
+   "place": "Downers Grove",
+   "doc_kind": "C: fee waiver application",
+   "title": "DOWNERS GROVE GRADE SCHOOL DISTRICT #58 Downers Grove, Illinois (2025-2026 Fee Waiver Application)",
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/1559029/da50a146-938b-11ea-9ce3-0abf9590ab1b/2987246/c30920c2-6d50-11f0-b54c-0affea04400d/file/2025-2026%20Fee%20Waiver%20Application_English.pdf",
+   "host": "campussuite-storage.s3.amazonaws.com",
+   "found_via": "search: school fee waiver application 2025-2026 Illinois school district form",
+   "date_hint": "2025-2026"
+  },
+  {
+   "id": "R12",
+   "cell": "3D",
+   "substituted": false,
+   "body_name": "Forest Park School District 91",
+   "body_type": "public school district",
+   "place": "Forest Park",
+   "doc_kind": "D: strategic plan",
+   "title": "Life-long Learning and Global Citizenship for Every Individual Student (D91 Forest Park 2026 Strategic Plan)",
+   "url": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/2803/FPSD91/2938808/D91_Forest_Park_2026_Strategic_Plan.pdf",
+   "host": "core-docs.s3.amazonaws.com",
+   "found_via": "search: Illinois park district program guide 2026 brochure",
+   "date_hint": "2026 in file name"
+  },
+  {
+   "id": "R13",
+   "cell": "4A",
+   "substituted": false,
+   "body_name": "Community Park District of La Grange Park",
+   "body_type": "park district",
+   "place": "La Grange Park",
+   "doc_kind": "A: minutes",
+   "title": "MEETING MINUTES - November 9 2026.pdf",
+   "url": "https://s3.amazonaws.com/dl.onlineparkdistrict.com/documents/cc6419b7-f0c4-4a43-9642-624c5cbc4d9e",
+   "host": "s3.amazonaws.com",
+   "found_via": "https://www.communityparkdistrict.org/about/governance/meeting-minutes",
+   "date_hint": "2026-11-09 in link text"
+  },
+  {
+   "id": "R14",
+   "cell": "4B",
+   "substituted": false,
+   "body_name": "Park District of La Grange",
+   "body_type": "park district",
+   "place": "La Grange",
+   "doc_kind": "B: budget",
+   "title": "FY26-27 Combined Budget.pdf",
+   "url": "https://s3.amazonaws.com/dl.onlineparkdistrict.com/documents/1e6dbeb2-8974-4a4e-8727-8fc589719811",
+   "host": "s3.amazonaws.com",
+   "found_via": "https://pdlg.org/about-us/meetings-minutes-agendas-monthly-board-packets",
+   "date_hint": "FY2026-2027"
+  },
+  {
+   "id": "R15",
+   "cell": "4C",
+   "substituted": true,
+   "body_name": "City of Pittsfield",
+   "body_type": "municipality",
+   "place": "Pittsfield",
+   "doc_kind": "C: business registration application",
+   "title": "Business Registration Application",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/3374/Pittsfield/5070382/Business_Registration_Application.pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: Village of Illinois solicitor permit OR garage sale OR business registration application 2026",
+   "date_hint": "UNCONFIRMED: no date shown; upload number falls around the turn of 2025"
+  },
+  {
+   "id": "R16",
+   "cell": "4D",
+   "substituted": true,
+   "body_name": "Washington Community High School District 308",
+   "body_type": "public school district",
+   "place": "Washington",
+   "doc_kind": "D: program flyer",
+   "title": "2026-2027 CNA Program Flyer",
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/2442/wacohi/6166094/2026-2027_CNA_Program_Flyer(2).pdf",
+   "host": "core-docs.s3.us-east-1.amazonaws.com",
+   "found_via": "search: City of West Peoria OR Village of Cortland OR City of Carlinville Illinois application 2025 core-docs",
+   "date_hint": "2026-2027; district name inferred from the 'wacohi' folder"
+  },
+  {
+   "id": "R17",
+   "cell": "5A",
+   "substituted": true,
+   "body_name": "Village of Schaumburg",
+   "body_type": "municipality",
+   "place": "Schaumburg",
+   "doc_kind": "A: agenda",
+   "title": "AGENDA Village Board Tuesday, May 26, 2026 7:00 PM Temporary Village Hall",
+   "url": "https://granicus_production_attachments.s3.amazonaws.com/villageofschaumburg/1521c9a595ce342b6e7a49498a6f81790.pdf",
+   "host": "granicus_production_attachments.s3.amazonaws.com",
+   "found_via": "search: Illinois ordinance OR resolution OR intergovernmental agreement 2026 Lemont OR Oswego OR Schaumburg signed",
+   "date_hint": "2026-05-26 in title"
+  },
+  {
+   "id": "R18",
+   "cell": "5B",
+   "substituted": true,
+   "body_name": "River Trails School District 26",
+   "body_type": "public school district",
+   "place": "Mount Prospect",
+   "doc_kind": "B: fee schedule",
+   "title": "River Trails School District 26 Mt. Prospect, Illinois 2026/27 STUDENT FEES",
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/1559067/83c4d42a-a378-11eb-a01f-0225ce001533/3050678/f4d95fb4-d6c2-11f0-86e7-0afffe4b8a69/file/2026-27%20Student%20Fees%20-%20Eng_Span%20(2).pdf",
+   "host": "campussuite-storage.s3.amazonaws.com",
+   "found_via": "search: Illinois school district 2026-27 kindergarten registration form OR free lunch application CUSD Illinois 2026",
+   "date_hint": "2026-27"
+  },
+  {
+   "id": "R19",
+   "cell": "5C",
+   "substituted": false,
+   "body_name": "Ela Township",
+   "body_type": "township",
+   "place": "Lake Zurich",
+   "doc_kind": "C: camp registration form",
+   "title": "2025 Summer Camp Camper Registration",
+   "url": "https://storage.googleapis.com/proudcity/elatownshipil/2025/01/2025-Summer-Camp-Camper-Registration.pdf",
+   "host": "storage.googleapis.com",
+   "found_via": "search: Illinois township OR village application 2026 proudcity ... elatownshipil OR effinghamil",
+   "date_hint": "2025"
+  },
+  {
+   "id": "R20",
+   "cell": "5D",
+   "substituted": true,
+   "body_name": "Schiller Park School District 81",
+   "body_type": "public school district",
+   "place": "Schiller Park",
+   "doc_kind": "D: newsletter",
+   "title": "Dear SD81 Learning Community, (SD81engage newsletter Winter25)",
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/1076355/080c0272-3603-11e7-8116-124f7febbf4a/2917399/428fb23a-ef01-11ef-935d-0a58a9feac02/file/SD81engage%20newsletter_Winter25.pdf",
+   "host": "campussuite-storage.s3.amazonaws.com",
+   "found_via": "search: Illinois CUSD community newsletter 2025 superintendent",
+   "date_hint": "Winter 2025"
+  }
+ ],
+ "notes": [
+  "No PDF was downloaded or opened; dates and state come from titles, file names, listing pages and related search results.",
+  "2A date is not confirmed; 4C date is not confirmed.",
+  "Ela Township newsletters and bid tabulation were also seen; only one Ela document used.",
+  "9 school districts, at the stated maximum."
+ ],
+ "skipped": [
+  {
+   "url": "https://s3.amazonaws.com/ipublishmedia.marketplace.mcclatchy/AdvertImages/notices/IPL0258380/BLV_AP35823_CAHOKIA_FIRE_0729_25_CLASS_3X15.pdf",
+   "reason": "posted by a news publisher, not the body"
+  },
+  {
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/1559112/d1453a26-a16c-11ec-8992-0e7b92588e9b/3112156/bc426dda-66a5-11f1-886a-0a58a9feac02/file/Board%20Packet%206-15-26.pdf",
+   "reason": "board packet"
+  },
+  {
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5126/VOF/6099114/External_Meeting_Packet.pdf",
+   "reason": "meeting packet"
+  },
+  {
+   "url": "https://storage.googleapis.com/proudcity/effinghamil/2026/03/ab25c19d-effingham-2050-comprehensive-plan-compressed-final-r.pdf",
+   "reason": "book-length plan"
+  },
+  {
+   "url": "https://evogov.s3.us-west-2.amazonaws.com/meetings/208/agendas/36827.pdf",
+   "reason": "Crescent Fire Protection District appears to be the California body, not Illinois"
+  },
+  {
+   "url": "https://storage.googleapis.com/juniper-media-library/65/2025/09/2025%20Adopted%20Budget.pdf",
+   "reason": "Hillsboro may be the Wisconsin city, not Illinois"
+  },
+  {
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/334389/Oakwood_CUSD_76_Full_Registration_Packet.pdf",
+   "reason": "packet"
+  },
+  {
+   "url": "https://campussuite-storage.s3.amazonaws.com/prod/15657/1240bd87-2879-11e6-b537-22000bd8490f/3122860/91260dfc-8142-11f1-b374-0e2a56ebe2f7/file/Free%20Lunch%20Letter%20%20Application%202627.pdf",
+   "reason": "folder may belong to excluded Maine Township HSD 207"
+  },
+  {
+   "url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/5126/VOF/4872107/Village_of_Forsyth_New_Resident_Packet.pdf",
+   "reason": "packet in title and date likely 2024"
+  }
+ ]
+}
