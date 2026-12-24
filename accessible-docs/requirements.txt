@@ -7,3 +7,10 @@ fonttools
 ocrmypdf
 numpy
 pyyaml
+
+# Round two (webcopy/): also needs Tesseract 5 (apt-get install tesseract-ocr), Node with Playwright and Chromium,
+# and axe-core (npm install in webcopy/).
+html5lib
+beautifulsoup4
+lxml
+pillow
