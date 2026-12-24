@@ -1,0 +1,8 @@
+{
+  "name": "webcopy-checks",
+  "private": true,
+  "description": "axe-core for the machine checks of the web copy. Playwright and Chromium are expected to be installed already.",
+  "dependencies": {
+    "axe-core": "4.14.1"
+  }
+}

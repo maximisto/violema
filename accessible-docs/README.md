@@ -30,3 +30,23 @@ Python 3.11 or later with `requirements.txt`, Java 11 or later, Tesseract, veraP
 ## What is not ours
 
 The tagging engine and most repairs to its output are open source and free to anyone. This folder adds the font repair, the picture step, the table repairs, the checks and the test.
+
+## Round two: an accessible web copy (`webcopy/`)
+
+Round one's converter missed its mark (`RESULTS.md`). Round two tries a different design once: a vision model reads each page of the PDF and writes an accessible HTML copy to sit beside it. The frozen rules are in `PROTOCOL2.md`.
+
+```bash
+pip install -r requirements.txt          # also: apt-get install tesseract-ocr, and npm install in webcopy/
+cd webcopy
+python run2.py fetch    ../reserve_and_practice_sets.json SRC
+python run2.py prep     ../reserve_and_practice_sets.json SRC WORK    # writes WORK/calls.json: the writer calls
+# one agent per call follows ../prompts/writer.md
+python run2.py assemble ../reserve_and_practice_sets.json WORK        # writes WORK/proof_calls.json
+# one agent per call follows ../prompts/proofreader.md
+python run2.py assemble ../reserve_and_practice_sets.json WORK
+python run2.py kits     ../reserve_and_practice_sets.json WORK BLIND
+# one agent per file follows ../prompts/reader.md on BLIND/<id>
+python run2.py score    ../reserve_and_practice_sets.json WORK BLIND
+```
+
+For one file: `python prep.py SOURCE.pdf WORK`, then the writer, then `python assemble.py WORK` and `python check.py WORK`. The copy is `WORK/copy/index.html`.
