@@ -15,6 +15,7 @@ import { escapeHTML as e } from './render.mjs';
 import { ZERO_BABIES } from '../data/films.mjs';
 import { packetRevision } from '../data/corpora.mjs';
 import { plates, readings } from './plates.mjs';
+import { clinicalQuestions } from './psychdoc.mjs';
 
 const link=(url,text)=>`<a href="${e(url)}">${e(text)} ↗</a>`;
 const patientReport=plates.health.points[1][5];
@@ -246,7 +247,8 @@ function recordPage(c,field,map,all) {
     <section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
       <h2>${note?'What the archive said':'What the record says'}</h2>
       ${revisions[c.id]?`<p class="revision">December 4 revision · ${e(revisions[c.id])}</p>`:''}
-      <p>${e(c.text)}</p><details><summary>Scope and limitations</summary><p>${e(c.basis)}</p>${link(c.href||c.path,'Read full context')}</details>
+      <p>${e(c.text)}</p><details><summary>Scope and limitations</summary><p>${e(c.basis)}</p>${link(c.href||c.path,'Read full context')}</details>${clinicalQuestions[c.id]?`
+      <p>For clinicians: change the patients, dose, comparison or visit, and see which trial tested it. ${link(clinicalQuestions[c.id],'Ask this as a clinical question on PsychDoc.AI')}</p>`:''}
     </section>
     ${interpretations(c,q,flagship&&plate.context)}
     ${forecasts(q)}
