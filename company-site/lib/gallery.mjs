@@ -5,6 +5,7 @@ import { quantumRace } from './quantum.mjs';
 import { spineViewer } from './spines.mjs';
 import { mozartScene } from './mozart.mjs';
 import { studyVisits } from './study-visits.mjs';
+import { which26 } from './which-26.mjs';
 import { shell } from './pages.mjs';
 import { libraryIndex, recordMetadata } from './library.mjs';
 import { catalog } from './atlas.mjs';
@@ -220,6 +221,7 @@ function recordPage(c,field,map,all) {
   const spines=c.id==='c-mouse-spines-persist';
   const mozart=c.id==='music-transfer';
   const visits=c.id==='c-psiconnect'?studyVisits():'';
+  const goodwin=c.id==='c-trd-single-dose';
   const meta=recordMetadata(c,note?.summary||intro,references);
   const noteDate=note&&new Date(note.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const related=new Map();
@@ -241,9 +243,9 @@ function recordPage(c,field,map,all) {
         ${note?'<a href="#sources"><span>Compare </span>papers ↓</a>':c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
       </div>
     </div>
-    ${desk?press():quantum?quantumRace():spines?spineViewer():mozart?mozartScene():visits}<nav class="jump" aria-label="On this record">${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
+    ${desk?press():quantum?quantumRace():spines?spineViewer():mozart?mozartScene():visits}<nav class="jump" aria-label="On this record">${goodwin?'<a class="count-jump" href="#which-26">Which 26? ↓</a>':''}${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
     ${timeline(eventsFor(c,sources,map))}
-    <section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
+    ${goodwin?which26()+'\n    ':''}<section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
       <h2>${note?'What the archive said':'What the record says'}</h2>
       ${revisions[c.id]?`<p class="revision">December 4 revision · ${e(revisions[c.id])}</p>`:''}
       <p>${e(c.text)}</p><details><summary>Scope and limitations</summary><p>${e(c.basis)}</p>${link(c.href||c.path,'Read full context')}</details>

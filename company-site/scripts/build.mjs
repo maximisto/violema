@@ -99,6 +99,8 @@ for (const [source, destination] of [
   ['browser/gallery.css', 'company-assets/gallery.css'],
   ['browser/study-visits.css', 'company-assets/study-visits.css'],
   ['browser/study-visits.mjs', 'company-assets/browser/study-visits.mjs'],
+  ['browser/which-26.css', 'company-assets/which-26.css'],
+  ['browser/which-26.mjs', 'company-assets/browser/which-26.mjs'],
   ['browser/portrait.mjs', 'company-assets/browser/portrait.mjs'],
   ['browser/observatory.mjs', 'company-assets/browser/observatory.mjs'],
   ['lib/storm.mjs', 'company-assets/browser/storm.mjs'],
@@ -171,6 +173,7 @@ await copyFile(join(assets, 'violema-social-hero.jpg'), join(dist, 'company-asse
 await copyFile(join(assets, 'max-markovtsev.jpg'), join(dist, 'company-assets/max-markovtsev.jpg'));
 // Film 01: posters and share card from assets/films/, captions from data/films.mjs, media from the pinned folder.
 await cp(join(assets, 'spines'), join(dist, 'company-assets/spines'), { recursive: true });
+await cp(join(assets, 'which-26'), join(dist, 'company-assets/which-26'), { recursive: true });
 await cp(join(assets, 'mozart'), join(dist, 'company-assets/mozart'), { recursive: true });
 const filmDir = join(dist, filmAssetBase(ZERO_BABIES).slice(1));
 await mkdir(filmDir, { recursive: true });

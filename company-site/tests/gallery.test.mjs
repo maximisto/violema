@@ -170,3 +170,37 @@ test('PsiConnect separates the two publications, the dated note and the future t
   assert.ok(html.includes('href="'+related+'"'));
   assert.ok((await page(related)).includes('href="'+recordURL('c-psiconnect')+'"'));
 });
+
+test('COMP001 keeps each outcome, time window and source together without scripts',async()=>{
+  const html=await page(recordURL('c-trd-single-dose'));
+  const block=html.split('id="which-26"')[1].split('</section>')[0];
+  assert.match(html,/href="#which-26"[\s\S]*id="timeline"[\s\S]*id="which-26"[\s\S]*What the record says/);
+  for(const [id,high,low,locator,estimate] of [
+    ['visit',26,13,'nejmoa2206443_appendix.pdf','1.0–5.0 · P = 0.052'],
+    ['sustained',16,8,'NEJMoa2206443#page=7','0.9–5.4'],
+    ['later',26,16,'NEJMoa2206443#page=5','Descriptive counts'],
+    ['total',30,30,'20230121.pdf#page=37','Descriptive counts']
+  ]){
+    const row=block.split('data-case="'+id+'"')[1].split('</tr>')[0];
+    assert.ok(block.includes('id="which-26-'+id+'" data-case="'+id+'"'));
+    assert.ok(row.includes('data-doi="'+(id==='total'?'10.1016/j.jad.2023.01.108':'10.1056/NEJMoa2206443')+'"'));
+    assert.ok(row.includes('<td>'+high+'/79</td><td>'+low+'/79</td>'));
+    assert.ok(row.includes(locator) && row.includes(estimate));
+  }
+  assert.match(block,/SYPRES comparator differs/);
+  assert.match(block,/data-cite aria-haspopup="dialog"/);
+  assert.match(block,/data-copy="citation"[\s\S]*data-copy="view"/);
+  assert.match(block,/SAP_001.pdf#page=73[\s\S]*SAP_001.pdf#page=75/);
+  assert.doesNotMatch(await page('/'),/which-26/);
+});
+
+test('COMP001 ships both scales and the control to compare the two 26s',async()=>{
+  const html=await page(recordURL('c-trd-single-dose'));
+  assert.equal(html.match(/class="count-track" aria-hidden="true"/g)?.length,2);
+  assert.match(html,/data-swap>[\s\S]*Show the other 26/);
+  for(const name of ['rest','light']){
+    const path='assets/which-26/'+name+'.webp';
+    const rendered=await readFile(new URL('../dist/company-'+path,import.meta.url));
+    assert.deepEqual(rendered,await readFile(new URL('../'+path,import.meta.url)));
+  }
+});

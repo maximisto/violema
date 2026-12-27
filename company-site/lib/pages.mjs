@@ -81,6 +81,7 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     ...(route === recordURL('c-mouse-spines-persist') ? ['<link rel="stylesheet" href="/company-assets/spines.css">'] : []),
     ...(route === recordURL('music-transfer') ? ['<link rel="stylesheet" href="/company-assets/mozart.css">'] : []),
     ...(route === recordURL('c-psiconnect') ? ['<link rel="stylesheet" href="/company-assets/study-visits.css">'] : []),
+    ...(route === recordURL('c-trd-single-dose') ? ['<link rel="stylesheet" href="/company-assets/which-26.css">'] : []),
     ...(route === '/method/' ? ['<link rel="stylesheet" href="/company-assets/diagrams.css">'] : []),
     ...(route.startsWith('/records/') || route.startsWith('/fields/') || route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/records.css">'] : []),
     ...(route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/films.css">'] : []),
