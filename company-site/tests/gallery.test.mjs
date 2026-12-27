@@ -6,6 +6,7 @@ import { PAGES, recordURL } from '../lib/routes.mjs';
 import { plates } from '../lib/plates.mjs';
 import { evidenceMap } from '../lib/pages.mjs';
 import { escapeHTML } from '../lib/render.mjs';
+import { clinicalQuestions } from '../lib/psychdoc.mjs';
 
 const page=async route=>{
   const item=PAGES.find(p=>p.route===route);
@@ -40,6 +41,16 @@ test('every record links the correct lab and journal and shows review status',as
     assert.equal(milestones.length,html.match(/data-use-event/g).length);
     const events=evidenceMap.events.filter(ev=>ev.subject.kind==='claim'&&ev.subject.id===claim);
     assert.equal((html.match(/Reconstructed archive/g)||[]).length,events.length,claim);
+  }
+});
+
+test('only the three clinical claims offer the matching question on PsychDoc',async()=>{
+  assert.deepEqual(Object.keys(clinicalQuestions).sort(),['c-clinical-follow-up','c-rct-escitalopram','c-trd-single-dose']);
+  for(const {claim} of forecasts){
+    const html=await page(recordURL(claim));
+    const url=clinicalQuestions[claim];
+    assert.equal(html.includes('psychdoc.ai/questions/'),!!url,claim);
+    if(url)assert.ok(html.includes('href="'+escapeHTML(url)+'"'),claim);
   }
 });
 
