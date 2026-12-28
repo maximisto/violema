@@ -1,6 +1,7 @@
 import { editions, raceURL, trialURL } from './editions.mjs';
 import { introduction, presenterLink, heroGuide } from './meet.mjs';
 import { observatory } from './observatory.mjs';
+import { twoClasses } from './challenge.mjs';
 import { experiments } from './experiments.mjs';
 import { atlas } from './atlas.mjs';
 import { briefingForm } from './briefing.mjs';
@@ -137,6 +138,7 @@ export function homeExperience({ corpora, hero, map, mapData }) {
       <a href="#example"><span class="case-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 8Q12 8 14 14T23 20M5 20Q12 20 14 14T23 8" stroke="currentColor"/><circle cx="5" cy="8" r="2" fill="#e4c4ff"/><circle cx="5" cy="20" r="2" fill="#ffba7e"/><circle cx="14" cy="14" r="2.5" fill="white"/><circle cx="23" cy="8" r="2" fill="#ffba7e"/><circle cx="23" cy="20" r="2" fill="#e4c4ff"/></svg></span>Evidence Lab</a>
       <a href="${raceURL}"><img width="40" height="40" alt="Iron–sulfur cluster" aria-hidden="true" src="/company-assets/plates/computing-small.webp">Quantum race</a>
       <a href="${trialURL}"><img width="40" height="40" alt="A face made of violet beads" aria-hidden="true" src="/company-assets/plates/health-small.webp">Trial outcomes</a>
+      <a class="two-link" href="#challenge"><img width="40" height="40" loading="lazy" alt="Footprint cast" aria-hidden="true" src="/company-assets/bisti-thumb.webp">Two classes</a>
       <details><summary>All sections</summary><div>
         <a href="#interactives">Explore cases</a><a href="#brief">Decision brief</a><a href="#vision">Vision</a>
         <a href="#experiments">Experiments</a><a href="#atlas">Industries</a><a href="#evidence">Evidence</a>
@@ -148,6 +150,7 @@ export function homeExperience({ corpora, hero, map, mapData }) {
     editions(),
     decisionBrief(),
     visionChapter(),
+    twoClasses(),
     experiments(),
     atlas(mapData,corpora),
     `<section class="experience-chapter chapter-evidence" id="evidence" aria-labelledby="evidence-title" data-chapter><div class="wrap"><div class="chapter-grid"><div class="chapter-intro">${chapterLabel('04', 'Evidence in action')}<h2 id="evidence-title">What did the pooled analysis find?</h2><p class="lede">This separate PsychDoc example combines 12 trials. Explore the saved estimate, its sources and its limits.</p><p class="chapter-aside"><a href="/demo/">Compare research packets ${arrow}</a></p><a class="text-link map-jump" href="#evidence-map">Explore the evidence map <span aria-hidden="true">↓</span></a><a class="text-link map-jump skip-map" href="#method">Skip to the method ↓</a></div>${guidedEvidence(corpus)}</div><div class="full-map" id="full-map">${map}</div></div></section>`,

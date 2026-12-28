@@ -5,6 +5,7 @@ import { quantumRace } from './quantum.mjs';
 import { spineViewer } from './spines.mjs';
 import { mozartScene } from './mozart.mjs';
 import { studyVisits } from './study-visits.mjs';
+import { challengeEntry, challengeEditor } from './challenge.mjs';
 import { which26 } from './which-26.mjs';
 import { shell } from './pages.mjs';
 import { libraryIndex, recordMetadata } from './library.mjs';
@@ -241,6 +242,7 @@ function recordPage(c,field,map,all) {
         <div class="actions-row">${desk?'<a class="primary-action" href="#press">Compare outcomes ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':quantum?'<a class="primary-action" href="#race">Run the race ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':spines?'<a class="primary-action" href="#spines">Follow the spines ↓</a><a href="/?claim='+c.id+'#example">Evidence Lab ↗</a>':mozart?'<a class="primary-action" href="#claim">Change the claim ↓</a>':visits?`<a class="primary-action" href="#questions">Change the question ↓</a>
         <a href="/?claim=${c.id}#example"><span>Evidence </span>Lab ↗</a>`:`<a class="primary-action" href="/?claim=${c.id}#example">Test the evidence ↗</a>`}
         ${note?'<a href="#sources"><span>Compare </span>papers ↓</a>':c.id==='music-transfer'?link('/films/zero-babies/','Watch Zero Babies'):link('/?entry='+c.id+'#atlas','Library entry')}</div>
+        ${challengeEntry()}
       </div>
     </div>
     ${desk?press():quantum?quantumRace():spines?spineViewer():mozart?mozartScene():visits}<nav class="jump" aria-label="On this record">${goodwin?'<a class="count-jump" href="#which-26">Which 26? ↓</a>':''}${anchors.map(([id,name])=>`<a href="#${id}">${name==='Interpretations'?'<span class="wide">Interpretations</span><span class="short">Readings</span>':name}</a>`).join('')}</nav>
@@ -248,14 +250,16 @@ function recordPage(c,field,map,all) {
     ${goodwin?which26()+'\n    ':''}<section class="chapter"><p class="folio">${e(c.scope||'PsychDoc archive · '+map.synthesis.updatedAt)}</p>
       <h2>${note?'What the archive said':'What the record says'}</h2>
       ${revisions[c.id]?`<p class="revision">December 4 revision · ${e(revisions[c.id])}</p>`:''}
-      <p>${e(c.text)}</p><details><summary>Scope and limitations</summary><p>${e(c.basis)}</p>${link(c.href||c.path,'Read full context')}</details>
+      <p data-record-claim>${e(c.text)}</p><details><summary>Scope and limitations</summary><p>${e(c.basis)}</p>${link(c.href||c.path,'Read full context')}</details>
     </section>
     ${interpretations(c,q,flagship&&plate.context)}
+    ${challengeEditor(art(c.field), plate.alt)}
     ${forecasts(q)}
     <section class="chapter" id="sources"><p class="folio">Linked library sources</p><h2>${note?e(note.sourcesHeading):'Source trail'}</h2>${note?`<p>${e(note.sourcesIntro)}</p>`:''}
     ${references.map(sourceRow).join('')}
     ${related.size?`<h3>Connected records</h3>${[...related].map(([id,why])=>`<p>${link(recordURL(id),byClaim.get(id).title)} · ${e(why)}</p>`).join('')}`:''}${reading?`\n    <h3>Further reading</h3><p>${link(recordURL(reading.claim),reading.label)}</p>`:''}
     <div class="actions-row">${link('/#brief','Discuss a decision brief')} ${link('/?industry='+c.field+'#atlas','Browse '+field)} <a href="#main">Back to top ↑</a></div>
+    ${challengeEntry(true)}
     </section></div></div>${script}`;
   return shell(recordURL(c.id),meta.title,meta.description,body.replaceAll('—','&mdash;'),meta.options);
 }

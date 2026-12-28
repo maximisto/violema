@@ -29,6 +29,7 @@ export function editions() {
         </a><p>Would you draw the same conclusion from symptom scores and remission rates?</p></div>
       </div>
       <div class="ed-list"><span>More to explore</span>
+        <a href="#challenge">Two classes ↓</a>
         <a href="${recordURL('music-transfer')}#claim">The Mozart effect ↗</a>
         <a href="${recordURL('c-psiconnect')}#questions">PsiConnect ↗</a>
         <a href="${recordURL('c-mouse-spines-persist')}#spines">Follow the spines ↗</a>
