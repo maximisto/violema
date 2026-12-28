@@ -77,7 +77,6 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     ...(['/', '/about/'].includes(route) ? ['<link rel="stylesheet" href="/company-assets/experience.css">'] : []),
     ...(route === '/art/' || route.startsWith('/library/') ? ['<link rel="stylesheet" href="/company-assets/gallery.css">'] : []),
     ...(route === '/' ? ['<link rel="stylesheet" href="/company-assets/observatory.css"><link rel="stylesheet" href="/company-assets/meet.css"><link rel="stylesheet" href="/company-assets/experiments.css"><link rel="stylesheet" href="/company-assets/overlap.css"><link rel="stylesheet" href="/company-assets/alerts.css"><link rel="stylesheet" href="/company-assets/source-check.css"><link rel="stylesheet" href="/company-assets/forecast-time.css">'] : []),
-    ...(route === '/' ? ['<link rel="stylesheet" href="/company-assets/two-classes.css">'] : []),
     ...(route.startsWith('/library/') && route !== '/library/' ? ['<link rel="stylesheet" href="/company-assets/challenge.css">'] : []),
     ...(route === recordURL('fe4s4-protocol') ? ['<link rel="stylesheet" href="/company-assets/quantum.css">'] : []),
     ...(route === recordURL('c-mouse-spines-persist') ? ['<link rel="stylesheet" href="/company-assets/spines.css">'] : []),
@@ -88,6 +87,7 @@ function head(route, title, description, { lab = false, ogType = 'website', card
     ...(route.startsWith('/records/') || route.startsWith('/fields/') || route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/records.css">'] : []),
     ...(route.startsWith('/films/') ? ['<link rel="stylesheet" href="/company-assets/films.css">'] : []),
     ...(['/',FIELD.route,FE4S4_ROUTE].includes(route) ? ['<link rel="stylesheet" href="/company-assets/editions.css">'] : []),
+    ...(route === '/' ? ['<link rel="stylesheet" href="/company-assets/two-classes.css">'] : []),
     ...(route === recordURL(deskID) ? ['<link rel="stylesheet" href="/company-assets/press.css">'] : []),
     ...(lab ? labModules : []).map(href => `<link rel="modulepreload" href="${href}">`),
   ].join('');

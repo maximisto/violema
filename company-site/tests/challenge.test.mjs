@@ -59,6 +59,7 @@ test('invalid events leave the exercise unchanged', () => {
 test('the homepage distinguishes the fictional correction from its source before scripts load', async () => {
   const home = await read('index.html');
   assert.equal(home.match(/id="challenge"/g)?.length, 1);
+  assert.ok(home.indexOf('two-classes.css') > home.indexOf('editions.css'), 'six-link navigation overrides the original grid');
   assert.match(home, /Real measurements, fictional correction/);
   assert.match(home, /href="https:\/\/geoinfo\.nmt\.edu\/[^"]*B122\.pdf#page=34"/);
   assert.match(home, /href="\/library\/c-psiconnect\/#challenge"/);
