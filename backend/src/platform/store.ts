@@ -324,8 +324,9 @@ export function sweepZombieTasks(bootTime: Date) {
       return failed;
     }
     if (runs.some((run) => activeRunStatuses.has(run.status))) return task;
+    // createTaskRun prepends each write, so the first run wins equal timestamps.
     const newest = runs.reduce((left, right) =>
-      Date.parse(right.startedAt) >= Date.parse(left.startedAt) ? right : left,
+      Date.parse(right.startedAt) > Date.parse(left.startedAt) ? right : left,
     );
     const updated: TaskRecord = {
       ...task,

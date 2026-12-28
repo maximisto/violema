@@ -61,7 +61,7 @@ test('sweepOrphanedTaskRuns fails runs stranded in running/retrying from before 
   }
 });
 
-test('sweepZombieTasks closes running tasks whose runs are all terminal — and nothing else', async () => {
+test('sweepZombieTasks closes running tasks whose runs are all terminal — and nothing else', async (t) => {
   const originalCwd = process.cwd();
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'violema-zombie-tasks-'));
   process.chdir(tempDir);
@@ -82,11 +82,24 @@ test('sweepZombieTasks closes running tasks whose runs are all terminal — and 
     };
 
     // The 2026-08-03 zombie shape: task running, run long since succeeded.
+    // Force both attempts into one millisecond. The later write must win the tie.
+    t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 7, 3) });
     const zombie = makeTask('running');
     const zombieOldRun = store.createTaskRun(runInput(zombie.id));
     store.finalizeTaskRun(zombieOldRun.id, { status: 'failed' });
     const zombieNewRun = store.createTaskRun(runInput(zombie.id));
     store.finalizeTaskRun(zombieNewRun.id, { status: 'succeeded' });
+    assert.equal(zombieNewRun.startedAt, zombieOldRun.startedAt);
+
+    // If the clock steps back, a genuinely later start still outranks insertion order.
+    const skewed = makeTask('running');
+    t.mock.timers.tick(1);
+    const latest = store.createTaskRun(runInput(skewed.id));
+    store.finalizeTaskRun(latest.id, { status: 'failed' });
+    t.mock.timers.setTime(Date.parse(zombieNewRun.startedAt));
+    const backdated = store.createTaskRun(runInput(skewed.id));
+    store.finalizeTaskRun(backdated.id, { status: 'succeeded' });
+    assert.ok(backdated.startedAt < latest.startedAt);
 
     // Live work: run still in flight — closing this would race the scheduler.
     const live = makeTask('running');
@@ -104,13 +117,15 @@ test('sweepZombieTasks closes running tasks whose runs are all terminal — and 
     const bootTime = new Date(Date.now() + 5);
     const swept = store.sweepZombieTasks(bootTime);
 
-    assert.deepEqual(swept.map((task) => task.id).sort(), [zombie.id, runless.id].sort(), 'The zombie and the run-less relic are swept.');
+    assert.deepEqual(swept.map((task) => task.id).sort(), [zombie.id, skewed.id, runless.id].sort(), 'Only running tasks with no active runs are swept.');
 
     const tasks = new Map(store.listTasks('workspace_demo').map((task) => [task.id, task]));
     const closed = tasks.get(zombie.id);
     assert.equal(closed?.status, 'completed', 'The NEWEST run outcome wins — succeeded maps to completed.');
     assert.equal(closed?.metadata?.zombieSweptFromRun, zombieNewRun.id, 'The sweep records which run decided the outcome.');
     assert.ok(closed?.metadata?.zombieSweptAt, 'The sweep stamps when it acted.');
+    assert.equal(tasks.get(skewed.id)?.status, 'failed');
+    assert.equal(tasks.get(skewed.id)?.metadata?.zombieSweptFromRun, latest.id);
     assert.equal(tasks.get(live.id)?.status, 'running', 'A task with an in-flight run stays running.');
     const failedRunless = tasks.get(runless.id);
     assert.equal(failedRunless?.status, 'failed', 'A pre-boot running task with no runs fails: no run will ever close it.');
