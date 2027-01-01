@@ -1,0 +1,42 @@
+# Base settings for the pdf_a11y pipeline, the same for every file.
+document:
+  primary_language: en
+  display_doc_title: true
+  declare_pdf_ua: true
+tagging:
+  engine: opendataloader
+  wrap_untagged_as_artifact: true
+  demote_shared_mcid_xobjects: true
+  heuristic:
+    body_min_size: 9.0
+    heading_thresholds: {h1: 20.0, h2: 16.0, h3: 13.0}
+images:
+  strategy: prompt
+  alt_overrides: {}
+  decorative_heuristics:
+    max_decorative_width: 24
+    max_decorative_height: 24
+    entropy_threshold: 0.5
+  vlm: {provider: none}
+contrast:
+  apply_remapping: false
+  min_ratio_normal_text: 4.5
+  min_ratio_large_text: 3.0
+  large_text_threshold_pt: 18.0
+  large_text_bold_threshold_pt: 14.0
+reading_order:
+  algorithm: xy_cut
+  column_gap_threshold: 20
+tables:
+  header_detection: auto
+forms:
+  label_strategy: nearby_text
+language_detection:
+  enabled: false
+validation:
+  run_verapdf: false
+output:
+  directory: out
+  suffix: _a11y
+  backup_originals: false
+  write_report: true

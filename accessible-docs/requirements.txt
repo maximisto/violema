@@ -1,0 +1,9 @@
+# The tagger wrote tagged PDFs up to 2.5.25; later versions moved that to a separate Java project.
+opendataloader-pdf==2.5.25
+pdf-a11y==2.10.0
+pymupdf
+pdfplumber
+fonttools
+ocrmypdf
+numpy
+pyyaml
